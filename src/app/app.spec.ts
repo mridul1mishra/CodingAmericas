@@ -71,6 +71,27 @@ describe('site', () => {
     }
   });
 
+  it('gives every page in the menu and hubs a matching canonical address', async () => {
+    const harness = await RouterTestingHarness.create();
+    const paths = SERVICES.flatMap((hub) => [
+      `/${hub.slug}`,
+      ...hub.projects.map((app) => `/${hub.slug}/${app.slug}`),
+    ]);
+    for (const path of ['/services', '/contact', ...paths]) {
+      await harness.navigateByUrl(path);
+      const links = document.head.querySelectorAll('link[rel="canonical"]');
+      expect([...links].map((link) => link.getAttribute('href'))).toEqual([`${SITE.url}${path}`]);
+    }
+  });
+
+  it('links hub sections only to that hub’s own apps', () => {
+    for (const hub of SERVICES) {
+      const apps = hub.projects.map((app) => app.slug);
+      const linked = (hub.sections ?? []).flatMap((section) => section.points ?? []);
+      for (const { app } of linked) if (app) expect(apps).toContain(app);
+    }
+  });
+
   it('gives every hub and spoke unique search details of the right length', () => {
     const seo = SERVICES.flatMap((hub) => [hub.seo, ...hub.projects.map((p) => p.seo)]);
     for (const values of [

@@ -22,6 +22,16 @@ export interface Project {
   features: string[];
 }
 
+/** An extra section on a hub page. */
+export interface Section {
+  heading: string;
+  text: string;
+  /** Shows the points as numbered steps instead of bullets. */
+  numbered?: boolean;
+  /** Each point can start with a bold lead, which can link to one of this hub's apps by slug. */
+  points?: { lead?: string; app?: string; text: string }[];
+}
+
 /** A hub: an industry we serve. Its page at /<slug> links to all of its apps. */
 export interface Service {
   slug: string;
@@ -37,6 +47,8 @@ export interface Service {
   intro: string;
   /** How the apps for this industry work together. */
   together: string;
+  /** Fuller content, shown between the apps and the questions. */
+  sections?: Section[];
   questions: { question: string; answer: string }[];
   projects: Project[];
 }
@@ -189,7 +201,126 @@ export const SERVICES: Service[] = [
       'Accountants and advisors lose hours to chasing: a missing form, an unsigned page, a figure someone has to look up. We build apps that ask clients for what you need, show who is waiting on whom, and bring your numbers into one view.',
     together:
       'Onboarding tells the client what is needed, document collection gathers it, and dashboards show where every client stands. Information entered once is used by all three.',
+    sections: [
+      {
+        heading: 'What custom accounting workflow software does',
+        text: 'It follows your firm’s own process, from a new client’s first form to the finished job, and shows everyone what happens next.',
+        points: [
+          {
+            lead: 'Client onboarding',
+            app: 'client-onboarding',
+            text: 'collects engagement details, forms, and approvals from one link.',
+          },
+          {
+            lead: 'Document collection',
+            app: 'document-collection',
+            text: 'asks for what is missing and files it under the right client.',
+          },
+          {
+            lead: 'Dashboards',
+            app: 'reporting-dashboards',
+            text: 'show which jobs are on track, late, or waiting on a client.',
+          },
+          {
+            lead: 'Job tracking',
+            text: 'gives each return, monthly close, or review an owner and a due date.',
+          },
+        ],
+      },
+      {
+        heading: 'Ready-made or custom?',
+        text: 'Many firms do well with a ready-made practice management tool. It costs less up front and you can start this week. Custom software is worth a look when:',
+        points: [
+          { text: 'You pay for several tools and staff still copy data between them.' },
+          {
+            text: 'Your process is part of what clients pay for, and a standard tool would force you to change it.',
+          },
+          {
+            text: 'You need one step that no tool handles well, such as a special intake or review process.',
+          },
+          { text: 'You want to keep the tools you have and join them together.' },
+        ],
+      },
+      {
+        heading: 'Tools it can connect to',
+        text: 'The aim is to stop typing the same thing twice. What is possible depends on what each product allows, so we check that first. Common requests include:',
+        points: [
+          { lead: 'Accounting:', text: 'QuickBooks Online and Xero.' },
+          { lead: 'Files:', text: 'Google Drive, OneDrive, SharePoint, and Dropbox.' },
+          { lead: 'Email and calendar:', text: 'Microsoft 365 and Google Workspace.' },
+          { lead: 'Signatures and payments:', text: 'Docusign and Stripe.' },
+        ],
+      },
+      {
+        heading: 'Keeping client data safe',
+        text: 'US tax and accounting firms handle Social Security numbers, bank details, and tax records. The FTC Safeguards Rule generally applies to tax preparers, and the IRS reminds them to keep a written information security plan. Software is one part of that plan. Points to settle before any work starts:',
+        points: [
+          { lead: 'Access:', text: 'who can see each client, and how they sign in.' },
+          { lead: 'Storage:', text: 'where files are kept, and how they are encrypted.' },
+          { lead: 'Records:', text: 'what is logged, and how long it is kept.' },
+          { lead: 'Suppliers:', text: 'which outside services touch client data.' },
+        ],
+      },
+      {
+        heading: 'What affects the cost',
+        text: 'Two firms can ask for the same app and need very different work. These make the biggest difference:',
+        points: [
+          {
+            lead: 'Number of steps:',
+            text: 'one intake form is far less work than a full process with reviews.',
+          },
+          { lead: 'Connections:', text: 'each outside tool adds setup and testing.' },
+          {
+            lead: 'Moving old data:',
+            text: 'clean records are quick to bring in, and messy ones are not.',
+          },
+          {
+            lead: 'Who uses it:',
+            text: 'a tool for five staff is simpler than a portal for every client.',
+          },
+        ],
+      },
+      {
+        heading: 'How a project works',
+        numbered: true,
+        text: 'Starting with one problem keeps the risk low and shows early whether custom software is right for you.',
+        points: [
+          {
+            lead: 'Talk it through.',
+            text: 'You show us how the work is done today and where it gets stuck.',
+          },
+          {
+            lead: 'Agree the first version.',
+            text: 'We write down what it will do, what it will not do, and what it will cost.',
+          },
+          {
+            lead: 'Build and review.',
+            text: 'You try working versions along the way and tell us what to change.',
+          },
+          {
+            lead: 'Launch with a small group.',
+            text: 'A few staff or clients use it before everyone else does.',
+          },
+          { lead: 'Improve.', text: 'Real use shows what to add next.' },
+        ],
+      },
+    ],
     questions: [
+      {
+        question: 'What is accounting workflow software?',
+        answer:
+          'It is software that moves client work through set steps, such as intake, preparation, review, and delivery, and shows who is responsible for each one.',
+      },
+      {
+        question: 'Do we have to replace the tools we use now?',
+        answer:
+          'No. A custom app can sit between your current tools and pass information from one to the next, if those tools allow it.',
+      },
+      {
+        question: 'Is it worth it for a small firm?',
+        answer:
+          'Sometimes. If a ready-made tool covers most of what you need, start there. Custom work pays off when one repeated task costs your team hours every week.',
+      },
       {
         question: 'How do you handle security and compliance?',
         answer:
