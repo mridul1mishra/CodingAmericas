@@ -25,6 +25,8 @@ Then open http://localhost:4200.
     npm run build
 
 `npm run build` also updates `sitemap.xml` and `robots.txt`.
+Pages get a new date in the sitemap only when their content changes. Run the build before you
+commit, and include `scripts/page-dates.json`, which remembers those dates.
 
 The build writes every page as ready-made HTML, which helps search engines read it.
 Upload the contents of `dist/codingamericas/browser` to any static host, and set the host

@@ -1,0 +1,94 @@
+{
+  "/": {
+    "modified": "2026-12-27",
+    "content": "f320606c70cb0ffc"
+  },
+  "/appointment-reminders": {
+    "modified": "2026-12-27",
+    "content": "70dd5719a4e9eea9"
+  },
+  "/cleaning": {
+    "modified": "2026-12-27",
+    "content": "249926d712af5920"
+  },
+  "/client-onboarding": {
+    "modified": "2026-12-27",
+    "content": "e4af17e8630bf2b8"
+  },
+  "/client-reporting": {
+    "modified": "2026-12-27",
+    "content": "4181bc5f469c6592"
+  },
+  "/clinics": {
+    "modified": "2026-12-27",
+    "content": "714fde27460ad5bd"
+  },
+  "/contact": {
+    "modified": "2026-12-27",
+    "content": "7d01647d2abce610"
+  },
+  "/content-workflows": {
+    "modified": "2026-12-27",
+    "content": "7ff6a33f22e4f1d6"
+  },
+  "/crew-scheduling": {
+    "modified": "2026-12-27",
+    "content": "683c252d22feecdc"
+  },
+  "/document-collection": {
+    "modified": "2026-12-27",
+    "content": "d64c5dd08094f158"
+  },
+  "/finance": {
+    "modified": "2026-12-27",
+    "content": "b1d9d720267c6c04"
+  },
+  "/intake-forms": {
+    "modified": "2026-12-27",
+    "content": "8853e492444e5a5d"
+  },
+  "/inventory-tracking": {
+    "modified": "2026-12-27",
+    "content": "f4c449988d838d54"
+  },
+  "/lead-tracking": {
+    "modified": "2026-12-27",
+    "content": "724e2cf99346cef4"
+  },
+  "/marketing": {
+    "modified": "2026-12-27",
+    "content": "d5a04363acf0c35e"
+  },
+  "/online-booking": {
+    "modified": "2026-12-27",
+    "content": "af8f442940820e81"
+  },
+  "/order-automation": {
+    "modified": "2026-12-27",
+    "content": "7f24ed12091467d6"
+  },
+  "/patient-booking": {
+    "modified": "2026-12-27",
+    "content": "28f52a4ba46c75a1"
+  },
+  "/quotes-and-invoices": {
+    "modified": "2026-12-27",
+    "content": "bbddd4b74759a782"
+  },
+  "/reporting-dashboards": {
+    "modified": "2026-12-27",
+    "content": "5f617c4e59029ff3"
+  },
+  "/retail": {
+    "modified": "2026-12-27",
+    "content": "9ead25e284a1599c"
+  },
+  "/returns-handling": {
+    "modified": "2026-12-27",
+    "content": "cb191ee5b8f485f1"
+  },
+  "/services": {
+    "modified": "2026-12-27",
+    "content": "fbc972a80cb72a7a"
+  }
+}
