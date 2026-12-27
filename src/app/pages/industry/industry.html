@@ -1,0 +1,43 @@
+<app-breadcrumb [current]="service().name" />
+
+<section class="hero">
+  <div>
+    <h1>Apps for {{ service().audience }}</h1>
+    <p class="lead">{{ service().summary }}</p>
+    <a class="button" routerLink="/contact">Tell us about your project</a>
+  </div>
+  <!-- Decorative: the text says what the page is about. -->
+  <img [src]="service().image" alt="" width="640" height="360" />
+</section>
+
+<section class="text">
+  <h2>What slows {{ service().audience }} down</h2>
+  <p>{{ service().intro }}</p>
+</section>
+
+<h2 class="more">{{ service().name }} apps we build</h2>
+<ul class="cards">
+  @for (project of service().projects; track project.slug) {
+    <li>
+      <app-card
+        [title]="project.name"
+        [description]="project.summary"
+        [link]="'/' + project.slug"
+      />
+    </li>
+  }
+</ul>
+
+<section class="text">
+  <h2>How they work together</h2>
+  <p>{{ service().together }}</p>
+</section>
+
+<section class="text">
+  <h2>Common questions</h2>
+  @for (item of service().questions; track item.question) {
+    <h3>{{ item.question }}</h3>
+    <p>{{ item.answer }}</p>
+  }
+  <a class="button" routerLink="/contact">Ask us a question</a>
+</section>

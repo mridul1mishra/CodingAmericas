@@ -1,0 +1,39 @@
+<section class="hero">
+  <div>
+    <h1>{{ site.tagline }}</h1>
+    <p class="lead">
+      We build apps for US retailers, marketing teams, cleaning companies, clinics, and financial
+      firms, and automate the work they still do by hand.
+    </p>
+    <a class="button" routerLink="/contact">Tell us about your project</a>
+  </div>
+  <!-- Decorative: the text says what we do. -->
+  <img src="images/hero.svg" alt="" width="560" height="460" fetchpriority="high" />
+</section>
+
+<ul class="cards">
+  @for (service of main; track service.slug) {
+    <li>
+      <app-card
+        [image]="service.image"
+        [title]="service.name"
+        [description]="service.summary"
+        [link]="'/' + service.slug"
+      />
+    </li>
+  }
+</ul>
+
+<h2 class="more">Other industries</h2>
+<ul class="cards">
+  @for (service of others; track service.slug) {
+    <li>
+      <app-card
+        [image]="service.image"
+        [title]="service.name"
+        [description]="service.summary"
+        [link]="'/' + service.slug"
+      />
+    </li>
+  }
+</ul>

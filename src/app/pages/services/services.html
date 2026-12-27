@@ -1,0 +1,26 @@
+<app-breadcrumb current="Services" />
+<h1>All the apps we build</h1>
+<p class="lead">
+  These are starting points. We shape each app around how your business already works.
+</p>
+<a class="button" routerLink="/contact">Tell us about your project</a>
+
+@for (service of services; track service.slug) {
+  <section>
+    <h2>
+      <a [routerLink]="['/', service.slug]">{{ service.name }}</a>
+    </h2>
+    <p>{{ service.summary }}</p>
+    <ul class="cards">
+      @for (project of service.projects; track project.slug) {
+        <li>
+          <app-card
+            [title]="project.name"
+            [description]="project.summary"
+            [link]="'/' + project.slug"
+          />
+        </li>
+      }
+    </ul>
+  </section>
+}

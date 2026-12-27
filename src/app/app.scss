@@ -1,0 +1,163 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1.25rem, 3vw, 3rem);
+  border-bottom: 3px solid var(--rule);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  color: var(--logo);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+
+  /* The compass sits between the words and touches the letters on both sides. */
+  svg {
+    flex: none;
+    width: 2.3em;
+    height: 2.3em;
+    margin-inline: -0.2em;
+  }
+
+  span {
+    position: relative;
+  }
+}
+
+nav {
+  position: relative;
+
+  > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(1rem, 3vw, 2.75rem);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+  }
+
+  button {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.625rem 0;
+    color: var(--ink);
+    font: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-expanded='true'] {
+      color: var(--rule);
+    }
+
+    svg {
+      width: 0.625rem;
+      height: 0.625rem;
+      transition: rotate 0.15s;
+    }
+
+    &[aria-expanded='true'] svg {
+      rotate: 180deg;
+    }
+  }
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 10;
+  min-width: 15rem;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--rule);
+  box-shadow: 0 8px 20px rgb(23 50 77 / 15%);
+
+  a {
+    display: block;
+    padding: 0.75rem 1rem;
+    color: var(--ink);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: #fff;
+      background: var(--ink);
+    }
+  }
+}
+
+/* Phones: each dropdown spans the full menu width instead of its own item. */
+@media (max-width: 48rem) {
+  nav {
+    width: 100%;
+
+    > ul {
+      gap: 0 1.25rem;
+    }
+
+    li {
+      position: static;
+    }
+
+    button {
+      font-size: 0.9375rem;
+      gap: 0.25rem;
+    }
+  }
+
+  .dropdown {
+    left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav button svg {
+    transition: none;
+  }
+}
+
+main {
+  flex: 1;
+  padding-block: 3rem 5rem;
+}
+
+footer {
+  color: #fff;
+  background: var(--ink);
+
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    justify-content: space-between;
+    padding-block: 1.5rem;
+  }
+}
+
+footer a {
+  color: inherit;
+  margin-right: 1rem;
+}

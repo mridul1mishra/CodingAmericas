@@ -1,0 +1,60 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+article {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  transition: box-shadow 0.15s;
+
+  &:hover {
+    box-shadow: 0 8px 20px rgb(23 50 77 / 15%);
+  }
+
+  &:focus-within {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.body {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+h2 {
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  outline: none;
+
+  /* Makes the whole card clickable. */
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+}
+
+article:hover a {
+  color: var(--accent);
+}

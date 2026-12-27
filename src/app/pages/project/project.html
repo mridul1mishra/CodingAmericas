@@ -1,0 +1,54 @@
+<app-breadcrumb
+  [parent]="{ name: service().name, link: '/' + service().slug }"
+  [current]="project().name"
+/>
+
+<section class="hero">
+  <div>
+    <h1>{{ project().name }} for {{ service().audience }}</h1>
+    <p class="lead">{{ project().summary }}</p>
+
+    <h2>What it can include</h2>
+    <ul>
+      @for (feature of project().features; track feature) {
+        <li>{{ feature }}</li>
+      }
+    </ul>
+    <a class="button" routerLink="/contact">Tell us about your project</a>
+  </div>
+  <!-- Decorative: the text says what the page is about. -->
+  <img [src]="service().image" alt="" width="640" height="360" />
+</section>
+
+<section class="text">
+  <h2>The problem it solves</h2>
+  <p>{{ project().problem }}</p>
+</section>
+
+<section class="text">
+  <h2>How it works</h2>
+  <ol>
+    @for (step of project().steps; track step) {
+      <li>{{ step }}</li>
+    }
+  </ol>
+</section>
+
+<section class="text">
+  <h2>Part of a connected set</h2>
+  <p>
+    {{ project().name }} is one of the
+    <a [routerLink]="['/', service().slug]">apps we build for {{ service().audience }}</a
+    >.
+    {{ project().support }}
+  </p>
+</section>
+
+<h2 class="more">More for {{ service().audience }}</h2>
+<ul class="cards">
+  @for (other of others(); track other.slug) {
+    <li>
+      <app-card [title]="other.name" [description]="other.summary" [link]="'/' + other.slug" />
+    </li>
+  }
+</ul>

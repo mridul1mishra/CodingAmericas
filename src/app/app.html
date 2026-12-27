@@ -1,0 +1,85 @@
+<header>
+  <a class="brand" routerLink="/" [attr.aria-label]="site.name + ' home'">
+    <span>Coding</span>
+    <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <!-- Hand-drawn ring -->
+      <path
+        d="M66 13C44 5 12 18 9 47c-2 25 18 41 42 41 24 0 41-17 40-40C90 24 70 9 43 10"
+        stroke="#ef3b2d"
+        stroke-width="3.5"
+        stroke-linecap="round"
+      />
+      <!-- Compass: dial, short points, long points -->
+      <circle cx="50" cy="50" r="27" stroke="#1a1a1a" stroke-width="2" />
+      <path
+        d="M65.6 34.4L55.0 50.0 50 50 50.0 45.0zM65.6 65.6L50.0 55.0 50 50 55.0 50.0zM34.4 65.6L45.0 50.0 50 50 50.0 55.0zM34.4 34.4L50.0 45.0 50 50 45.0 50.0z"
+        fill="#1a1a1a"
+      />
+      <path
+        d="M50.0 15.0L54.2 45.8 50 50 45.8 45.8zM85.0 50.0L54.2 54.2 50 50 54.2 45.8zM50.0 85.0L45.8 54.2 50 50 54.2 54.2zM15.0 50.0L45.8 45.8 50 50 45.8 54.2z"
+        fill="#1a1a1a"
+      />
+      <g
+        fill="#1a1a1a"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="10"
+        font-weight="700"
+        text-anchor="middle"
+      >
+        <text x="50" y="8">N</text>
+        <text x="50" y="99.5">S</text>
+        <text x="14" y="53.5">W</text>
+        <text x="87" y="53.5">E</text>
+      </g>
+    </svg>
+    <span>Americas</span>
+  </a>
+
+  <nav aria-label="Main">
+    <ul>
+      @for (menu of menus; track menu.name; let i = $index) {
+        <li>
+          <button
+            type="button"
+            [attr.aria-expanded]="openMenu() === menu.name"
+            [attr.aria-controls]="'menu-' + i"
+            (click)="toggle(menu.name)"
+          >
+            {{ menu.name }}
+            <svg
+              viewBox="0 0 10 10"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="m1 3 4 4 4-4" />
+            </svg>
+          </button>
+          <ul class="dropdown" [id]="'menu-' + i" [hidden]="openMenu() !== menu.name">
+            @for (link of menu.links; track link.slug) {
+              <li>
+                <a [routerLink]="['/', link.slug]" (click)="close()">{{ link.name }}</a>
+              </li>
+            }
+          </ul>
+        </li>
+      }
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+  <router-outlet />
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; {{ year }} {{ site.name }}</span>
+    <span>{{ site.tagline }}</span>
+    <nav aria-label="Footer">
+      <a routerLink="/services">Services</a>
+      <a routerLink="/contact">Contact</a>
+    </nav>
+  </div>
+</footer>

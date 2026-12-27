@@ -1,0 +1,105 @@
+import { TestBed } from '@angular/core/testing';
+import { Title } from '@angular/platform-browser';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { App } from './app';
+import { appConfig } from './app.config';
+import { SERVICES } from './data/services';
+import { SITE } from './site.config';
+
+describe('site', () => {
+  beforeEach(() => TestBed.configureTestingModule({ providers: appConfig.providers }));
+
+  it('shows the logo and opens one dropdown at a time', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const header: HTMLElement = fixture.nativeElement.querySelector('header');
+    expect(header.querySelector('.brand')?.getAttribute('aria-label')).toBe(`${SITE.name} home`);
+
+    const buttons = [...header.querySelectorAll('button')];
+    expect(buttons.map((b) => b.textContent?.trim())).toEqual([
+      'Retail',
+      'Finance',
+      'Marketing',
+      'Other',
+    ]);
+    buttons[0].click();
+    buttons[1].click();
+    await fixture.whenStable();
+    expect(buttons.map((b) => b.getAttribute('aria-expanded'))).toEqual([
+      'false',
+      'true',
+      'false',
+      'false',
+    ]);
+  });
+
+  it('gives every industry and project its own address and title', async () => {
+    const pages = SERVICES.flatMap((service) => [service, ...service.projects]);
+    expect(new Set(pages.map((page) => page.slug)).size).toBe(pages.length);
+
+    const harness = await RouterTestingHarness.create();
+    for (const page of pages) {
+      await harness.navigateByUrl(`/${page.slug}`);
+      expect(harness.routeNativeElement?.textContent).toContain(page.summary);
+    }
+
+    await harness.navigateByUrl('/client-onboarding');
+    expect(TestBed.inject(Title).getTitle()).toBe(
+      `Client onboarding app for financial firms | ${SITE.name}`,
+    );
+  });
+
+  it('links every hub to its spokes, and every spoke back to its hub', async () => {
+    const harness = await RouterTestingHarness.create();
+    const linksOn = async (slug: string) => {
+      await harness.navigateByUrl(`/${slug}`);
+      const links = harness.routeNativeElement!.querySelectorAll('.cards a, .text a');
+      return [...links].map((link) => link.getAttribute('href'));
+    };
+    for (const hub of SERVICES) {
+      const spokes = hub.projects.map((project) => `/${project.slug}`);
+      expect(await linksOn(hub.slug)).toEqual(expect.arrayContaining(spokes));
+      for (const project of hub.projects) {
+        const siblings = spokes.filter((spoke) => spoke !== `/${project.slug}`);
+        const links = await linksOn(project.slug);
+        expect(links).toEqual(expect.arrayContaining([`/${hub.slug}`, ...siblings]));
+      }
+    }
+  });
+
+  it('gives every hub and spoke unique search details of the right length', () => {
+    const seo = SERVICES.flatMap((hub) => [hub.seo, ...hub.projects.map((p) => p.seo)]);
+    for (const values of [
+      seo.map((s) => s.title),
+      seo.map((s) => s.description),
+      seo.flatMap((s) => s.keywords),
+    ]) {
+      expect(new Set(values).size).toBe(values.length);
+    }
+    for (const { title, description } of seo) {
+      expect(`${title} | ${SITE.name}`.length).toBeLessThanOrEqual(60);
+      expect(description.length).toBeGreaterThanOrEqual(110);
+      expect(description.length).toBeLessThanOrEqual(155);
+    }
+  });
+
+  it('shows a breadcrumb that links every page except the current one', async () => {
+    const harness = await RouterTestingHarness.create('/client-onboarding');
+    const items = [...harness.routeNativeElement!.querySelectorAll('app-breadcrumb li')];
+    expect(items.map((li) => li.textContent?.trim())).toEqual([
+      'Home',
+      'Finance',
+      'Client onboarding',
+    ]);
+    expect(items.map((li) => li.querySelector('a')?.getAttribute('href'))).toEqual([
+      '/',
+      '/finance',
+      undefined,
+    ]);
+  });
+
+  it('shows the not-found page for unknown addresses', async () => {
+    const harness = await RouterTestingHarness.create('/nope');
+    expect(harness.routeNativeElement?.textContent).toContain('Page not found');
+  });
+});
