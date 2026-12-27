@@ -57,9 +57,9 @@
             </svg>
           </button>
           <ul class="dropdown" [id]="'menu-' + i" [hidden]="openMenu() !== menu.name">
-            @for (link of menu.links; track link.slug) {
+            @for (link of menu.links; track link.path) {
               <li>
-                <a [routerLink]="['/', link.slug]" (click)="close()">{{ link.name }}</a>
+                <a [routerLink]="link.path" (click)="close()">{{ link.name }}</a>
               </li>
             }
           </ul>

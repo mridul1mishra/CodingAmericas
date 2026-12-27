@@ -2,7 +2,7 @@
 
 <section class="hero">
   <div>
-    <h1>Apps for {{ service().audience }}</h1>
+    <h1>{{ service().seo.title }}</h1>
     <p class="lead">{{ service().summary }}</p>
     <a class="button" routerLink="/contact">Tell us about your project</a>
   </div>
@@ -22,7 +22,7 @@
       <app-card
         [title]="project.name"
         [description]="project.summary"
-        [link]="'/' + project.slug"
+        [link]="'/' + service().slug + '/' + project.slug"
       />
     </li>
   }

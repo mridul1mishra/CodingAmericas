@@ -34,35 +34,39 @@ describe('site', () => {
   });
 
   it('gives every industry and project its own address and title', async () => {
-    const pages = SERVICES.flatMap((service) => [service, ...service.projects]);
-    expect(new Set(pages.map((page) => page.slug)).size).toBe(pages.length);
+    const pages = SERVICES.flatMap((hub) => [
+      { path: `/${hub.slug}`, summary: hub.summary },
+      ...hub.projects.map((app) => ({ path: `/${hub.slug}/${app.slug}`, summary: app.summary })),
+    ]);
+    expect(new Set(pages.map((page) => page.path)).size).toBe(pages.length);
 
     const harness = await RouterTestingHarness.create();
     for (const page of pages) {
-      await harness.navigateByUrl(`/${page.slug}`);
+      await harness.navigateByUrl(page.path);
       expect(harness.routeNativeElement?.textContent).toContain(page.summary);
     }
 
-    await harness.navigateByUrl('/client-onboarding');
+    await harness.navigateByUrl('/finance/client-onboarding');
     expect(TestBed.inject(Title).getTitle()).toBe(
-      `Client onboarding app for financial firms | ${SITE.name}`,
+      `Client onboarding software for accountants | ${SITE.name}`,
     );
   });
 
   it('links every hub to its spokes, and every spoke back to its hub', async () => {
     const harness = await RouterTestingHarness.create();
-    const linksOn = async (slug: string) => {
-      await harness.navigateByUrl(`/${slug}`);
+    const linksOn = async (path: string) => {
+      await harness.navigateByUrl(path);
       const links = harness.routeNativeElement!.querySelectorAll('.cards a, .text a');
       return [...links].map((link) => link.getAttribute('href'));
     };
     for (const hub of SERVICES) {
-      const spokes = hub.projects.map((project) => `/${project.slug}`);
-      expect(await linksOn(hub.slug)).toEqual(expect.arrayContaining(spokes));
-      for (const project of hub.projects) {
-        const siblings = spokes.filter((spoke) => spoke !== `/${project.slug}`);
-        const links = await linksOn(project.slug);
-        expect(links).toEqual(expect.arrayContaining([`/${hub.slug}`, ...siblings]));
+      const hubPath = `/${hub.slug}`;
+      const spokes = hub.projects.map((project) => `${hubPath}/${project.slug}`);
+      expect(await linksOn(hubPath)).toEqual(expect.arrayContaining(spokes));
+      for (const path of spokes) {
+        const siblings = spokes.filter((spoke) => spoke !== path);
+        const links = await linksOn(path);
+        expect(links).toEqual(expect.arrayContaining([hubPath, ...siblings]));
       }
     }
   });
@@ -84,7 +88,7 @@ describe('site', () => {
   });
 
   it('shows a breadcrumb that links every page except the current one', async () => {
-    const harness = await RouterTestingHarness.create('/client-onboarding');
+    const harness = await RouterTestingHarness.create('/finance/client-onboarding');
     const items = [...harness.routeNativeElement!.querySelectorAll('app-breadcrumb li')];
     expect(items.map((li) => li.textContent?.trim())).toEqual([
       'Home',

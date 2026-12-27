@@ -16,7 +16,7 @@ Then open http://localhost:4200.
 - Business name, tagline, email, web address: `src/app/site.config.ts`
 - Header menu: `src/app/data/menu.ts`
 - Logo: the `.brand` link in `src/app/app.html`
-- Industries and projects: `src/app/data/services.ts` (each `slug` is the page address, such as `/client-onboarding`, and `seo` holds its search title, description, and keywords)
+- Industries and projects: `src/app/data/services.ts` (each `slug` is part of the page address, such as `/finance/client-onboarding`, and `seo` holds its search title, description, and keywords)
 - Colors and fonts: `src/styles.scss`
 
 ## Test and publish

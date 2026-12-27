@@ -1,13 +1,13 @@
 /** What search engines read. Each page targets its own phrase, listed first in the keywords. */
 export interface Seo {
-  /** Up to 43 characters, because the business name is added after it. */
+  /** Also the main heading on the page. Up to 43 characters, because the business name is added after it. */
   title: string;
   /** Between 110 and 155 characters. */
   description: string;
   keywords: string[];
 }
 
-/** A spoke: one kind of app we build. Its page at /<slug> links back to its industry. */
+/** A spoke: one kind of app we build. Its page at /<industry>/<slug> links back to its industry. */
 export interface Project {
   slug: string;
   name: string;
@@ -27,7 +27,7 @@ export interface Service {
   slug: string;
   name: string;
   seo: Seo;
-  /** Who the apps are for, used in page headings: "Client onboarding for financial firms". */
+  /** Who the apps are for, used in section headings: "More for retailers". */
   audience: string;
   summary: string;
   /** Path inside the public folder. Use a 16:9 picture, such as 1280 x 720. */
@@ -46,13 +46,13 @@ export const SERVICES: Service[] = [
     slug: 'retail',
     name: 'Retail',
     seo: {
-      title: 'Custom retail app development',
+      title: 'Custom retail inventory management software',
       description:
-        'We build custom retail apps for US stores: inventory tracking, order automation, and returns, connected so your stock count stays right.',
+        'Custom retail inventory management software for US stores. Keep stock, orders, and returns in sync across every location and your website.',
       keywords: [
-        'custom retail app development',
-        'retail software for small business',
-        'retail automation',
+        'custom retail inventory management software',
+        'inventory management software for small business',
+        'retail software development',
       ],
     },
     audience: 'retailers',
@@ -83,13 +83,13 @@ export const SERVICES: Service[] = [
         slug: 'inventory-tracking',
         name: 'Inventory tracking',
         seo: {
-          title: 'Custom inventory tracking app for retail',
+          title: 'Multi-store inventory tracking software',
           description:
-            'Track stock across your store, warehouse, and website in one place, with low-stock alerts and barcode scanning. Custom built for US retailers.',
+            'One live stock count across your stores, warehouse, and website, with low-stock alerts and barcode scanning. Custom built for US retailers.',
           keywords: [
-            'inventory tracking app',
-            'retail inventory software',
-            'multi-location stock tracking',
+            'multi-store inventory tracking software',
+            'retail inventory management software',
+            'inventory sync for stores and website',
           ],
         },
         summary: 'See what is in stock at every location, and reorder before you run out.',
@@ -112,13 +112,13 @@ export const SERVICES: Service[] = [
         slug: 'order-automation',
         name: 'Order automation',
         seo: {
-          title: 'Order automation software for retail',
+          title: 'Multichannel order management software',
           description:
             'Bring orders from every sales channel into one list, with stock checks, shipping labels, and customer updates handled for you. Built for US retailers.',
           keywords: [
+            'multichannel order management software',
             'order automation software',
-            'retail order management',
-            'order processing automation',
+            'retail order processing',
           ],
         },
         summary: 'Move each order from checkout to shipping without copying details by hand.',
@@ -141,10 +141,14 @@ export const SERVICES: Service[] = [
         slug: 'returns-handling',
         name: 'Returns handling',
         seo: {
-          title: 'Returns management app for retail',
+          title: 'Returns management software for retailers',
           description:
-            'Let customers start returns online, apply your rules automatically, and put items back in stock on arrival. Custom returns apps for US retailers.',
-          keywords: ['returns management app', 'retail returns software', 'online return form'],
+            'Let customers start returns online, apply your rules automatically, and put items back in stock on arrival. Custom built for US retailers.',
+          keywords: [
+            'returns management software',
+            'online returns portal',
+            'retail returns tracking',
+          ],
         },
         summary:
           'Let customers start a return online and put the item back in stock when it arrives.',
@@ -169,20 +173,20 @@ export const SERVICES: Service[] = [
     slug: 'finance',
     name: 'Finance',
     seo: {
-      title: 'Custom app development for financial firms',
+      title: 'Custom accounting workflow software',
       description:
-        'Custom apps for US financial firms: client onboarding, document collection, and reporting dashboards that cut down on chasing emails and paperwork.',
+        'Custom accounting workflow software for US firms. Onboard clients, collect documents, and track every job without chasing people by email.',
       keywords: [
-        'app development for financial firms',
-        'custom finance software',
-        'financial workflow automation',
+        'custom accounting workflow software',
+        'accounting practice management software',
+        'client portal for accountants',
       ],
     },
-    audience: 'financial firms',
+    audience: 'accountants and advisors',
     image: 'images/finance.svg',
     summary: 'Collect documents and onboard clients without long email threads.',
     intro:
-      'Financial firms lose hours to chasing: a missing form, an unsigned page, a figure someone has to look up. We build apps that ask clients for what you need, show who is waiting on whom, and bring your numbers into one view.',
+      'Accountants and advisors lose hours to chasing: a missing form, an unsigned page, a figure someone has to look up. We build apps that ask clients for what you need, show who is waiting on whom, and bring your numbers into one view.',
     together:
       'Onboarding tells the client what is needed, document collection gathers it, and dashboards show where every client stands. Information entered once is used by all three.',
     questions: [
@@ -206,13 +210,13 @@ export const SERVICES: Service[] = [
         slug: 'client-onboarding',
         name: 'Client onboarding',
         seo: {
-          title: 'Client onboarding app for financial firms',
+          title: 'Client onboarding software for accountants',
           description:
-            'Guide new clients through forms and checks from one link. Your team sees what is done, late, or waiting. Custom built for US financial firms.',
+            'Guide new clients through forms and checks from one link, and see what is done, late, or waiting. Custom built for US accountants and advisors.',
           keywords: [
-            'client onboarding app',
-            'financial client onboarding software',
-            'digital client onboarding',
+            'client onboarding software for accountants',
+            'client onboarding for financial advisors',
+            'accounting client intake',
           ],
         },
         summary: 'Guide each new client through your forms and checks, step by step.',
@@ -235,13 +239,13 @@ export const SERVICES: Service[] = [
         slug: 'document-collection',
         name: 'Document collection',
         seo: {
-          title: 'Document collection app for finance',
+          title: 'Client document collection for accountants',
           description:
-            'Send clients a checklist, collect files from any device, and see what is still missing. Custom document collection apps for US financial firms.',
+            'Send clients a checklist, collect files from any device, and send reminders until nothing is missing. Custom built for US accountants and advisors.',
           keywords: [
-            'document collection app',
-            'client document portal',
-            'financial document collection software',
+            'client document collection for accountants',
+            'tax document collection software',
+            'secure client file requests',
           ],
         },
         summary: 'Request, receive, and organize client documents in one place.',
@@ -264,13 +268,13 @@ export const SERVICES: Service[] = [
         slug: 'reporting-dashboards',
         name: 'Reporting dashboards',
         seo: {
-          title: 'Custom financial reporting dashboards',
+          title: 'KPI dashboards for accounting firms',
           description:
-            'Bring figures from your existing systems into one dashboard, with views for partners, managers, and clients. Custom built for US financial firms.',
+            'See the numbers your firm runs on in one dashboard, drawn from the systems you already use. Custom built for US accountants and advisors.',
           keywords: [
-            'financial reporting dashboard',
-            'custom finance dashboard',
-            'automated financial reports',
+            'KPI dashboards for accounting firms',
+            'accounting firm reporting',
+            'financial advisor dashboard',
           ],
         },
         summary: 'See the numbers your firm runs on without waiting for a manual report.',
@@ -295,20 +299,20 @@ export const SERVICES: Service[] = [
     slug: 'marketing',
     name: 'Marketing',
     seo: {
-      title: 'Custom app development for marketing teams',
+      title: 'Custom marketing agency software',
       description:
-        'Custom apps for US marketing teams: lead tracking, client reporting, and content workflows that work together, so less time goes on copying data.',
+        'Custom marketing agency software for US teams. Track leads, send client reports, and get content approved in one place instead of five tools.',
       keywords: [
-        'app development for marketing teams',
-        'custom marketing software',
-        'marketing workflow automation',
+        'custom marketing agency software',
+        'agency management software',
+        'client portal for agencies',
       ],
     },
-    audience: 'marketing teams',
+    audience: 'marketing agencies',
     image: 'images/marketing.svg',
     summary: 'Give your team one place to follow leads and report results to clients.',
     intro:
-      'Marketing teams often do the work in one tool, track it in another, and report on it in a third. We build apps that join those steps, so your team spends its time on campaigns and not on copying data.',
+      'Agencies often do the work in one tool, track it in another, and report on it in a third. We build apps that join those steps, so your team spends its time on client work and not on copying data.',
     together:
       'Content brings in leads, lead tracking shows which ones became customers, and client reports show the result. With all three connected, you can see which piece of work led to which customer.',
     questions: [
@@ -319,7 +323,8 @@ export const SERVICES: Service[] = [
       },
       {
         question: 'Can reports carry our clients’ branding?',
-        answer: 'Yes. Each client can have its own template, logo, and colors.',
+        answer:
+          'Yes. Reports can use your agency branding, or a separate template, logo, and colors for each client.',
       },
       {
         question: 'Is a custom app better than a ready-made tool?',
@@ -332,13 +337,13 @@ export const SERVICES: Service[] = [
         slug: 'lead-tracking',
         name: 'Lead tracking',
         seo: {
-          title: 'Custom lead tracking app for marketing',
+          title: 'Lead tracking software for agencies',
           description:
-            'See where every lead came from, who owns it, and what happens next. Custom lead tracking apps for US marketing teams, with follow-up reminders.',
+            'See where every lead came from, who owns it, and what happens next, with follow-up reminders. Custom built for US marketing agencies.',
           keywords: [
-            'lead tracking app',
-            'marketing lead tracking software',
-            'lead source tracking',
+            'lead tracking software for agencies',
+            'marketing lead source tracking',
+            'agency lead management',
           ],
         },
         summary: 'Know where every lead came from, who owns it, and what happens next.',
@@ -361,13 +366,13 @@ export const SERVICES: Service[] = [
         slug: 'client-reporting',
         name: 'Client reporting',
         seo: {
-          title: 'Client reporting app for marketing teams',
+          title: 'White label client reporting for agencies',
           description:
-            'Pull campaign results into branded client reports and send them on a schedule. No more monthly spreadsheets. Custom built for US marketing teams.',
+            'Turn campaign results into client reports with your own branding, sent on a schedule. Custom reporting software for US marketing agencies.',
           keywords: [
-            'client reporting app',
-            'automated marketing reports',
-            'agency reporting software',
+            'white label client reporting',
+            'marketing agency reporting software',
+            'automated client reports',
           ],
         },
         summary: 'Send clear campaign reports without rebuilding a spreadsheet every month.',
@@ -382,7 +387,7 @@ export const SERVICES: Service[] = [
           'It uses results from lead tracking and shows clients which content was published and how it performed.',
         features: [
           'Results pulled in from the tools you already use',
-          'Report templates with each client’s branding',
+          'Report templates with your branding or each client’s',
           'Reports sent on a schedule you set',
         ],
       },
@@ -390,10 +395,14 @@ export const SERVICES: Service[] = [
         slug: 'content-workflows',
         name: 'Content workflows',
         seo: {
-          title: 'Content workflow app for marketing teams',
+          title: 'Content approval software for agencies',
           description:
-            'Plan, review, and approve content in one place, with every draft and comment kept together. Custom workflow apps for US marketing teams.',
-          keywords: ['content workflow app', 'content approval software', 'content calendar app'],
+            'Plan, review, and approve client content in one place, with every draft and comment kept together. Custom built for US marketing agencies.',
+          keywords: [
+            'content approval software for agencies',
+            'client content approval',
+            'agency content calendar',
+          ],
         },
         summary:
           'Take content from idea to published without losing track of versions or approvals.',
@@ -420,11 +429,11 @@ export const SERVICES: Service[] = [
     seo: {
       title: 'Custom cleaning business software',
       description:
-        'Custom software for US cleaning companies: booking, crew scheduling, quotes, and invoices in one connected system that follows each job to payment.',
+        'Custom cleaning business software for US companies: booking, crew scheduling, quotes, and invoices that follow each job through to payment.',
       keywords: [
-        'cleaning business software',
-        'custom app for cleaning company',
-        'commercial cleaning software',
+        'custom cleaning business software',
+        'maid service software',
+        'janitorial software',
       ],
     },
     other: true,
@@ -456,13 +465,13 @@ export const SERVICES: Service[] = [
         slug: 'online-booking',
         name: 'Online booking',
         seo: {
-          title: 'Online booking app for cleaning companies',
+          title: 'Online booking for cleaning businesses',
           description:
-            'Let customers see a price, pick an open time, and book a cleaning online at any hour. Custom booking apps for US cleaning companies.',
+            'Let customers see a price, pick an open time, and book a cleaning at any hour. Custom booking software for US cleaning businesses.',
           keywords: [
-            'online booking app for cleaning business',
-            'cleaning service booking software',
-            'cleaning price calculator',
+            'online booking for cleaning businesses',
+            'house cleaning booking software',
+            'instant cleaning quote calculator',
           ],
         },
         summary: 'Let customers choose a service and a time without calling the office.',
@@ -485,13 +494,13 @@ export const SERVICES: Service[] = [
         slug: 'crew-scheduling',
         name: 'Crew scheduling',
         seo: {
-          title: 'Cleaning crew scheduling app',
+          title: 'Janitorial scheduling software',
           description:
-            'Assign jobs, plan routes, and tell crews about changes right away. Custom scheduling apps for US cleaning companies, with checklists on every phone.',
+            'Assign jobs, plan the day, and tell crews about changes right away, with notes and checklists on their phones. Custom built for US cleaning companies.',
           keywords: [
-            'cleaning crew scheduling app',
             'janitorial scheduling software',
-            'cleaning staff scheduling',
+            'cleaning crew scheduling',
+            'commercial cleaning staff scheduling',
           ],
         },
         summary: 'Assign jobs, plan the day, and tell crews about changes right away.',
@@ -514,13 +523,13 @@ export const SERVICES: Service[] = [
         slug: 'quotes-and-invoices',
         name: 'Quotes and invoices',
         seo: {
-          title: 'Cleaning quote and invoice app',
+          title: 'Cleaning quote and invoice software',
           description:
             'Send cleaning quotes from your own rates and turn finished jobs into invoices with online payment. Custom built for US cleaning companies.',
           keywords: [
             'cleaning quote software',
-            'cleaning invoice app',
-            'cleaning business invoicing',
+            'cleaning invoice software',
+            'janitorial estimating software',
           ],
         },
         summary: 'Send a quote quickly, then turn the finished job into an invoice.',
@@ -545,17 +554,17 @@ export const SERVICES: Service[] = [
     slug: 'clinics',
     name: 'Clinics',
     seo: {
-      title: 'Custom app development for clinics',
+      title: 'Custom patient scheduling software',
       description:
-        'Custom apps for US clinics: patient booking, online intake forms, and appointment reminders that cut phone time and free up your front desk.',
+        'Custom patient scheduling software for US medical and dental clinics, with online intake forms and reminders that cut front-desk phone time.',
       keywords: [
-        'app development for clinics',
-        'custom clinic software',
-        'clinic front desk automation',
+        'custom patient scheduling software',
+        'medical scheduling software',
+        'dental scheduling software',
       ],
     },
     other: true,
-    audience: 'clinics',
+    audience: 'medical and dental clinics',
     image: 'images/clinics.svg',
     summary: 'Cut front-desk phone time with booking and intake that patients complete online.',
     intro:
@@ -583,13 +592,13 @@ export const SERVICES: Service[] = [
         slug: 'patient-booking',
         name: 'Patient booking',
         seo: {
-          title: 'Custom patient booking app for clinics',
+          title: 'Online appointment booking for clinics',
           description:
-            'Let patients book, reschedule, or cancel online by provider, location, and visit type. Custom patient booking apps for US clinics.',
+            'Let patients book, reschedule, or cancel online by provider, location, and visit type. Custom built for US medical and dental clinics.',
           keywords: [
-            'patient booking app',
-            'online patient scheduling',
-            'clinic appointment booking software',
+            'online appointment booking for clinics',
+            'patient self-scheduling',
+            'book doctor appointments online',
           ],
         },
         summary: 'Let patients find and book an open appointment at any hour.',
@@ -613,11 +622,11 @@ export const SERVICES: Service[] = [
         seo: {
           title: 'Online patient intake forms for clinics',
           description:
-            'Patients fill in intake forms on their phone before the visit, and staff see what is missing. Custom online intake forms for US clinics.',
+            'Patients fill in their forms on a phone before the visit, and staff see what is missing. Custom intake forms for US medical and dental clinics.',
           keywords: [
             'online patient intake forms',
-            'digital intake forms for clinics',
-            'patient intake software',
+            'digital patient intake',
+            'new patient forms online',
           ],
         },
         summary: 'Collect patient details before the visit instead of on a clipboard.',
@@ -640,13 +649,13 @@ export const SERVICES: Service[] = [
         slug: 'appointment-reminders',
         name: 'Appointment reminders',
         seo: {
-          title: 'Appointment reminder app for clinics',
+          title: 'Patient appointment reminder software',
           description:
-            'Send text and email reminders that patients can confirm, reschedule, or cancel in one tap. Custom appointment reminder apps for US clinics.',
+            'Text and email reminders that patients can confirm, reschedule, or cancel in one tap. Custom built for US medical and dental clinics.',
           keywords: [
-            'appointment reminder app',
-            'patient reminder software',
-            'clinic text reminders',
+            'patient appointment reminder software',
+            'appointment reminder texts for clinics',
+            'reduce patient no-shows',
           ],
         },
         summary: 'Remind patients at the right time and let them confirm in one tap.',

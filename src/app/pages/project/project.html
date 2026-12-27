@@ -5,7 +5,7 @@
 
 <section class="hero">
   <div>
-    <h1>{{ project().name }} for {{ service().audience }}</h1>
+    <h1>{{ project().seo.title }}</h1>
     <p class="lead">{{ project().summary }}</p>
 
     <h2>What it can include</h2>
@@ -48,7 +48,11 @@
 <ul class="cards">
   @for (other of others(); track other.slug) {
     <li>
-      <app-card [title]="other.name" [description]="other.summary" [link]="'/' + other.slug" />
+      <app-card
+        [title]="other.name"
+        [description]="other.summary"
+        [link]="'/' + service().slug + '/' + other.slug"
+      />
     </li>
   }
 </ul>

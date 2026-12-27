@@ -3,7 +3,7 @@ export const SITE = {
   name: 'CodingAmericas',
   tagline: 'Custom apps and automation for US businesses',
   description:
-    'Custom app development and workflow automation for US retailers, marketing teams, cleaning companies, clinics, and financial firms.',
+    'Custom software and workflow automation for US retailers, accountants, marketing agencies, cleaning companies, and clinics.',
   /** The live web address, used in sitemap.xml and robots.txt. */
   url: 'https://www.codingamericas.com',
   email: 'info@codingamericas.com',

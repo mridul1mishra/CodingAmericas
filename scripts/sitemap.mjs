@@ -45,7 +45,7 @@ await writeFile(datesFile, `${JSON.stringify(pages, null, 2)}\n`);
 
 // How important each page is within this site, and how often it is likely to change.
 const hubs = SERVICES.map((hub) => `/${hub.slug}`);
-const spokes = SERVICES.flatMap((hub) => hub.projects.map((spoke) => `/${spoke.slug}`));
+const spokes = SERVICES.flatMap((hub) => hub.projects.map((spoke) => `/${hub.slug}/${spoke.slug}`));
 function hints(path) {
   if (path === '/') return { changefreq: 'weekly', priority: '1.0' };
   if (hubs.includes(path) || path === '/services')

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/inventory-tracking",
+      "destination": "/retail/inventory-tracking",
+      "permanent": true
+    },
+    {
+      "source": "/order-automation",
+      "destination": "/retail/order-automation",
+      "permanent": true
+    },
+    {
+      "source": "/returns-handling",
+      "destination": "/retail/returns-handling",
+      "permanent": true
+    },
+    {
+      "source": "/client-onboarding",
+      "destination": "/finance/client-onboarding",
+      "permanent": true
+    },
+    {
+      "source": "/document-collection",
+      "destination": "/finance/document-collection",
+      "permanent": true
+    },
+    {
+      "source": "/reporting-dashboards",
+      "destination": "/finance/reporting-dashboards",
+      "permanent": true
+    },
+    {
+      "source": "/lead-tracking",
+      "destination": "/marketing/lead-tracking",
+      "permanent": true
+    },
+    {
+      "source": "/client-reporting",
+      "destination": "/marketing/client-reporting",
+      "permanent": true
+    },
+    {
+      "source": "/content-workflows",
+      "destination": "/marketing/content-workflows",
+      "permanent": true
+    },
+    {
+      "source": "/online-booking",
+      "destination": "/cleaning/online-booking",
+      "permanent": true
+    },
+    {
+      "source": "/crew-scheduling",
+      "destination": "/cleaning/crew-scheduling",
+      "permanent": true
+    },
+    {
+      "source": "/quotes-and-invoices",
+      "destination": "/cleaning/quotes-and-invoices",
+      "permanent": true
+    },
+    {
+      "source": "/patient-booking",
+      "destination": "/clinics/patient-booking",
+      "permanent": true
+    },
+    {
+      "source": "/intake-forms",
+      "destination": "/clinics/intake-forms",
+      "permanent": true
+    },
+    {
+      "source": "/appointment-reminders",
+      "destination": "/clinics/appointment-reminders",
+      "permanent": true
+    }
+  ]
+}

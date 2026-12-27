@@ -10,7 +10,7 @@ export interface PageInfo {
 }
 
 const absolute = (path: string) => new URL(path, SITE.url).href;
-const serviceId = (page: { slug: string }) => ({ '@id': `${absolute(page.slug)}#service` });
+const serviceId = (path: string) => ({ '@id': `${absolute(path)}#service` });
 const BUSINESS_ID = { '@id': `${absolute('/')}#business` };
 
 /** Builds the schema.org data that tells search engines how the pages relate. */
@@ -46,6 +46,8 @@ export function buildSchema({ path, title, description, service, project }: Page
   }
 
   if (service) {
+    const hubPath = `/${service.slug}`;
+    const spokePath = (spoke: Project) => `${hubPath}/${spoke.slug}`;
     graph.push(
       {
         // The hub collects its spokes; each spoke is part of its hub.
@@ -55,14 +57,14 @@ export function buildSchema({ path, title, description, service, project }: Page
         name: title,
         description,
         breadcrumb: { '@id': `${url}#breadcrumb` },
-        mainEntity: serviceId(project ?? service),
+        mainEntity: serviceId(path),
         ...(project
-          ? { isPartOf: { '@id': absolute(service.slug) } }
-          : { hasPart: service.projects.map((spoke) => ({ '@id': absolute(spoke.slug) })) }),
+          ? { isPartOf: { '@id': absolute(hubPath) } }
+          : { hasPart: service.projects.map((spoke) => ({ '@id': absolute(spokePath(spoke)) })) }),
       },
       {
         '@type': 'Service',
-        ...serviceId(project ?? service),
+        ...serviceId(path),
         name: title,
         serviceType: project ? project.name : 'Custom app development',
         description,
@@ -72,9 +74,10 @@ export function buildSchema({ path, title, description, service, project }: Page
         audience: { '@type': 'BusinessAudience', audienceType: service.audience },
         ...(project
           ? {
-              isRelatedTo: [service, ...service.projects.filter((p) => p !== project)].map(
-                serviceId,
-              ),
+              isRelatedTo: [
+                hubPath,
+                ...service.projects.filter((p) => p !== project).map(spokePath),
+              ].map(serviceId),
             }
           : {
               hasOfferCatalog: {
@@ -84,9 +87,9 @@ export function buildSchema({ path, title, description, service, project }: Page
                   '@type': 'Offer',
                   itemOffered: {
                     '@type': 'Service',
-                    ...serviceId(spoke),
+                    ...serviceId(spokePath(spoke)),
                     name: spoke.seo.title,
-                    url: absolute(spoke.slug),
+                    url: absolute(spokePath(spoke)),
                   },
                 })),
               },

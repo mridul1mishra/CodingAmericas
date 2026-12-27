@@ -7,7 +7,10 @@ import { MAIN_SERVICES, OTHER_SERVICES } from './services';
 export const MENU = [
   ...MAIN_SERVICES.map(({ slug, name, projects }) => ({
     name,
-    links: [{ slug, name: `All ${name.toLowerCase()} apps` }, ...projects],
+    links: [
+      { name: `All ${name.toLowerCase()} apps`, path: `/${slug}` },
+      ...projects.map((app) => ({ name: app.name, path: `/${slug}/${app.slug}` })),
+    ],
   })),
-  { name: 'Other', links: OTHER_SERVICES },
+  { name: 'Other', links: OTHER_SERVICES.map(({ slug, name }) => ({ name, path: `/${slug}` })) },
 ];

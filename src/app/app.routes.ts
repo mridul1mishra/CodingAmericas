@@ -6,7 +6,7 @@ const pageSeo = ({ seo }: Service | Project) => ({
   keywords: seo.keywords.join(', '),
 });
 
-/** A page for each industry (/finance) and each project (/client-onboarding). */
+/** A page for each industry (/finance) and each project (/finance/client-onboarding). */
 const servicePages: Routes = SERVICES.flatMap((service) => [
   {
     path: service.slug,
@@ -15,7 +15,7 @@ const servicePages: Routes = SERVICES.flatMap((service) => [
     loadComponent: () => import('./pages/industry/industry').then((m) => m.Industry),
   },
   ...service.projects.map((project) => ({
-    path: project.slug,
+    path: `${service.slug}/${project.slug}`,
     title: project.seo.title,
     data: { service, project, ...pageSeo(project) },
     loadComponent: () => import('./pages/project/project').then((m) => m.ProjectPage),

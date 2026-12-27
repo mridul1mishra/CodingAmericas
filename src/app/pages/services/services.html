@@ -17,7 +17,7 @@
           <app-card
             [title]="project.name"
             [description]="project.summary"
-            [link]="'/' + project.slug"
+            [link]="'/' + service.slug + '/' + project.slug"
           />
         </li>
       }
