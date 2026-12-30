@@ -76,5 +76,15 @@
       "destination": "/clinics/appointment-reminders",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/admin/visits",
+      "destination": "/api/visits"
+    },
+    {
+      "source": "/admin/:page(visits?)/:passcode",
+      "destination": "/api/visits?passcode=:passcode"
+    }
   ]
 }

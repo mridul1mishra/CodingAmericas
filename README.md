@@ -19,6 +19,24 @@ Then open http://localhost:4200.
 - Industries and projects: `src/app/data/services.ts` (each `slug` is part of the page address, such as `/finance/client-onboarding`, and `seo` holds its search title, description, and keywords)
 - Colors and fonts: `src/styles.scss`
 
+## Site visits page
+
+Open `/admin/visit/<passcode>` to see who visited the live site. That signs your browser in for
+30 days, after which the address is `/admin/visits`.
+
+It needs one setting in Vercel, under Settings > Environment Variables, for Production. Never put
+it in a file here.
+
+- `DATABASE_URL`: the pooled connection string from Neon
+
+To make a private link, run `server/create-admin-link.sql` in Neon's SQL Editor. To see it again, run
+`select id, name, link, created_at from admin_links;` there. Deleting a row from
+the `admin_links` table cancels that link and signs out every browser that used it.
+
+`middleware.js` records each page request, and `api/track.mjs` records pages opened by clicking
+links. Records are deleted after about 30 days. Nothing is recorded on localhost.
+Run `npm run test:admin` to test it.
+
 ## Test and publish
 
     npm test
