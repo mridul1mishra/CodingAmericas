@@ -1,8 +1,7 @@
 // Runs on Vercel before each page is served, and records the visit. Bots are included.
-// It never blocks or changes the page, even if the database is down.
+// Every page of the site depends on this file, so it must never fail. The tracking code is loaded
+// separately, in the background: if any of it breaks, the visit is lost but the page still opens.
 import { next, waitUntil } from '@vercel/functions';
-import { shouldRecord, visitFrom } from './server/request.mjs';
-import { connect, saveVisit } from './server/store.mjs';
 
 export const config = {
   runtime: 'nodejs',
@@ -13,14 +12,15 @@ export const config = {
 };
 
 export default function middleware(request) {
-  try {
-    const sql = connect();
-    if (sql && shouldRecord()) {
-      const visit = visitFrom(request, new URL(request.url).pathname);
-      waitUntil(saveVisit(sql, visit).catch((error) => console.error('Visit not saved:', error)));
-    }
-  } catch (error) {
-    console.error('Visit not saved:', error);
-  }
+  waitUntil(record(request).catch((error) => console.error('Visit not saved:', error)));
   return next();
+}
+
+async function record(request) {
+  const { shouldRecord, visitFrom } = await import('./server/request.mjs');
+  const { connect, saveVisit } = await import('./server/store.mjs');
+  const sql = connect();
+  if (sql && shouldRecord()) {
+    await saveVisit(sql, visitFrom(request, new URL(request.url).pathname));
+  }
 }

@@ -76,3 +76,17 @@ test('a private link signs the browser in and leaves the address bar', async () 
     assert.equal(next.status, 200);
   }
 });
+
+test('pages still open when a visit cannot be saved', async () => {
+  const before = process.env.DATABASE_URL;
+  process.env.DATABASE_URL = 'not a database address';
+  try {
+    const { default: middleware } = await import('../middleware.js');
+    const response = middleware(new Request('https://example.test/finance'));
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('x-middleware-next'), '1');
+  } finally {
+    if (before === undefined) delete process.env.DATABASE_URL;
+    else process.env.DATABASE_URL = before;
+  }
+});
