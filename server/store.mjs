@@ -28,10 +28,15 @@ export async function createTables(sql) {
     id bigint generated always as identity primary key,
     name text not null, passcode_hash text not null unique, link text,
     created_at timestamptz not null default now())`);
+  await sql.query(`create table if not exists enquiries (
+    id bigint generated always as identity primary key,
+    at timestamptz not null default now(),
+    name text not null, email text not null, budget text,
+    message text not null, ip text)`);
 }
 
 /** Runs a query, creating the tables first if this is a new database. */
-async function run(sql, text, values = []) {
+export async function run(sql, text, values = []) {
   try {
     return await sql.query(text, values);
   } catch (error) {
@@ -65,6 +70,12 @@ export async function saveVisit(sql, { ip, city, country, path, userAgent }) {
 export async function deleteOld(sql) {
   await run(sql, `delete from visits where at < now() - interval '${KEEP_DAYS} days'`);
   await run(sql, `delete from failed_logins where at < now() - interval '1 day'`);
+  // Messages are kept, but not the address they were sent from.
+  await run(
+    sql,
+    `update enquiries set ip = null
+     where ip is not null and at < now() - interval '${KEEP_DAYS} days'`,
+  );
 }
 
 /** Totals for one day, for each kind and bot name. */

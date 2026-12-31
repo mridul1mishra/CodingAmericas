@@ -52,7 +52,10 @@ export const routes: Routes = [
   {
     path: 'contact',
     title: 'Contact',
-    data: { description: 'Tell us what you want to build.' },
+    data: {
+      description:
+        'Tell us what your business needs. Send CodingAmericas a message about your custom software project, and we will reply by email.',
+    },
     loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
   },
   {
@@ -60,7 +63,7 @@ export const routes: Routes = [
     title: 'Privacy policy',
     data: {
       description:
-        'What CodingAmericas collects when you visit this site or email us, how long we keep it, and how to ask us to delete it.',
+        'What CodingAmericas collects when you visit this site or contact us, how long we keep it, and how to ask us to delete it.',
     },
     loadComponent: () => import('./pages/privacy/privacy').then((m) => m.Privacy),
   },

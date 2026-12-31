@@ -1,4 +1,45 @@
 <app-breadcrumb current="Contact" />
 <h1>Tell us about your project</h1>
-<p class="lead">Email us what you want to build, who will use it, and when you need it.</p>
-<a class="button" [href]="'mailto:' + site.email">Email {{ site.email }}</a>
+<p class="lead">Tell us what you need, who will use it, and when you need it.</p>
+
+@if (state() !== 'sent') {
+  <!-- The method and action keep the details private if the form is sent before the page is ready. -->
+  <form method="post" action="/api/contact" (submit)="send($event)">
+    <label for="name">Your name</label>
+    <input id="name" name="name" autocomplete="name" maxlength="100" required />
+
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required />
+
+    <label for="message">What do you need?</label>
+    <textarea id="message" name="message" rows="6" maxlength="5000" required></textarea>
+
+    <label for="budget">Rough budget (optional)</label>
+    <select id="budget" name="budget">
+      <option value="">Choose one</option>
+      @for (budget of budgets; track budget) {
+        <option>{{ budget }}</option>
+      }
+    </select>
+
+    <!-- Hidden from people. Bots fill it in, which gives them away. -->
+    <div class="trap" aria-hidden="true">
+      <label for="website">Leave this empty</label>
+      <input id="website" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <p class="note">
+      We use these details to reply to you. See our <a routerLink="/privacy">privacy policy</a>.
+    </p>
+    <button class="button" [disabled]="state() === 'sending'">
+      {{ state() === 'sending' ? 'Sending…' : 'Send message' }}
+    </button>
+  </form>
+}
+
+<!-- Always on the page, so screen readers announce the result. -->
+<p class="result" role="status" [class.failed]="state() === 'failed'">{{ message() }}</p>
+
+<p>
+  Prefer email? Write to <a [href]="'mailto:' + site.email">{{ site.email }}</a>.
+</p>

@@ -37,6 +37,14 @@ the `admin_links` table cancels that link and signs out every browser that used 
 links. Records are deleted after about 30 days. Nothing is recorded on localhost.
 Run `npm run test:admin` to test it.
 
+## Contact form
+
+`api/contact.mjs` receives the form on the Contact page. Every message is saved in the `enquiries`
+table, and shown at `/admin/visits?view=enquiries`. No email is sent, so check that page often.
+
+The form cannot send on localhost, because the API only runs on Vercel. If you change what the form
+asks for, update the privacy page too.
+
 ## Test and publish
 
     npm test

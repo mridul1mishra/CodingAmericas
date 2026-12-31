@@ -94,6 +94,7 @@ summary { cursor: pointer; }
 </head>
 <body>
 <h1>Site visits</h1>
+<p><a href="/admin/visits?view=enquiries">See enquiries from the contact form</a></p>
 <form action="/admin/visits">
 <label>Day (New York time) <select name="day">${options(
     days.map((d) => [d, d]),
@@ -155,6 +156,42 @@ export function renderLog(rows) {
       ].join('\t'),
     )
     .join('\n');
+}
+
+/** The messages sent with the form on the Contact page. */
+export function renderEnquiries(rows) {
+  const h = escapeHtml;
+  const items = rows
+    .map(
+      (row) => `<article>
+<h2>${h(row.name)}</h2>
+<p><a href="mailto:${h(encodeURIComponent(row.email))}">${h(row.email)}</a><br>
+${h(formatTime(row.at))} (New York) &middot; Budget: ${h(row.budget || 'Not given')}</p>
+<p class="message">${h(row.message)}</p>
+</article>`,
+    )
+    .join('');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Enquiries</title>
+<style>
+body { max-width: 48rem; margin: 1.5rem; color: #1a1a1a; font: 16px/1.5 'Segoe UI', system-ui, sans-serif; background: #f7f7f7; }
+a { color: #0b3fc4; }
+article { margin: 1rem 0; padding: 1rem 1.25rem; background: #fff; border: 1px solid #ddd; border-radius: 8px; overflow-wrap: anywhere; }
+h2 { margin: 0; font-size: 1.125rem; }
+.message { margin-bottom: 0; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>Enquiries</h1>
+<p><a href="/admin/visits">Back to site visits</a></p>
+${items || '<p>No messages yet.</p>'}
+</body>
+</html>`;
 }
 
 /** Shown instead of the table when something still needs setting up. */

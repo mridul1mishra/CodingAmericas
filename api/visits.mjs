@@ -3,7 +3,8 @@
 // to a cookie so that it does not stay in the address bar. Valid passcodes are kept, as hashes, in
 // the admin_links table: server/create-admin-link.sql makes them.
 import { ipAddress } from '@vercel/functions';
-import { renderLog, renderMessage, renderPage } from '../server/admin-page.mjs';
+import { renderEnquiries, renderLog, renderMessage, renderPage } from '../server/admin-page.mjs';
+import { listEnquiries } from '../server/enquiries.mjs';
 import {
   connect,
   deleteOld,
@@ -66,6 +67,9 @@ async function signIn(request, passcode, sql) {
 }
 
 async function showVisits(params, sql) {
+  if (params.get('view') === 'enquiries') {
+    return html(200, renderEnquiries(await listEnquiries(sql)));
+  }
   const days = lastDays(30);
   const pick = (name, allowed) =>
     allowed.includes(params.get(name)) ? params.get(name) : allowed[0];
