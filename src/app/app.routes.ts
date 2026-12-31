@@ -41,6 +41,15 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/services/services').then((m) => m.Services),
   },
   {
+    path: 'about',
+    title: 'About us',
+    data: {
+      description:
+        'CodingAmericas builds custom software for US businesses. We are part of Celer Systems, headquartered in Folsom, California.',
+    },
+    loadComponent: () => import('./pages/about/about').then((m) => m.About),
+  },
+  {
     path: 'contact',
     title: 'Contact',
     data: { description: 'Tell us what you want to build.' },
