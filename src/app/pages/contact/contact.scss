@@ -1,3 +1,7 @@
+h1:focus {
+  outline: none;
+}
+
 form {
   display: grid;
   max-width: 36rem;
@@ -52,6 +56,12 @@ textarea {
 
   &:empty {
     margin: 0.75rem 0;
+  }
+
+  &.sent {
+    margin: 0 0 1rem;
+    color: inherit;
+    font-weight: 400;
   }
 
   &.failed {

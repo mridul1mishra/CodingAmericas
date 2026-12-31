@@ -28,10 +28,15 @@ export function readEnquiry(form) {
 
 const text = (value) => (typeof value === 'string' ? value : '');
 
+/** Saves a message, unless the same person sent the same one in the last day. */
 export function saveEnquiry(sql, { name, email, budget, message }, ip) {
   return run(
     sql,
-    'insert into enquiries (name, email, budget, message, ip) values ($1, $2, $3, $4, $5)',
+    `insert into enquiries (name, email, budget, message, ip)
+     select $1::text, $2::text, $3::text, $4::text, $5::text
+     where not exists (
+       select 1 from enquiries
+       where email = $2::text and message = $4::text and at > now() - interval '1 day')`,
     [name, email, budget || null, message, ip],
   );
 }

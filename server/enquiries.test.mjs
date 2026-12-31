@@ -37,7 +37,7 @@ test('saves a message', async () => {
   const sql = fakeDatabase();
   const response = await send(GOOD, sql);
   assert.equal(response.status, 200);
-  assert.match((await response.json()).message, /Thank you/);
+  assert.match((await response.json()).message, /We have your message/);
   assert.equal(sql.saved.length, 1);
 });
 

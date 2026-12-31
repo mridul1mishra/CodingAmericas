@@ -22,7 +22,7 @@ export async function handle(request, sql) {
   } catch {
     return reply(400, 'Something was missing. Please try again.');
   }
-  const thanks = 'Thank you. We have your message and will reply by email.';
+  const thanks = 'We have your message and will reply by email.';
   // People cannot see this box, so only bots fill it in. They are told it worked.
   if (form.get('website')) return reply(200, thanks);
 

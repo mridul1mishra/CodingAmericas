@@ -158,14 +158,15 @@ describe('site', () => {
   it('sends the contact form and thanks the visitor', async () => {
     const send = vi
       .spyOn(globalThis, 'fetch')
-      .mockResolvedValue(Response.json({ message: 'Thank you.' }));
+      .mockResolvedValue(Response.json({ message: 'We have it.' }));
     const harness = await RouterTestingHarness.create('/contact');
     const page = harness.routeNativeElement!;
     page.querySelector<HTMLInputElement>('#name')!.value = 'Ana';
     page.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
     await vi.waitFor(() => expect(page.querySelector('form')).toBeNull());
     expect((send.mock.calls[0][1]?.body as FormData).get('name')).toBe('Ana');
-    expect(page.querySelector('[role="status"]')?.textContent).toBe('Thank you.');
+    expect(page.querySelector('[role="status"]')?.textContent?.trim()).toBe('We have it.');
+    expect(page.querySelector('h1')?.textContent?.trim()).toBe('Thank you');
     send.mockRestore();
   });
 

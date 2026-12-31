@@ -1,8 +1,10 @@
 <app-breadcrumb current="Contact" />
-<h1>Tell us about your project</h1>
-<p class="lead">Tell us what you need, who will use it, and when you need it.</p>
+<h1 #heading tabindex="-1">
+  {{ state() === 'sent' ? 'Thank you' : 'Tell us about your project' }}
+</h1>
 
 @if (state() !== 'sent') {
+  <p class="lead">Tell us what you need, who will use it, and when you need it.</p>
   <!-- The method and action keep the details private if the form is sent before the page is ready. -->
   <form method="post" action="/api/contact" (submit)="send($event)">
     <label for="name">Your name</label>
@@ -38,8 +40,22 @@
 }
 
 <!-- Always on the page, so screen readers announce the result. -->
-<p class="result" role="status" [class.failed]="state() === 'failed'">{{ message() }}</p>
-
-<p>
-  Prefer email? Write to <a [href]="'mailto:' + site.email">{{ site.email }}</a>.
+<p
+  class="result"
+  role="status"
+  [class.failed]="state() === 'failed'"
+  [class.sent]="state() === 'sent'"
+>
+  {{ message() }}
 </p>
+
+@if (state() === 'sent') {
+  <p>
+    Forgot something? Email <a [href]="'mailto:' + site.email">{{ site.email }}</a>.
+  </p>
+  <a class="button" routerLink="/services">See the apps we build</a>
+} @else {
+  <p>
+    Prefer email? Write to <a [href]="'mailto:' + site.email">{{ site.email }}</a>.
+  </p>
+}
