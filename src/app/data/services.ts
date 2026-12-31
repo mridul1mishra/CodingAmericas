@@ -20,15 +20,43 @@ export interface Project {
   /** How it works with the other apps for the same industry. */
   support: string;
   features: string[];
+  /** Fuller content, shown below the steps. */
+  sections?: Section[];
+  questions?: Question[];
+  /** Pages one level deeper, in the order a customer needs them. */
+  guides?: Guide[];
 }
 
-/** An extra section on a hub page. */
+/** A page at /<industry>/<app>/<slug> that covers several use cases for that app. */
+export interface Guide {
+  slug: string;
+  name: string;
+  seo: Seo;
+  summary: string;
+  /** A file in the public folder for the reader to keep. */
+  download?: { file: string; label: string; note: string };
+  sections: Section[];
+  questions: Question[];
+  /** Where the reader should go next. The link is a path on this site. */
+  next: { heading: string; text: string; link: string; label: string };
+}
+
+export interface Question {
+  question: string;
+  answer: string;
+}
+
+/** An extra section on a hub or app page. */
 export interface Section {
   heading: string;
+  /** Guides only: lists this section on the app page under this short name, and links to it. */
+  useCase?: { id: string; name: string };
   text: string;
   /** Shows the points as numbered steps instead of bullets. */
   numbered?: boolean;
-  /** Each point can start with a bold lead, which can link to one of this hub's apps by slug. */
+  /** The first column names each row. */
+  table?: { caption: string; columns: string[]; rows: string[][] };
+  /** Each point can start with a bold lead, which can link to a page under this hub by its slug. */
   points?: { lead?: string; app?: string; text: string }[];
 }
 
@@ -49,7 +77,7 @@ export interface Service {
   together: string;
   /** Fuller content, shown between the apps and the questions. */
   sections?: Section[];
-  questions: { question: string; answer: string }[];
+  questions: Question[];
   projects: Project[];
 }
 
@@ -627,11 +655,11 @@ export const SERVICES: Service[] = [
         seo: {
           title: 'Janitorial scheduling software',
           description:
-            'Assign jobs, plan the day, and tell crews about changes right away, with notes and checklists on their phones. Custom built for US cleaning companies.',
+            'Custom janitorial scheduling software for US cleaning companies. Plan crews across sites, cover sick calls, and send job notes to every phone.',
           keywords: [
             'janitorial scheduling software',
-            'cleaning crew scheduling',
-            'commercial cleaning staff scheduling',
+            'commercial cleaning scheduling software',
+            'cleaning business scheduling software',
           ],
         },
         summary: 'Assign jobs, plan the day, and tell crews about changes right away.',
@@ -648,6 +676,493 @@ export const SERVICES: Service[] = [
           'A calendar of jobs by crew and by day',
           'Addresses, notes, and checklists on each crew member’s phone',
           'Alerts when a job is moved or canceled',
+        ],
+        sections: [
+          {
+            heading: 'Ready-made or custom?',
+            text: 'Start with a ready-made tool if you run a few crews with simple, repeating jobs. It costs little and you can try it this week. Custom software is worth a look when:',
+            points: [
+              {
+                text: 'You manage many sites, and each contract has its own rules, hours, or reports.',
+              },
+              {
+                text: 'Your office copies hours from the schedule into payroll or invoices by hand.',
+              },
+              {
+                text: 'Clients ask for proof of service in a format your current tool cannot produce.',
+              },
+              { text: 'You like the tools you have and need them to share information.' },
+            ],
+          },
+          {
+            heading: 'What affects the cost',
+            text: 'These make the biggest difference to a scheduling project:',
+            points: [
+              {
+                lead: 'Scheduling rules:',
+                text: 'a shared calendar is simple, and automatic shift matching is not.',
+              },
+              {
+                lead: 'Time tracking:',
+                text: 'checking in by phone or location adds work and needs clear rules for staff privacy.',
+              },
+              {
+                lead: 'Connections:',
+                text: 'each payroll or accounting link adds setup and testing.',
+              },
+              {
+                lead: 'Languages:',
+                text: 'crews may need the app in Spanish or other languages as well as English.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'What is janitorial scheduling software?',
+            answer:
+              'It is software that plans which cleaners work at which buildings and when. It usually covers repeat visits, shift changes, site instructions, and a record of the work done.',
+          },
+          {
+            question: 'Can cleaners use it without installing an app?',
+            answer: 'Yes. It can run in a phone browser, so cleaners open a link and sign in.',
+          },
+          {
+            question: 'Can it connect to the tools we already use?',
+            answer:
+              'Often, yes. Common requests include QuickBooks, Gusto, and Google Calendar. We check what each one allows before we quote.',
+          },
+          {
+            question: 'Can we move over from a spreadsheet?',
+            answer:
+              'Yes. Your sites, staff, and repeat visits can usually be loaded from the spreadsheet, so nobody types them in again.',
+          },
+        ],
+        guides: [
+          {
+            slug: 'planning-cleaning-schedules',
+            name: 'Planning work across buildings',
+            seo: {
+              title: 'Janitorial cleaning schedules and planning',
+              description:
+                'Plan janitorial cleaning schedules across many buildings: repeat visits, one-time jobs, daytime cleaners, and staff hours. Free template included.',
+              keywords: [
+                'janitorial cleaning schedule',
+                'janitorial schedule template',
+                'commercial cleaning schedule template',
+                'office cleaning schedule template',
+              ],
+            },
+            summary:
+              'Decide what gets cleaned, how often, and who does it, for one building or fifty.',
+            download: {
+              file: 'janitorial-schedule-template.csv',
+              label: 'Download the schedule template',
+              note: 'Free, with no sign-up. It opens in Excel and Google Sheets.',
+            },
+            sections: [
+              {
+                heading: 'Repeat visits',
+                useCase: {
+                  id: 'repeat-visits',
+                  name: 'Repeat nightly, weekly, and monthly visits',
+                },
+                text: 'Most janitorial work repeats, but not all at the same pace. Set how often each task is done, so weekly and monthly jobs are not forgotten. This example is for an office building. Your contract decides the final list.',
+                table: {
+                  caption: 'Janitorial tasks by area and how often to do them',
+                  columns: ['Area', 'Every visit', 'Weekly', 'Monthly'],
+                  rows: [
+                    [
+                      'Restrooms',
+                      'Clean and disinfect toilets, sinks, and handles; refill supplies; mop',
+                      'Wipe partitions and walls',
+                      'Descale fixtures; clean vents',
+                    ],
+                    [
+                      'Entrance and lobby',
+                      'Vacuum mats; clean door glass; mop',
+                      'Dust furniture and ledges',
+                      'Clean light fixtures',
+                    ],
+                    [
+                      'Offices',
+                      'Empty trash; vacuum walkways',
+                      'Dust desks and sills; vacuum fully',
+                      'Clean blinds and baseboards',
+                    ],
+                    [
+                      'Break room',
+                      'Wipe counters and tables; clean sink; mop',
+                      'Clean inside the microwave',
+                      'Clean inside the refrigerator',
+                    ],
+                    [
+                      'Halls and stairs',
+                      'Spot clean spills; remove trash',
+                      'Vacuum or mop fully; wipe rails',
+                      'Dust high areas',
+                    ],
+                  ],
+                },
+              },
+              {
+                heading: 'Many buildings in one plan',
+                useCase: { id: 'many-buildings', name: 'Many buildings and several crews' },
+                text: 'A schedule for each building hides problems between them. Looking at every building together shows:',
+                points: [
+                  { lead: 'Clashes:', text: 'one cleaner booked in two places at once.' },
+                  {
+                    lead: 'Travel:',
+                    text: 'buildings that are close together, so one crew can cover them in one trip.',
+                  },
+                  {
+                    lead: 'Gaps:',
+                    text: 'a visit with nobody assigned, while there is still time to fix it.',
+                  },
+                  {
+                    lead: 'Holidays:',
+                    text: 'which clients are closed, and which still expect a visit.',
+                  },
+                ],
+              },
+              {
+                heading: 'One-time and seasonal jobs',
+                useCase: {
+                  id: 'one-time-jobs',
+                  name: 'One-time jobs, such as floors, carpets, and windows',
+                },
+                text: 'Floor waxing, carpet cleaning, and windows do not fit the nightly routine. They need their own place in the plan:',
+                points: [
+                  {
+                    lead: 'Time:',
+                    text: 'more hours than a normal visit, and often a weekend so floors can dry.',
+                  },
+                  {
+                    lead: 'Equipment:',
+                    text: 'a floor machine or lift that only one crew can use at a time.',
+                  },
+                  {
+                    lead: 'Price:',
+                    text: 'work outside the contract should reach the invoice as an extra.',
+                  },
+                  {
+                    lead: 'Reminders:',
+                    text: 'a job due every six months is easy to miss, and easy to sell again.',
+                  },
+                ],
+              },
+              {
+                heading: 'The right people for each building',
+                useCase: {
+                  id: 'right-people',
+                  name: 'Matching trained or cleared staff to a building',
+                },
+                text: 'Some buildings cannot take just anyone who is free. Record what each site requires, and what each cleaner has:',
+                points: [
+                  {
+                    lead: 'Clearance:',
+                    text: 'background checks or badges for schools, banks, and secure offices.',
+                  },
+                  { lead: 'Training:', text: 'medical areas, chemicals, or floor machines.' },
+                  {
+                    lead: 'Expiry dates:',
+                    text: 'a warning before a badge or certificate runs out.',
+                  },
+                  {
+                    lead: 'Client requests:',
+                    text: 'the cleaner they like, and anyone they asked you not to send.',
+                  },
+                ],
+              },
+              {
+                heading: 'Daytime cleaners',
+                useCase: {
+                  id: 'daytime-cleaners',
+                  name: 'Daytime cleaners, also called day porters',
+                },
+                text: 'Day porters work while the building is open, so their day is a loop, not a list. Plan rounds of the restrooms, lobby, and break rooms at set times. Leave free time between rounds for spills and requests, and plan who covers lunch.',
+              },
+              {
+                heading: 'How many staff hours does a building need?',
+                useCase: { id: 'staff-hours', name: 'Working out staff hours' },
+                text: 'Divide the cleaning area by how much one person can clean in an hour. This is sometimes called workloading. For example, if a building has 20,000 square feet and a cleaner covers 4,000 square feet an hour, a visit takes 5 staff hours. Two cleaners would need about two and a half hours.',
+                points: [
+                  {
+                    lead: 'Use your own rate.',
+                    text: 'The 4,000 here is only an example. Restrooms are much slower than open offices.',
+                  },
+                  {
+                    lead: 'Add travel and setup.',
+                    text: 'Parking, alarms, and filling carts take time on every visit.',
+                  },
+                  {
+                    lead: 'Check it after two weeks.',
+                    text: 'Compare the plan with the real hours, and fix the difference.',
+                  },
+                ],
+              },
+              {
+                heading: 'Moving on from a spreadsheet',
+                useCase: { id: 'from-a-spreadsheet', name: 'Moving on from Excel or paper' },
+                text: 'A spreadsheet is fine for a few buildings and a steady team. You have probably outgrown it when:',
+                points: [
+                  { text: 'Cleaners work from an old copy, or ask which version is right.' },
+                  { text: 'Two people are sent to one building, and nobody to another.' },
+                  { text: 'Someone types the same hours again for payroll.' },
+                ],
+              },
+            ],
+            questions: [
+              {
+                question: 'What should a janitorial schedule include?',
+                answer:
+                  'The building, each area, the tasks, how often they are done, the expected time, the cleaner, and a backup. Keep access times and alarm instructions somewhere safer than a shared sheet.',
+              },
+              {
+                question: 'How often should an office be cleaned?',
+                answer:
+                  'It depends on how many people use it. Restrooms and break rooms usually need attention every working day, while a quiet office may need only a few visits a week.',
+              },
+              {
+                question: 'Is a schedule the same as a checklist?',
+                answer:
+                  'No. The schedule says who goes where and when. The checklist says what to do there. You need both, and each visit should link to its checklist.',
+              },
+            ],
+            next: {
+              heading: 'Next: what happens when the plan changes',
+              text: 'A good plan still meets sick calls, no-shows, and last-minute requests. See how to handle them and show clients that the work was done.',
+              link: '/cleaning/crew-scheduling/shift-coverage-and-time-tracking',
+              label: 'See running shifts and proof of work',
+            },
+          },
+          {
+            slug: 'shift-coverage-and-time-tracking',
+            name: 'Running shifts and proof of work',
+            seo: {
+              title: 'Janitorial shift coverage and time tracking',
+              description:
+                'Cover sick calls and no-shows, manage night shifts and overtime, track janitorial hours, inspect buildings, and give clients proof of the work.',
+              keywords: [
+                'janitorial time tracking',
+                'janitorial time and attendance software',
+                'janitorial inspection software',
+                'cleaning shift coverage',
+              ],
+            },
+            summary:
+              'Keep every building covered when plans change, then show clients that the work was done.',
+            sections: [
+              {
+                heading: 'When someone calls in sick',
+                useCase: { id: 'sick-calls', name: 'Covering sick calls' },
+                numbered: true,
+                text: 'This is where a spreadsheet or group text breaks down. A good system turns it into a few quick steps:',
+                points: [
+                  {
+                    lead: 'Mark the person as out.',
+                    text: 'Every shift they were due to work is flagged at once.',
+                  },
+                  {
+                    lead: 'See who can cover.',
+                    text: 'The list shows who is free, trained for the site, and not close to overtime.',
+                  },
+                  {
+                    lead: 'Send the offer.',
+                    text: 'The first person to accept gets the shift, and the others are told it is filled.',
+                  },
+                  {
+                    lead: 'Update the site.',
+                    text: 'The new cleaner gets the address, access details, and checklist straight away.',
+                  },
+                ],
+              },
+              {
+                heading: 'When nobody shows up',
+                useCase: { id: 'no-shows', name: 'Catching no-shows before the client does' },
+                text: 'A no-show is worse than a sick call, because nobody tells you. The aim is to find out within minutes, not the next morning:',
+                points: [
+                  {
+                    lead: 'Late alert:',
+                    text: 'the supervisor gets a message if nobody has checked in, such as 15 minutes after the start.',
+                  },
+                  {
+                    lead: 'Backup first:',
+                    text: 'the alert shows the backup for that building and how to reach them.',
+                  },
+                  {
+                    lead: 'A clear policy:',
+                    text: 'write down how staff report an absence and what happens if they do not. Apply it the same way to everyone.',
+                  },
+                  {
+                    lead: 'A record:',
+                    text: 'dates and reasons in one place, so talks with staff are based on facts.',
+                  },
+                ],
+              },
+              {
+                heading: 'Night shifts and overtime',
+                useCase: { id: 'nights-and-overtime', name: 'Night shifts and overtime' },
+                text: 'A shift from 10 p.m. to 6 a.m. belongs to two dates, and that is where simple tools make mistakes. Check that yours can handle:',
+                points: [
+                  {
+                    lead: 'Shifts past midnight:',
+                    text: 'one shift with one total, even at the end of a pay week.',
+                  },
+                  {
+                    lead: 'Hours across buildings:',
+                    text: 'three short jobs in one night still add up for the same person.',
+                  },
+                  {
+                    lead: 'Early warnings:',
+                    text: 'a flag before you assign the shift that causes overtime, not after payday.',
+                  },
+                  {
+                    lead: 'State rules:',
+                    text: 'some states, including California, also count overtime by the day. Confirm the rules with your payroll provider.',
+                  },
+                ],
+              },
+              {
+                heading: 'Last-minute client requests',
+                useCase: { id: 'client-requests', name: 'Last-minute client requests' },
+                text: 'A client calls about a spill, or an event tomorrow. If the request stays in a text message, it can be missed or never billed. Put it on the schedule with a cleaner, a time, and a price if it is extra work. Then tell the client when it is done.',
+              },
+              {
+                heading: 'Four ways to check in',
+                useCase: { id: 'check-in', name: 'Knowing who is on site' },
+                text: 'Cleaners often work alone and after hours, so the office needs a simple way to know that they arrived. Each method has a weak point:',
+                table: {
+                  caption: 'Ways for cleaners to check in, compared',
+                  columns: ['Method', 'Works well when', 'Watch out for'],
+                  rows: [
+                    [
+                      'Phone call from the site',
+                      'The building has a landline and phone signal is poor',
+                      'Fewer buildings have landlines now',
+                    ],
+                    [
+                      'Code on the wall',
+                      'You want proof without tracking location',
+                      'A photo of the code can be shared, unless the code changes',
+                    ],
+                    [
+                      'Phone location',
+                      'Cleaners visit many buildings',
+                      'Weak signal indoors, and privacy concerns',
+                    ],
+                    [
+                      'Shared tablet or time clock',
+                      'A crew works in one large building',
+                      'It costs money for each site and can break',
+                    ],
+                  ],
+                },
+              },
+              {
+                heading: 'Tracking staff fairly',
+                text: 'Time tracking works best when cleaners trust it. Before you start:',
+                points: [
+                  {
+                    lead: 'Explain it.',
+                    text: 'Tell staff what is recorded, when, and who can see it.',
+                  },
+                  {
+                    lead: 'Record less.',
+                    text: 'Check location at the start and end of a shift, not all night.',
+                  },
+                  {
+                    lead: 'Be careful with fingerprints and face scans.',
+                    text: 'Some states, including Illinois, have strict rules about them. Ask an employment lawyer first.',
+                  },
+                  {
+                    lead: 'Allow corrections.',
+                    text: 'Phones run out of battery. Let a supervisor fix a missed check-in and record the reason.',
+                  },
+                ],
+              },
+              {
+                heading: 'Inspections that lead to a fix',
+                useCase: { id: 'inspections', name: 'Inspections and quality checks' },
+                numbered: true,
+                text: 'An inspection is only useful if someone acts on it. A simple routine looks like this:',
+                points: [
+                  {
+                    lead: 'Score each area.',
+                    text: 'Use the same short list every time, so results can be compared.',
+                  },
+                  {
+                    lead: 'Add a photo.',
+                    text: 'A picture settles most disagreements about quality.',
+                  },
+                  {
+                    lead: 'Send the problem to a person.',
+                    text: 'Each issue gets an owner and a date, and goes on the next visit.',
+                  },
+                  {
+                    lead: 'Look for patterns.',
+                    text: 'One building that keeps slipping may need more hours, not a warning.',
+                  },
+                ],
+              },
+              {
+                heading: 'From hours to payroll and invoices',
+                useCase: {
+                  id: 'payroll-and-reports',
+                  name: 'Payroll, invoices, and client reports',
+                },
+                text: 'Once hours are recorded against each building, the office does not have to type them twice:',
+                points: [
+                  {
+                    lead: 'Payroll:',
+                    text: 'planned and actual hours side by side, so differences are checked before payday.',
+                  },
+                  {
+                    lead: 'Job costs:',
+                    text: 'labor hours for each contract, so you can see which ones lose money.',
+                  },
+                  {
+                    lead: 'Client reports:',
+                    text: 'visits, inspection scores, and fixes for the month, ready before the contract review.',
+                  },
+                  {
+                    lead: 'Quotes and invoices',
+                    app: 'quotes-and-invoices',
+                    text: 'start from finished work, including any extra jobs the client asked for.',
+                  },
+                ],
+              },
+            ],
+            questions: [
+              {
+                question: 'Can cleaners check in without a smartphone?',
+                answer:
+                  'Yes. They can call from a phone at the building, use a shared tablet, or have a supervisor check them in.',
+              },
+              {
+                question: 'What if there is no signal inside the building?',
+                answer:
+                  'An app can be built to save the check-in on the phone and send it when the signal returns. Ask about this early, because it affects the design.',
+              },
+              {
+                question: 'Can clients see inspections?',
+                answer:
+                  'If you want them to. A client view can show finished visits, scores, and fixes for their own buildings only.',
+              },
+              {
+                question: 'Will it warn us about overtime?',
+                answer:
+                  'It can flag a shift that would take someone over a limit you set. Your payroll provider or adviser should confirm the rules that apply to your staff.',
+              },
+            ],
+
+            next: {
+              heading: 'Next step: tell us how you work today',
+              text: 'Send us the number of buildings and cleaners you have, and the tools you use now. We will tell you if a ready-made tool would do the job.',
+              link: '/contact',
+              label: 'Tell us about your project',
+            },
+          },
         ],
       },
       {

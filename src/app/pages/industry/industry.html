@@ -33,40 +33,7 @@
   <p>{{ service().together }}</p>
 </section>
 
-@for (section of service().sections; track section.heading) {
-  <section class="text">
-    <h2>{{ section.heading }}</h2>
-    <p>{{ section.text }}</p>
-    @if (section.points; as points) {
-      @if (section.numbered) {
-        <ol>
-          @for (point of points; track point.text) {
-            <li>
-              <ng-container [ngTemplateOutlet]="pointText" [ngTemplateOutletContext]="{ point }" />
-            </li>
-          }
-        </ol>
-      } @else {
-        <ul>
-          @for (point of points; track point.text) {
-            <li>
-              <ng-container [ngTemplateOutlet]="pointText" [ngTemplateOutletContext]="{ point }" />
-            </li>
-          }
-        </ul>
-      }
-    }
-  </section>
-}
-
-<ng-template #pointText let-point="point">
-  @if (point.app) {
-    <a [routerLink]="['/', service().slug, point.app]">{{ point.lead }}</a>
-  } @else if (point.lead) {
-    <strong>{{ point.lead }}</strong>
-  }
-  {{ point.text }}
-</ng-template>
+<app-sections [sections]="service().sections" [hub]="service().slug" />
 
 <section class="text">
   <h2>Common questions</h2>

@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-/** Shows "Home > Parent > Current page". The current page is plain text, not a link. */
+/** Shows "Home > Parents > Current page". The current page is plain text, not a link. */
 @Component({
   imports: [RouterLink],
   selector: 'app-breadcrumb',
@@ -10,6 +10,6 @@ import { RouterLink } from '@angular/router';
 })
 export class Breadcrumb {
   readonly current = input.required<string>();
-  /** The page one level up. Leave it out when that is Home. */
-  readonly parent = input<{ name: string; link: string }>();
+  /** The pages between Home and this one, from the top down. */
+  readonly parents = input<{ name: string; link: string }[]>([]);
 }

@@ -46,6 +46,7 @@ export class SeoTitleStrategy extends TitleStrategy {
           description,
           service: route.data['service'],
           project: route.data['project'],
+          guide: route.data['guide'],
         }),
       );
     });

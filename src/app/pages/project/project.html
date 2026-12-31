@@ -1,5 +1,5 @@
 <app-breadcrumb
-  [parent]="{ name: service().name, link: '/' + service().slug }"
+  [parents]="[{ name: service().name, link: '/' + service().slug }]"
   [current]="project().name"
 />
 
@@ -34,6 +34,30 @@
   </ol>
 </section>
 
+@if (project().guides; as guides) {
+  <section class="text">
+    <h2>What do you need {{ project().seo.title.toLowerCase() }} for?</h2>
+    <p>Choose the closest match to go straight to it.</p>
+    @for (guide of guides; track guide.slug) {
+      <h3>
+        <a [routerLink]="guidePath(guide)">{{ guide.name }}</a>
+      </h3>
+      <p>{{ guide.summary }}</p>
+      <ul>
+        @for (section of guide.sections; track section.heading) {
+          @if (section.useCase; as useCase) {
+            <li>
+              <a [routerLink]="guidePath(guide)" [fragment]="useCase.id">{{ useCase.name }}</a>
+            </li>
+          }
+        }
+      </ul>
+    }
+  </section>
+}
+
+<app-sections [sections]="project().sections" [hub]="service().slug" />
+
 <section class="text">
   <h2>Part of a connected set</h2>
   <p>
@@ -43,6 +67,17 @@
     {{ project().support }}
   </p>
 </section>
+
+@if (project().questions; as questions) {
+  <section class="text">
+    <h2>Common questions</h2>
+    @for (item of questions; track item.question) {
+      <h3>{{ item.question }}</h3>
+      <p>{{ item.answer }}</p>
+    }
+    <a class="button" routerLink="/contact">Ask us a question</a>
+  </section>
+}
 
 <h2 class="more">More for {{ service().audience }}</h2>
 <ul class="cards">

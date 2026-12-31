@@ -46,11 +46,17 @@ await writeFile(datesFile, `${JSON.stringify(pages, null, 2)}\n`);
 // How important each page is within this site, and how often it is likely to change.
 const hubs = SERVICES.map((hub) => `/${hub.slug}`);
 const spokes = SERVICES.flatMap((hub) => hub.projects.map((spoke) => `/${hub.slug}/${spoke.slug}`));
+const guides = SERVICES.flatMap((hub) =>
+  hub.projects.flatMap((spoke) =>
+    (spoke.guides ?? []).map((guide) => `/${hub.slug}/${spoke.slug}/${guide.slug}`),
+  ),
+);
 function hints(path) {
   if (path === '/') return { changefreq: 'weekly', priority: '1.0' };
   if (hubs.includes(path) || path === '/services')
     return { changefreq: 'monthly', priority: '0.8' };
-  if (spokes.includes(path)) return { changefreq: 'monthly', priority: '0.6' };
+  if (spokes.includes(path) || guides.includes(path))
+    return { changefreq: 'monthly', priority: '0.6' };
   return { changefreq: 'yearly', priority: '0.5' };
 }
 

@@ -1,0 +1,39 @@
+<app-breadcrumb
+  [parents]="[
+    { name: service().name, link: hubPath() },
+    { name: project().name, link: appPath() },
+  ]"
+  [current]="guide().name"
+/>
+
+<h1>{{ guide().seo.title }}</h1>
+<p class="lead">{{ guide().summary }}</p>
+@if (guide().download; as download) {
+  <a class="button" [href]="'/' + download.file" download>{{ download.label }}</a>
+  <p>{{ download.note }}</p>
+}
+
+<app-sections [sections]="guide().sections" [hub]="service().slug" />
+
+<section class="text">
+  <h2>Common questions</h2>
+  @for (item of guide().questions; track item.question) {
+    <h3>{{ item.question }}</h3>
+    <p>{{ item.answer }}</p>
+  }
+</section>
+
+<section class="text">
+  <h2>{{ guide().next.heading }}</h2>
+  <p>{{ guide().next.text }}</p>
+  <a class="button" [routerLink]="guide().next.link">{{ guide().next.label }}</a>
+</section>
+
+<h2 class="more">More on {{ project().name.toLowerCase() }}</h2>
+<ul class="cards">
+  @for (page of related(); track page.link) {
+    <li>
+      <app-card [title]="page.title" [description]="page.text" [link]="page.link" />
+    </li>
+  }
+</ul>

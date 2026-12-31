@@ -8,8 +8,16 @@
     "content": "dbff293e5a55f643"
   },
   "/cleaning/crew-scheduling": {
-    "modified": "2026-12-27",
-    "content": "3cec850df0dd7aa9"
+    "modified": "2026-12-30",
+    "content": "77275d90247a791e"
+  },
+  "/cleaning/crew-scheduling/planning-cleaning-schedules": {
+    "modified": "2026-12-30",
+    "content": "f6d8653c729fd226"
+  },
+  "/cleaning/crew-scheduling/shift-coverage-and-time-tracking": {
+    "modified": "2026-12-30",
+    "content": "9dbc3d607f251546"
   },
   "/cleaning/online-booking": {
     "modified": "2026-12-27",

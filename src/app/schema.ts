@@ -1,4 +1,4 @@
-import { Project, Service } from './data/services';
+import { Guide, Project, Service } from './data/services';
 import { SITE } from './site.config';
 
 export interface PageInfo {
@@ -7,6 +7,7 @@ export interface PageInfo {
   description: string;
   service?: Service;
   project?: Project;
+  guide?: Guide;
 }
 
 const absolute = (path: string) => new URL(path, SITE.url).href;
@@ -14,11 +15,20 @@ const serviceId = (path: string) => ({ '@id': `${absolute(path)}#service` });
 const BUSINESS_ID = { '@id': `${absolute('/')}#business` };
 
 /** Builds the schema.org data that tells search engines how the pages relate. */
-export function buildSchema({ path, title, description, service, project }: PageInfo): object {
+export function buildSchema({
+  path,
+  title,
+  description,
+  service,
+  project,
+  guide,
+}: PageInfo): object {
   const url = absolute(path);
   const trail = [{ name: 'Home', path: '/' }];
   if (service) trail.push({ name: service.name, path: `/${service.slug}` });
-  if (project) trail.push({ name: project.name, path });
+  if (service && project)
+    trail.push({ name: project.name, path: `/${service.slug}/${project.slug}` });
+  if (guide) trail.push({ name: guide.name, path });
   if (!service && path !== '/') trail.push({ name: title, path });
 
   const graph: object[] = [
@@ -45,7 +55,20 @@ export function buildSchema({ path, title, description, service, project }: Page
     });
   }
 
-  if (service) {
+  if (service && project && guide) {
+    // A guide is part of its app page, and is about the app.
+    const appPath = `/${service.slug}/${project.slug}`;
+    graph.push({
+      '@type': 'WebPage',
+      '@id': url,
+      url,
+      name: title,
+      description,
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+      about: serviceId(appPath),
+      isPartOf: { '@id': absolute(appPath) },
+    });
+  } else if (service) {
     const hubPath = `/${service.slug}`;
     const spokePath = (spoke: Project) => `${hubPath}/${spoke.slug}`;
     graph.push(
@@ -59,7 +82,12 @@ export function buildSchema({ path, title, description, service, project }: Page
         breadcrumb: { '@id': `${url}#breadcrumb` },
         mainEntity: serviceId(path),
         ...(project
-          ? { isPartOf: { '@id': absolute(hubPath) } }
+          ? {
+              isPartOf: { '@id': absolute(hubPath) },
+              ...(project.guides && {
+                hasPart: project.guides.map(({ slug }) => ({ '@id': `${url}/${slug}` })),
+              }),
+            }
           : { hasPart: service.projects.map((spoke) => ({ '@id': absolute(spokePath(spoke)) })) }),
       },
       {
@@ -98,11 +126,12 @@ export function buildSchema({ path, title, description, service, project }: Page
     );
   }
 
-  if (service && !project) {
+  const questions = (guide ?? project ?? service)?.questions;
+  if (questions) {
     graph.push({
       '@type': 'FAQPage',
       '@id': `${url}#questions`,
-      mainEntity: service.questions.map(({ question, answer }) => ({
+      mainEntity: questions.map(({ question, answer }) => ({
         '@type': 'Question',
         name: question,
         acceptedAnswer: { '@type': 'Answer', text: answer },

@@ -1,12 +1,12 @@
 import { Routes } from '@angular/router';
-import { Project, SERVICES, Service } from './data/services';
+import { Guide, Project, SERVICES, Service } from './data/services';
 
-const pageSeo = ({ seo }: Service | Project) => ({
+const pageSeo = ({ seo }: Service | Project | Guide) => ({
   description: seo.description,
   keywords: seo.keywords.join(', '),
 });
 
-/** A page for each industry (/finance) and each project (/finance/client-onboarding). */
+/** A page for each industry (/finance), project (/finance/client-onboarding), and guide below it. */
 const servicePages: Routes = SERVICES.flatMap((service) => [
   {
     path: service.slug,
@@ -14,12 +14,20 @@ const servicePages: Routes = SERVICES.flatMap((service) => [
     data: { service, ...pageSeo(service) },
     loadComponent: () => import('./pages/industry/industry').then((m) => m.Industry),
   },
-  ...service.projects.map((project) => ({
-    path: `${service.slug}/${project.slug}`,
-    title: project.seo.title,
-    data: { service, project, ...pageSeo(project) },
-    loadComponent: () => import('./pages/project/project').then((m) => m.ProjectPage),
-  })),
+  ...service.projects.flatMap((project) => [
+    {
+      path: `${service.slug}/${project.slug}`,
+      title: project.seo.title,
+      data: { service, project, ...pageSeo(project) },
+      loadComponent: () => import('./pages/project/project').then((m) => m.ProjectPage),
+    },
+    ...(project.guides ?? []).map((guide) => ({
+      path: `${service.slug}/${project.slug}/${guide.slug}`,
+      title: guide.seo.title,
+      data: { service, project, guide, ...pageSeo(guide) },
+      loadComponent: () => import('./pages/guide/guide').then((m) => m.GuidePage),
+    })),
+  ]),
 ]);
 
 export const routes: Routes = [

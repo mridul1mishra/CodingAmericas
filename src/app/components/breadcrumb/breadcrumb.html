@@ -1,7 +1,7 @@
 <nav aria-label="Breadcrumb">
   <ol>
     <li><a routerLink="/">Home</a></li>
-    @if (parent(); as page) {
+    @for (page of parents(); track page.link) {
       <li>
         <a [routerLink]="page.link">{{ page.name }}</a>
       </li>

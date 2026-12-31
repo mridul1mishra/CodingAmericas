@@ -3,8 +3,18 @@ import { Title } from '@angular/platform-browser';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { App } from './app';
 import { appConfig } from './app.config';
-import { SERVICES } from './data/services';
+import { SERVICES, Service } from './data/services';
 import { SITE } from './site.config';
+
+/** The guides below one hub's apps, with their addresses. */
+const guidePages = (hub: Service) =>
+  hub.projects.flatMap((app) =>
+    (app.guides ?? []).map((guide) => ({
+      ...guide,
+      appPath: `/${hub.slug}/${app.slug}`,
+      path: `/${hub.slug}/${app.slug}/${guide.slug}`,
+    })),
+  );
 
 describe('site', () => {
   beforeEach(() => TestBed.configureTestingModule({ providers: appConfig.providers }));
@@ -37,6 +47,7 @@ describe('site', () => {
     const pages = SERVICES.flatMap((hub) => [
       { path: `/${hub.slug}`, summary: hub.summary },
       ...hub.projects.map((app) => ({ path: `/${hub.slug}/${app.slug}`, summary: app.summary })),
+      ...guidePages(hub),
     ]);
     expect(new Set(pages.map((page) => page.path)).size).toBe(pages.length);
 
@@ -68,6 +79,20 @@ describe('site', () => {
         const links = await linksOn(path);
         expect(links).toEqual(expect.arrayContaining([hubPath, ...siblings]));
       }
+      for (const guide of guidePages(hub)) {
+        const useCases = guide.sections.flatMap((section) => section.useCase?.id ?? []);
+        expect(new Set(useCases).size).toBe(useCases.length);
+        expect(await linksOn(guide.appPath)).toEqual(
+          expect.arrayContaining([guide.path, ...useCases.map((id) => `${guide.path}#${id}`)]),
+        );
+        const links = await linksOn(guide.path);
+        expect(links).toContain(guide.appPath);
+        expect(links).toContain(guide.next.link);
+        const others = guidePages(hub).filter(
+          ({ appPath, path }) => appPath === guide.appPath && path !== guide.path,
+        );
+        expect(links).toEqual(expect.arrayContaining(others.map(({ path }) => path)));
+      }
     }
   });
 
@@ -76,6 +101,7 @@ describe('site', () => {
     const paths = SERVICES.flatMap((hub) => [
       `/${hub.slug}`,
       ...hub.projects.map((app) => `/${hub.slug}/${app.slug}`),
+      ...guidePages(hub).map((guide) => guide.path),
     ]);
     for (const path of ['/services', '/contact', ...paths]) {
       await harness.navigateByUrl(path);
@@ -87,13 +113,19 @@ describe('site', () => {
   it('links hub sections only to that hub’s own apps', () => {
     for (const hub of SERVICES) {
       const apps = hub.projects.map((app) => app.slug);
-      const linked = (hub.sections ?? []).flatMap((section) => section.points ?? []);
+      const sections = [hub, ...hub.projects, ...guidePages(hub)].flatMap(
+        (page) => page.sections ?? [],
+      );
+      const linked = sections.flatMap((section) => section.points ?? []);
       for (const { app } of linked) if (app) expect(apps).toContain(app);
     }
   });
 
   it('gives every hub and spoke unique search details of the right length', () => {
-    const seo = SERVICES.flatMap((hub) => [hub.seo, ...hub.projects.map((p) => p.seo)]);
+    const seo = SERVICES.flatMap((hub) => [
+      hub.seo,
+      ...[...hub.projects, ...guidePages(hub)].map((p) => p.seo),
+    ]);
     for (const values of [
       seo.map((s) => s.title),
       seo.map((s) => s.description),

@@ -1,0 +1,16 @@
+Building,Area,Task,How often,Mon,Tue,Wed,Thu,Fri,Sat,Sun,Minutes,Cleaner,Backup,Notes
+Example building,Restrooms,"Clean and disinfect toilets, sinks, and handles; refill supplies; mop",Every visit,x,x,x,x,x,,,,,,
+Example building,Restrooms,Wipe partitions and walls,Weekly,,,,,x,,,,,,
+Example building,Restrooms,Descale fixtures; clean vents,Monthly,,,,,,,,,,,First Friday of the month
+Example building,Entrance and lobby,Vacuum mats; clean door glass; mop,Every visit,x,x,x,x,x,,,,,,
+Example building,Entrance and lobby,Dust furniture and ledges,Weekly,,,,,x,,,,,,
+Example building,Entrance and lobby,Clean light fixtures,Monthly,,,,,,,,,,,First Friday of the month
+Example building,Offices,Empty trash; vacuum walkways,Every visit,x,x,x,x,x,,,,,,
+Example building,Offices,Dust desks and sills; vacuum fully,Weekly,,,,,x,,,,,,
+Example building,Offices,Clean blinds and baseboards,Monthly,,,,,,,,,,,First Friday of the month
+Example building,Break room,Wipe counters and tables; clean sink; mop,Every visit,x,x,x,x,x,,,,,,
+Example building,Break room,Clean inside the microwave,Weekly,,,,,x,,,,,,
+Example building,Break room,Clean inside the refrigerator,Monthly,,,,,,,,,,,First Friday of the month
+Example building,Halls and stairs,Spot clean spills; remove trash,Every visit,x,x,x,x,x,,,,,,
+Example building,Halls and stairs,Vacuum or mop fully; wipe rails,Weekly,,,,,x,,,,,,
+Example building,Halls and stairs,Dust high areas,Monthly,,,,,,,,,,,First Friday of the month

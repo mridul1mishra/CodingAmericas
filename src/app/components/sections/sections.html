@@ -1,0 +1,62 @@
+@for (section of sections(); track section.heading) {
+  <section class="text" [attr.id]="section.useCase?.id">
+    <h2>{{ section.heading }}</h2>
+    <p>{{ section.text }}</p>
+    @if (section.table; as table) {
+      <p class="swipe">Swipe sideways to see the whole table.</p>
+      <!-- Can be scrolled sideways on a phone, so the keyboard must be able to reach it. -->
+      <div class="table" role="region" tabindex="0" [attr.aria-label]="table.caption">
+        <table>
+          <thead>
+            <tr>
+              @for (column of table.columns; track column) {
+                <th scope="col">{{ column }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of table.rows; track row[0]) {
+              <tr>
+                @for (cell of row; track $index) {
+                  @if ($first) {
+                    <th scope="row">{{ cell }}</th>
+                  } @else {
+                    <td>{{ cell }}</td>
+                  }
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+    @if (section.points; as points) {
+      @if (section.numbered) {
+        <ol>
+          @for (point of points; track point.text) {
+            <li>
+              <ng-container [ngTemplateOutlet]="pointText" [ngTemplateOutletContext]="{ point }" />
+            </li>
+          }
+        </ol>
+      } @else {
+        <ul>
+          @for (point of points; track point.text) {
+            <li>
+              <ng-container [ngTemplateOutlet]="pointText" [ngTemplateOutletContext]="{ point }" />
+            </li>
+          }
+        </ul>
+      }
+    }
+  </section>
+}
+
+<ng-template #pointText let-point="point">
+  @if (point.app) {
+    <a [routerLink]="'/' + hub() + '/' + point.app">{{ point.lead }}</a>
+  } @else if (point.lead) {
+    <strong>{{ point.lead }}</strong>
+  }
+  {{ point.text }}
+</ng-template>
