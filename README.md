@@ -1,6 +1,6 @@
 # CodingAmericas website
 
-Angular site with home, services, industry, app, guide, about, and contact pages.
+Angular site with home, services, industry, app, guide, about, contact, and privacy pages.
 
 ## Run it
 

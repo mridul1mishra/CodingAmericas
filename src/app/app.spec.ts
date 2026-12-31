@@ -103,7 +103,7 @@ describe('site', () => {
       ...hub.projects.map((app) => `/${hub.slug}/${app.slug}`),
       ...guidePages(hub).map((guide) => guide.path),
     ]);
-    for (const path of ['/services', '/about', '/contact', ...paths]) {
+    for (const path of ['/services', '/about', '/contact', '/privacy', ...paths]) {
       await harness.navigateByUrl(path);
       const links = document.head.querySelectorAll('link[rel="canonical"]');
       expect([...links].map((link) => link.getAttribute('href'))).toEqual([`${SITE.url}${path}`]);

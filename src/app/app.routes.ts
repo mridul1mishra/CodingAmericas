@@ -55,6 +55,15 @@ export const routes: Routes = [
     data: { description: 'Tell us what you want to build.' },
     loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
   },
+  {
+    path: 'privacy',
+    title: 'Privacy policy',
+    data: {
+      description:
+        'What CodingAmericas collects when you visit this site or email us, how long we keep it, and how to ask us to delete it.',
+    },
+    loadComponent: () => import('./pages/privacy/privacy').then((m) => m.Privacy),
+  },
   ...servicePages,
   {
     path: '**',
