@@ -85,7 +85,7 @@ export interface Service {
   summary: string;
   /** Path inside the public folder. Use a 16:9 picture, such as 1280 x 720. */
   image: string;
-  /** Set to true to list it under "Other industries" on the home page. */
+  /** Set to true to list it under "Service businesses" on the home page. */
   other?: boolean;
   /** True for the technology hub, which is not an industry. */
   technology?: boolean;
