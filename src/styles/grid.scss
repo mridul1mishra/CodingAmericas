@@ -1,0 +1,8 @@
+// Bootstrap is used for its responsive grid (.row and .col-*) only. Everything visible is our own.
+$grid-gutter-width: 2.5rem;
+
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/grid';

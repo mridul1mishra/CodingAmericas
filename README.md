@@ -17,7 +17,7 @@ Then open http://localhost:4200.
 - Header menu: `src/app/data/menu.ts`
 - Logo: the `.brand` link in `src/app/app.html`
 - Industries and projects: `src/app/data/services.ts` (each `slug` is part of the page address, such as `/finance/client-onboarding`, and `seo` holds its search title, description, and keywords)
-- Colors and fonts: `src/styles.scss`
+- Colors, fonts, and page sections: `src/styles.scss`. Bootstrap supplies the grid only (`src/styles/grid.scss`)
 
 ## Site visits page
 

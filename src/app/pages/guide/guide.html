@@ -13,27 +13,46 @@
   <p>{{ download.note }}</p>
 }
 
-<app-sections [sections]="guide().sections" [hub]="service().slug" />
+<div class="row guide">
+  <nav class="col-lg-4" aria-labelledby="contents">
+    <div class="contents">
+      <h2 class="small" id="contents">On this page</h2>
+      <ul>
+        @for (section of guide().sections; track section.heading) {
+          @if (section.useCase; as useCase) {
+            <li>
+              <a [routerLink]="[]" [fragment]="useCase.id">{{ useCase.name }}</a>
+            </li>
+          }
+        }
+      </ul>
+    </div>
+  </nav>
+  <div class="col-lg-8">
+    <app-sections [sections]="guide().sections" [hub]="service().slug" />
+  </div>
+</div>
 
-<section class="text">
-  <h2>Common questions</h2>
-  @for (item of guide().questions; track item.question) {
-    <h3>{{ item.question }}</h3>
-    <p>{{ item.answer }}</p>
-  }
-</section>
+<app-faq class="block" [questions]="guide().questions" />
 
-<section class="text">
-  <h2>{{ guide().next.heading }}</h2>
-  <p>{{ guide().next.text }}</p>
+<section class="block closing">
+  <div>
+    <h2>{{ guide().next.heading }}</h2>
+    <p>{{ guide().next.text }}</p>
+  </div>
   <a class="button" [routerLink]="guide().next.link">{{ guide().next.label }}</a>
 </section>
 
-<h2 class="more">More on {{ project().name.toLowerCase() }}</h2>
-<ul class="cards">
-  @for (page of related(); track page.link) {
-    <li>
-      <app-card [title]="page.title" [description]="page.text" [link]="page.link" />
-    </li>
-  }
-</ul>
+<section class="block">
+  <h2>More on {{ project().name.toLowerCase() }}</h2>
+  <ul class="facts">
+    @for (page of related(); track page.link) {
+      <li>
+        <h3>
+          <a [routerLink]="page.link">{{ page.title }}</a>
+        </h3>
+        <p>{{ page.text }}</p>
+      </li>
+    }
+  </ul>
+</section>

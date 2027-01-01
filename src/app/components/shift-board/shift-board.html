@@ -1,0 +1,66 @@
+<div class="row">
+  <div class="col-lg-8">
+    <div class="scale" aria-hidden="true">
+      @for (hour of hours; track hour) {
+        <span [style.left.%]="position(hour)">{{ clock(hour) }}</span>
+      }
+    </div>
+    <ul class="buildings">
+      @for (row of rows(); track row.name) {
+        <li>
+          <span class="building">{{ row.name }}</span>
+          <ul class="track">
+            @for (shift of row.shifts; track shift.left) {
+              <li
+                [style.left.%]="shift.left"
+                [style.width.%]="shift.width"
+                [class.open]="shift.open"
+                [class.covered]="shift.covered"
+              >
+                {{ shift.label }}<span class="visually-hidden">, {{ shift.time }}</span>
+              </li>
+            }
+          </ul>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="col-lg-4 panel" #panel tabindex="-1" aria-live="polite">
+    @switch (stage()) {
+      @case ('planned') {
+        <h3>Tonight is covered</h3>
+        <p>Four buildings, five shifts. Then at 4 PM, Luis calls in sick.</p>
+        <button class="button" type="button" (click)="go('sick')">Mark Luis as sick</button>
+      }
+      @case ('sick') {
+        <h3>Who can cover the medical office?</h3>
+        <p>10 PM to 2 AM</p>
+        <ul class="people">
+          @for (person of people; track person.name) {
+            <li [class.no]="!person.ok">
+              <span>
+                <strong>{{ person.name }}</strong>
+                {{ person.reason }}
+              </span>
+              @if (person.ok) {
+                <button class="button" type="button" (click)="go('covered')">Offer shift</button>
+              }
+            </li>
+          }
+        </ul>
+      }
+      @case ('covered') {
+        <h3>Rosa has the shift</h3>
+        <p>
+          She gets the address, alarm notes, and checklist on her phone. Your client never knew
+          there was a problem.
+        </p>
+        <button class="button quiet" type="button" (click)="go('planned')">Start again</button>
+      }
+    }
+  </div>
+</div>
+<p class="note">
+  A made-up example with made-up names. A real one is built around your buildings and your rules.
+</p>

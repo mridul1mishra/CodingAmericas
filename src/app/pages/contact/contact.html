@@ -14,7 +14,14 @@
     <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required />
 
     <label for="message">What do you need?</label>
-    <textarea id="message" name="message" rows="6" maxlength="5000" required></textarea>
+    <textarea
+      [value]="start"
+      id="message"
+      name="message"
+      rows="9"
+      maxlength="5000"
+      required
+    ></textarea>
 
     <label for="budget">Rough budget (optional)</label>
     <select id="budget" name="budget">

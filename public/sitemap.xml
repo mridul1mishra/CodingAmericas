@@ -14,61 +14,73 @@
   </url>
   <url>
     <loc>https://www.codingamericas.com/cleaning</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/cleaning/crew-scheduling</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/cleaning/crew-scheduling/planning-cleaning-schedules</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/cleaning/crew-scheduling/shift-coverage-and-time-tracking</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/cleaning/online-booking</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.codingamericas.com/cleaning/online-booking/cancellation-policy-and-reminders</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.codingamericas.com/cleaning/online-booking/how-to-price-house-cleaning</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/cleaning/quotes-and-invoices</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/clinics</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/clinics/appointment-reminders</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/clinics/intake-forms</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/clinics/patient-booking</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -80,49 +92,49 @@
   </url>
   <url>
     <loc>https://www.codingamericas.com/finance</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/finance/client-onboarding</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/finance/document-collection</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/finance/reporting-dashboards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/marketing</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/marketing/client-reporting</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/marketing/content-workflows</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/marketing/lead-tracking</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -134,25 +146,25 @@
   </url>
   <url>
     <loc>https://www.codingamericas.com/retail</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/retail/inventory-tracking</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/retail/order-automation</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.codingamericas.com/retail/returns-handling</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

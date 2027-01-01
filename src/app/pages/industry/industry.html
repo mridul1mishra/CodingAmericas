@@ -1,45 +1,67 @@
 <app-breadcrumb [current]="service().name" />
 
-<section class="hero">
-  <div>
+<section class="row intro">
+  <div class="col-lg-6">
     <h1>{{ service().seo.title }}</h1>
     <p class="lead">{{ service().summary }}</p>
     <a class="button" routerLink="/contact">Tell us about your project</a>
   </div>
   <!-- Decorative: the text says what the page is about. -->
-  <img [src]="service().image" alt="" width="640" height="360" />
+  <div class="col-lg-6">
+    <img [src]="service().image" alt="" width="640" height="360" />
+  </div>
 </section>
 
-<section class="text">
-  <h2>What slows {{ service().audience }} down</h2>
-  <p>{{ service().intro }}</p>
+<section class="block row">
+  <h2 class="col-lg-5">What slows {{ service().audience }} down</h2>
+  <p class="col-lg-7 lead">{{ service().intro }}</p>
 </section>
 
-<h2 class="more">{{ service().name }} apps we build</h2>
-<ul class="cards">
-  @for (project of service().projects; track project.slug) {
-    <li>
-      <app-card
-        [title]="project.name"
-        [description]="project.summary"
-        [link]="'/' + service().slug + '/' + project.slug"
-      />
-    </li>
-  }
-</ul>
-
-<section class="text">
-  <h2>How they work together</h2>
+<section class="block band haze">
+  <h2>Apps we build for {{ service().audience }}</h2>
   <p>{{ service().together }}</p>
+  <ul class="apps">
+    @for (project of service().projects; track project.slug) {
+      <li>
+        <app-slip [slip]="project.slip" />
+        <h3>
+          <a [routerLink]="'/' + service().slug + '/' + project.slug">{{ project.name }}</a>
+        </h3>
+        <p>{{ project.summary }}</p>
+      </li>
+    }
+  </ul>
+  <p class="note">The slips are examples with made-up details.</p>
 </section>
 
-<app-sections [sections]="service().sections" [hub]="service().slug" />
+<app-sections
+  [sections]="service().sections"
+  [hub]="service().slug"
+  [topic]="service().seo.title"
+/>
 
-<section class="text">
-  <h2>Common questions</h2>
-  @for (item of service().questions; track item.question) {
-    <h3>{{ item.question }}</h3>
-    <p>{{ item.answer }}</p>
-  }
-  <a class="button" routerLink="/contact">Ask us a question</a>
+@if (guides().length) {
+  <section class="block">
+    <h2>Practical guides</h2>
+    <ul class="facts">
+      @for (guide of guides(); track guide.link) {
+        <li>
+          <h3>
+            <a [routerLink]="guide.link">{{ guide.title }}</a>
+          </h3>
+          <p>{{ guide.text }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+}
+
+<app-faq class="block" [questions]="service().questions" />
+
+<section class="block closing">
+  <div>
+    <h2>Tell us how you do it today</h2>
+    <p>If a ready-made tool would do the job for less, we will say so.</p>
+  </div>
+  <a class="button" routerLink="/contact">Tell us about your project</a>
 </section>

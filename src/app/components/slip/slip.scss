@@ -1,0 +1,64 @@
+/* A work order torn off a pad: the bottom edge is ragged. */
+:host {
+  --tooth: 0.625rem;
+
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(var(--tooth) + 0.25rem);
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  background: #fff;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom left / calc(var(--tooth) * 2)
+      var(--tooth) repeat-x;
+}
+
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+.title {
+  padding: 0.875rem 1.25rem;
+  color: #fff;
+  font-weight: 700;
+  /* Set --slip-title where the slip sits on a dark background. */
+  background: var(--slip-title, var(--ink));
+}
+
+dl {
+  flex: 1;
+  padding: 0.5rem 1.25rem;
+
+  div {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+
+    + div {
+      border-top: 1px dashed #b9c6d0;
+    }
+  }
+}
+
+dd {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+.status {
+  margin: 0 1.25rem 0.75rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--haze);
+
+  &.attention {
+    background: var(--signal);
+  }
+}

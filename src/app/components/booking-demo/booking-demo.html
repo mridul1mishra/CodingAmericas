@@ -1,0 +1,104 @@
+<div class="row">
+  <div class="col-lg-7">
+    <fieldset [disabled]="booked()">
+      <legend class="visually-hidden">Describe the home</legend>
+      <div class="rooms">
+        @for (room of rooms; track room.name) {
+          <div role="group" [attr.aria-label]="room.name">
+            <span class="label">{{ room.name }}</span>
+            <div class="stepper">
+              <button
+                type="button"
+                [attr.aria-label]="'Fewer ' + room.name.toLowerCase()"
+                [disabled]="room.count() === 1"
+                (click)="room.count.set(room.count() - 1)"
+              >
+                &minus;
+              </button>
+              <output>{{ room.count() }}</output>
+              <button
+                type="button"
+                [attr.aria-label]="'More ' + room.name.toLowerCase()"
+                [disabled]="room.count() === 5"
+                (click)="room.count.set(room.count() + 1)"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div role="radiogroup" aria-label="Type of cleaning">
+        <span class="label">Type of cleaning</span>
+        <div class="options">
+          @for (option of types; track option.name) {
+            <label>
+              <input
+                type="radio"
+                name="demo-type"
+                [checked]="option === type()"
+                (change)="type.set(option)"
+              />
+              {{ option.name }}
+            </label>
+          }
+        </div>
+      </div>
+
+      <div role="radiogroup" aria-label="How often">
+        <span class="label">How often</span>
+        <div class="options">
+          @for (option of repeats; track option.name) {
+            <label>
+              <input
+                type="radio"
+                name="demo-repeat"
+                [checked]="option === repeat()"
+                (change)="repeat.set(option)"
+              />
+              {{ option.name }}
+            </label>
+          }
+        </div>
+      </div>
+
+      <div class="options">
+        <label>
+          <input type="checkbox" [checked]="oven()" (change)="oven.set(!oven())" />
+          Clean inside the oven
+        </label>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="col-lg-5 result" #result tabindex="-1">
+    @if (booked()) {
+      <app-slip [slip]="slip()" />
+      <p>No phone call, and nobody in the office typed a thing.</p>
+      <button class="button quiet" type="button" (click)="book(false)">Start again</button>
+    } @else {
+      <p class="price" role="status">
+        <strong>${{ price() }}</strong> for about {{ hours() }} hours of work
+      </p>
+      <div role="group" aria-label="Times a crew is free">
+        <span class="label">Times when a crew is free for that long</span>
+        <div class="times">
+          @for (option of times(); track option) {
+            <button type="button" [attr.aria-pressed]="option === time()" (click)="choose(option)">
+              {{ option }}
+            </button>
+          } @empty {
+            <p>A job this long needs two visits or a second cleaner, so the office will call.</p>
+          }
+        </div>
+      </div>
+      <button class="button" type="button" [disabled]="!time()" (click)="book(true)">
+        {{ time() ? 'Book ' + time() : 'Choose a time' }}
+      </button>
+    }
+  </div>
+</div>
+<p class="note">
+  A made-up example with made-up prices. A real one uses your prices, your extras, and your crews.
+</p>

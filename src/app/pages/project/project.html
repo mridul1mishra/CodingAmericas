@@ -3,91 +3,119 @@
   [current]="project().name"
 />
 
-<section class="hero">
-  <div>
+<section class="row intro">
+  <div [class]="project().demo ? 'col-lg-7' : 'col-lg-6'">
     <h1>{{ project().seo.title }}</h1>
     <p class="lead">{{ project().summary }}</p>
-
-    <h2>What it can include</h2>
-    <ul>
+    <a class="button" routerLink="/contact">Tell us about your project</a>
+  </div>
+  @if (!project().demo) {
+    <!-- Decorative: the text says what the page is about. -->
+    <div class="col-lg-6">
+      <img [src]="service().image" alt="" width="640" height="360" />
+    </div>
+  }
+  <div [class]="project().demo ? 'col-lg-5' : 'col-12'">
+    <h2 class="small">What it can include</h2>
+    <ul class="ticks" [class.across]="!project().demo">
       @for (feature of project().features; track feature) {
         <li>{{ feature }}</li>
       }
     </ul>
-    <a class="button" routerLink="/contact">Tell us about your project</a>
   </div>
-  <!-- Decorative: the text says what the page is about. -->
-  <img [src]="service().image" alt="" width="640" height="360" />
 </section>
 
-<section class="text">
-  <h2>The problem it solves</h2>
-  <p>{{ project().problem }}</p>
-</section>
+@if (project().demo; as demo) {
+  <section class="block band night">
+    <h2>{{ demo.heading }}</h2>
+    <p>{{ project().problem }} Try it here instead:</p>
+    @switch (demo.kind) {
+      @case ('shift-board') {
+        <app-shift-board />
+      }
+      @case ('booking') {
+        <app-booking-demo />
+      }
+    }
+  </section>
+} @else {
+  <section class="block band haze">
+    <h2>The problem it solves</h2>
+    <p class="lead">{{ project().problem }}</p>
+  </section>
+}
 
-<section class="text">
+<section class="block">
   <h2>How it works</h2>
-  <ol>
+  <ol class="steps">
     @for (step of project().steps; track step) {
-      <li>{{ step }}</li>
+      <li>
+        <p>{{ step }}</p>
+      </li>
     }
   </ol>
 </section>
 
 @if (project().guides; as guides) {
-  <section class="text">
+  <section class="block">
     <h2>What do you need {{ project().seo.title.toLowerCase() }} for?</h2>
     <p>Choose the closest match to go straight to it.</p>
-    @for (guide of guides; track guide.slug) {
-      <h3>
-        <a [routerLink]="guidePath(guide)">{{ guide.name }}</a>
-      </h3>
-      <p>{{ guide.summary }}</p>
-      <ul>
-        @for (section of guide.sections; track section.heading) {
-          @if (section.useCase; as useCase) {
-            <li>
-              <a [routerLink]="guidePath(guide)" [fragment]="useCase.id">{{ useCase.name }}</a>
-            </li>
-          }
-        }
-      </ul>
-    }
+    <div class="finder">
+      @for (guide of guides; track guide.slug) {
+        <div>
+          <h3>
+            <a [routerLink]="guidePath(guide)">{{ guide.name }}</a>
+          </h3>
+          <p>{{ guide.summary }}</p>
+          <ul>
+            @for (section of guide.sections; track section.heading) {
+              @if (section.useCase; as useCase) {
+                <li>
+                  <a [routerLink]="guidePath(guide)" [fragment]="useCase.id">{{ useCase.name }}</a>
+                </li>
+              }
+            }
+          </ul>
+        </div>
+      }
+    </div>
   </section>
 }
 
-<app-sections [sections]="project().sections" [hub]="service().slug" />
+<app-sections
+  [sections]="project().sections"
+  [hub]="service().slug"
+  [topic]="project().seo.title"
+/>
 
-<section class="text">
-  <h2>Part of a connected set</h2>
+@if (project().questions; as questions) {
+  <app-faq class="block" [questions]="questions" />
+}
+
+<section class="block">
+  <h2>Works with the rest of your day</h2>
   <p>
     {{ project().name }} is one of the
     <a [routerLink]="['/', service().slug]">apps we build for {{ service().audience }}</a
     >.
     {{ project().support }}
   </p>
+  <ul class="facts">
+    @for (other of others(); track other.slug) {
+      <li>
+        <h3>
+          <a [routerLink]="'/' + service().slug + '/' + other.slug">{{ other.name }}</a>
+        </h3>
+        <p>{{ other.summary }}</p>
+      </li>
+    }
+  </ul>
 </section>
 
-@if (project().questions; as questions) {
-  <section class="text">
-    <h2>Common questions</h2>
-    @for (item of questions; track item.question) {
-      <h3>{{ item.question }}</h3>
-      <p>{{ item.answer }}</p>
-    }
-    <a class="button" routerLink="/contact">Ask us a question</a>
-  </section>
-}
-
-<h2 class="more">More for {{ service().audience }}</h2>
-<ul class="cards">
-  @for (other of others(); track other.slug) {
-    <li>
-      <app-card
-        [title]="other.name"
-        [description]="other.summary"
-        [link]="'/' + service().slug + '/' + other.slug"
-      />
-    </li>
-  }
-</ul>
+<section class="block closing">
+  <div>
+    <h2>Tell us how you do it today</h2>
+    <p>If a ready-made tool would do the job for less, we will say so.</p>
+  </div>
+  <a class="button" routerLink="/contact">Tell us about your project</a>
+</section>

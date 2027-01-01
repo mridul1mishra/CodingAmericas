@@ -1,4 +1,5 @@
-import { Component, ElementRef, signal, viewChild } from '@angular/core';
+import { Location } from '@angular/common';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Breadcrumb } from '../../components/breadcrumb/breadcrumb';
 import { SITE } from '../../site.config';
@@ -11,6 +12,9 @@ import { SITE } from '../../site.config';
 })
 export class Contact {
   protected readonly site = SITE;
+  /** Answers ticked on another page, if the visitor came from there. See FitCheck. */
+  protected readonly start =
+    (inject(Location).getState() as { message?: string } | null)?.message ?? '';
   protected readonly budgets = [
     'Not sure yet',
     'Under $10,000',

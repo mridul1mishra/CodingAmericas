@@ -1,12 +1,14 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BookingDemo } from '../../components/booking-demo/booking-demo';
 import { Breadcrumb } from '../../components/breadcrumb/breadcrumb';
-import { Card } from '../../components/card/card';
+import { Faq } from '../../components/faq/faq';
 import { Sections } from '../../components/sections/sections';
+import { ShiftBoard } from '../../components/shift-board/shift-board';
 import { Guide, Project, Service } from '../../data/services';
 
 @Component({
-  imports: [Breadcrumb, Card, RouterLink, Sections],
+  imports: [BookingDemo, Breadcrumb, Faq, RouterLink, Sections, ShiftBoard],
   selector: 'app-project',
   templateUrl: './project.html',
 })

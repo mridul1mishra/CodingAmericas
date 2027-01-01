@@ -1,7 +1,11 @@
 @for (section of sections(); track section.heading) {
-  <section class="text" [attr.id]="section.useCase?.id">
-    <h2>{{ section.heading }}</h2>
-    <p>{{ section.text }}</p>
+  <section class="block" [attr.id]="section.useCase?.id">
+    @if (section.checklist) {
+      <app-fit-check [section]="section" [topic]="topic()" />
+    } @else {
+      <h2>{{ section.heading }}</h2>
+      <p>{{ section.text }}</p>
+    }
     @if (section.table; as table) {
       <p class="swipe">Swipe sideways to see the whole table.</p>
       <!-- Can be scrolled sideways on a phone, so the keyboard must be able to reach it. -->
@@ -30,9 +34,9 @@
         </table>
       </div>
     }
-    @if (section.points; as points) {
+    @if (!section.checklist && section.points; as points) {
       @if (section.numbered) {
-        <ol>
+        <ol class="steps">
           @for (point of points; track point.text) {
             <li>
               <ng-container [ngTemplateOutlet]="pointText" [ngTemplateOutletContext]="{ point }" />
@@ -40,7 +44,7 @@
           }
         </ol>
       } @else {
-        <ul>
+        <ul [class.facts]="points[0].lead">
           @for (point of points; track point.text) {
             <li>
               <ng-container [ngTemplateOutlet]="pointText" [ngTemplateOutletContext]="{ point }" />
@@ -53,10 +57,16 @@
 }
 
 <ng-template #pointText let-point="point">
-  @if (point.app) {
-    <a [routerLink]="'/' + hub() + '/' + point.app">{{ point.lead }}</a>
-  } @else if (point.lead) {
-    <strong>{{ point.lead }}</strong>
+  @if (point.lead) {
+    <h3>
+      @if (point.app) {
+        <a [routerLink]="'/' + hub() + '/' + point.app">{{ title(point.lead) }}</a>
+      } @else {
+        {{ title(point.lead) }}
+      }
+    </h3>
+    <p>{{ sentence(point.text) }}</p>
+  } @else {
+    {{ point.text }}
   }
-  {{ point.text }}
 </ng-template>

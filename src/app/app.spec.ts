@@ -67,7 +67,7 @@ describe('site', () => {
     const harness = await RouterTestingHarness.create();
     const linksOn = async (path: string) => {
       await harness.navigateByUrl(path);
-      const links = harness.routeNativeElement!.querySelectorAll('.cards a, .text a');
+      const links = harness.routeNativeElement!.querySelectorAll('a:not(app-breadcrumb a)');
       return [...links].map((link) => link.getAttribute('href'));
     };
     for (const hub of SERVICES) {
@@ -87,6 +87,7 @@ describe('site', () => {
         );
         const links = await linksOn(guide.path);
         expect(links).toContain(guide.appPath);
+        expect(links).toContain(hubPath);
         expect(links).toContain(guide.next.link);
         const others = guidePages(hub).filter(
           ({ appPath, path }) => appPath === guide.appPath && path !== guide.path,
@@ -153,6 +154,58 @@ describe('site', () => {
       '/finance',
       undefined,
     ]);
+  });
+
+  it('covers the sick call on the example schedule', async () => {
+    const harness = await RouterTestingHarness.create('/cleaning/crew-scheduling');
+    const board = harness.routeNativeElement!.querySelector('app-shift-board')!;
+    const press = (name: string) => {
+      [...board.querySelectorAll('button')].find((b) => b.textContent === name)!.click();
+      harness.detectChanges();
+    };
+    expect(board.querySelector('.track')?.textContent).toContain('Luis');
+    press('Mark Luis as sick');
+    expect(board.querySelector('.open')?.textContent).toContain('Open, 10 PM to 2 AM');
+    press('Offer shift');
+    expect(board.querySelector('.covered')?.textContent).toContain('Rosa');
+  });
+
+  it('books a cleaning on the example form', async () => {
+    const harness = await RouterTestingHarness.create('/cleaning/online-booking');
+    const demo = harness.routeNativeElement!.querySelector('app-booking-demo')!;
+    const button = (name: string) =>
+      [...demo.querySelectorAll('button')].find((b) => b.textContent?.trim() === name);
+    const press = (element?: HTMLElement) => {
+      element!.click();
+      harness.detectChanges();
+    };
+    expect(demo.querySelector('.price')?.textContent).toContain('$175 for about 3.5 hours');
+    expect(button('Thursday, 2 PM')).toBeUndefined();
+
+    press(button('Thursday, 9 AM'));
+    // A deep clean takes longer, so the chosen time no longer fits.
+    press(demo.querySelectorAll<HTMLInputElement>('input[name="demo-type"]')[1]);
+    expect(button('Choose a time')?.disabled).toBe(true);
+    press(button('Friday, 10 AM'));
+    press(button('Book Friday, 10 AM'));
+    expect(demo.querySelector('app-slip')?.textContent).toContain('Deep clean, 3 bed, 2 bath');
+  });
+
+  it('answers the ready-made or custom checklist', async () => {
+    const harness = await RouterTestingHarness.create('/cleaning/crew-scheduling');
+    const check = harness.routeNativeElement!.querySelector('app-fit-check')!;
+    expect(check.textContent).toContain('ready-made tool is probably enough');
+    check.querySelector<HTMLInputElement>('input')!.click();
+    harness.detectChanges();
+    expect(check.querySelector('[role="status"]')?.textContent).toContain('1 of 4');
+
+    check.querySelector<HTMLAnchorElement>('a.button')!.click();
+    await vi.waitFor(() => {
+      const message = harness.routeNativeElement!.querySelector('textarea')?.value;
+      expect(message).toMatch(
+        /^Janitorial scheduling software\. I ticked:\n- You manage many sites/,
+      );
+    });
   });
 
   it('sends the contact form and thanks the visitor', async () => {

@@ -1,0 +1,13 @@
+<div class="row">
+  <h2 class="col-lg-4">Common questions</h2>
+  <div class="col-lg-8">
+    @for (item of questions(); track item.question) {
+      <details [open]="$first">
+        <summary>
+          <h3>{{ item.question }}</h3>
+        </summary>
+        <p>{{ item.answer }}</p>
+      </details>
+    }
+  </div>
+</div>

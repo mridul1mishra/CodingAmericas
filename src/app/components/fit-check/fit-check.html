@@ -1,0 +1,31 @@
+<div class="row">
+  <div class="col-lg-5">
+    <h2>{{ section().heading }}</h2>
+    <p>{{ section().text }}</p>
+  </div>
+  <div class="col-lg-7">
+    <fieldset>
+      <legend>Tick what is true for you</legend>
+      @for (point of section().points; track point.text) {
+        <label>
+          <input type="checkbox" (change)="toggle(point.text)" />
+          <span>{{ point.text }}</span>
+        </label>
+      }
+    </fieldset>
+    <div class="result" role="status" [class.custom]="count() > 0">
+      @if (count() > 0) {
+        <p>
+          <strong>{{ count() }} of {{ section().points?.length }}.</strong>
+          {{ section().checklist?.some }}
+        </p>
+      } @else {
+        <p>{{ section().checklist?.none }}</p>
+      }
+    </div>
+    @if (count() > 0) {
+      <a class="button" routerLink="/contact" [state]="answers()">Continue with these answers</a>
+      <p class="note">They go into your message. You can change them before you send it.</p>
+    }
+  </div>
+</div>

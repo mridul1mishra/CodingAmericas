@@ -8,100 +8,108 @@
     "content": "440239daaaaa9aab"
   },
   "/cleaning": {
-    "modified": "2026-12-27",
-    "content": "dbff293e5a55f643"
+    "modified": "2027-01-01",
+    "content": "c10ad545efaddc23"
   },
   "/cleaning/crew-scheduling": {
-    "modified": "2026-12-30",
-    "content": "77275d90247a791e"
+    "modified": "2027-01-01",
+    "content": "30f45cce6f17da0c"
   },
   "/cleaning/crew-scheduling/planning-cleaning-schedules": {
-    "modified": "2026-12-30",
-    "content": "f6d8653c729fd226"
+    "modified": "2027-01-01",
+    "content": "0cac84fa614d8ded"
   },
   "/cleaning/crew-scheduling/shift-coverage-and-time-tracking": {
-    "modified": "2026-12-30",
-    "content": "9dbc3d607f251546"
+    "modified": "2027-01-01",
+    "content": "6709eb9ba6a0f104"
   },
   "/cleaning/online-booking": {
-    "modified": "2026-12-27",
-    "content": "9da138afe1476fdd"
+    "modified": "2027-01-01",
+    "content": "64147c4651edcfb2"
+  },
+  "/cleaning/online-booking/cancellation-policy-and-reminders": {
+    "modified": "2027-01-01",
+    "content": "8dd8d1e2b11fd4c5"
+  },
+  "/cleaning/online-booking/how-to-price-house-cleaning": {
+    "modified": "2027-01-01",
+    "content": "c09b0ae0989c59b3"
   },
   "/cleaning/quotes-and-invoices": {
-    "modified": "2026-12-27",
-    "content": "4f2fcb151d27519f"
+    "modified": "2027-01-01",
+    "content": "296435348254ed5d"
   },
   "/clinics": {
-    "modified": "2026-12-27",
-    "content": "609af511943827ac"
+    "modified": "2027-01-01",
+    "content": "8b75d9e6ab47f6c0"
   },
   "/clinics/appointment-reminders": {
-    "modified": "2026-12-27",
-    "content": "1e1d5bbe30930e5e"
+    "modified": "2027-01-01",
+    "content": "5675dfb89ffe9465"
   },
   "/clinics/intake-forms": {
-    "modified": "2026-12-27",
-    "content": "39ea8c5bbb0ebca8"
+    "modified": "2027-01-01",
+    "content": "910c446f5e0539d3"
   },
   "/clinics/patient-booking": {
-    "modified": "2026-12-27",
-    "content": "e7e7aa06c8946f4a"
+    "modified": "2027-01-01",
+    "content": "5d30be114d76e804"
   },
   "/contact": {
     "modified": "2026-12-31",
     "content": "b4bfd39c590af5da"
   },
   "/finance": {
-    "modified": "2026-12-27",
-    "content": "50bc1ffc7b76030f"
+    "modified": "2027-01-01",
+    "content": "f0f98b419944e754"
   },
   "/finance/client-onboarding": {
-    "modified": "2026-12-27",
-    "content": "6476ad84dc098a4b"
+    "modified": "2027-01-01",
+    "content": "e396cf21e6baa440"
   },
   "/finance/document-collection": {
-    "modified": "2026-12-27",
-    "content": "bca6854c5c9dc478"
+    "modified": "2027-01-01",
+    "content": "9fb5fd50a0b5ff34"
   },
   "/finance/reporting-dashboards": {
-    "modified": "2026-12-27",
-    "content": "5369a885a9a92275"
+    "modified": "2027-01-01",
+    "content": "5a0baf026f99b59e"
   },
   "/marketing": {
-    "modified": "2026-12-27",
-    "content": "7fe2a51959a8cdf6"
+    "modified": "2027-01-01",
+    "content": "f35f01794b416602"
   },
   "/marketing/client-reporting": {
-    "modified": "2026-12-27",
-    "content": "795a6effe12d5200"
+    "modified": "2027-01-01",
+    "content": "1cf288035401469b"
   },
   "/marketing/content-workflows": {
-    "modified": "2026-12-27",
-    "content": "c781b5aa51c02b7d"
+    "modified": "2027-01-01",
+    "content": "91b9259d3d49a0b4"
   },
   "/marketing/lead-tracking": {
-    "modified": "2026-12-27",
-    "content": "05f18fc4dc29ef87"
+    "modified": "2027-01-01",
+    "content": "c1557168fc5ec272"
   },
   "/privacy": {
     "modified": "2026-12-31",
     "content": "5c7463561e1af4bd"
   },
   "/retail": {
-    "modified": "2026-12-27",
-    "content": "5c2b60e9b904b987"
+    "modified": "2027-01-01",
+    "content": "00cb24d8e12ba71b"
   },
   "/retail/inventory-tracking": {
-    "modified": "2026-12-27",
-    "content": "e5ed6178407603dc"
+    "modified": "2027-01-01",
+    "content": "3077176dac1f0b46"
   },
   "/retail/order-automation": {
-    "modified": "2026-12-27",
-    "content": "3a42a45e4dac50c8"
+    "modified": "2027-01-01",
+    "content": "3fba187bfe1b7dcc"
   },
   "/retail/returns-handling": {
-    "modified": "2026-12-27",
-    "content": "5b45f68a3d560322"
+    "modified": "2027-01-01",
+    "content": "f31e2b58d0b9dd20"
   },
   "/services": {
     "modified": "2026-12-27",

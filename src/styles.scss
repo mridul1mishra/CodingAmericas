@@ -1,3 +1,5 @@
+@use 'styles/grid';
+
 @font-face {
   font-family: 'Montserrat';
   font-weight: 100 900;
@@ -14,6 +16,9 @@
   --rule: #b5202f;
   --line: #d5dde3;
   --page: #fff;
+  --haze: #e6f0ef;
+  /* Wet-floor-sign yellow. Only for something that needs attention. */
+  --signal: #f5c02c;
 }
 
 *,
@@ -81,8 +86,12 @@ a {
   color: #fff;
   font-weight: 600;
   text-decoration: none;
+  font-family: inherit;
+  font-size: inherit;
   background: var(--accent);
+  border: 0;
   border-radius: 4px;
+  cursor: pointer;
 
   &:hover {
     background: var(--ink);
@@ -150,6 +159,363 @@ a {
 
   .button {
     margin-top: 0.75rem;
+  }
+}
+
+/* Read aloud by screen readers, but not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A main section of an app or guide page. */
+.block {
+  display: block;
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+  scroll-margin-top: 1.5rem;
+
+  h2 {
+    max-width: 24ch;
+    font-size: clamp(1.625rem, 3.5vw, 2.25rem);
+    letter-spacing: -0.015em;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+  }
+
+  ul:not([class]) li {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.block.row {
+  display: flex;
+}
+
+/* A colored stripe across the whole window. */
+.band {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  /* Painted past both edges without making the page scroll sideways. */
+  border-image: conic-gradient(var(--band) 0 0) fill 0 / 0 / 0 100vw;
+
+  &.haze {
+    --band: var(--haze);
+  }
+
+  &.night {
+    --band: var(--ink);
+    color: #d3e0ea;
+
+    > h2 {
+      color: #fff;
+    }
+
+    > p {
+      margin-bottom: 2rem;
+    }
+  }
+}
+
+.intro {
+  row-gap: 2rem;
+  align-items: center;
+
+  h1 {
+    max-width: 18ch;
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+}
+
+h2.small {
+  font-size: 1.125rem;
+}
+
+.ticks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.875rem 0 0.875rem 2rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23b83a26' stroke-width='2.5'%3E%3Cpath d='m2 9 4 4 8-10'/%3E%3C/svg%3E")
+      0 1.25rem / 1rem no-repeat;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* An industry's apps, each with an example slip above it. */
+.apps {
+  display: grid;
+  gap: 2.5rem;
+  margin: 2.5rem 0 2rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    gap: 0;
+  }
+
+  h3 {
+    margin: 1.5rem 0 0.25rem;
+    font-size: 1.375rem;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  + .note {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+}
+
+/* Steps in order, joined by a line. */
+.steps {
+  display: grid;
+  gap: 2rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  li {
+    position: relative;
+    padding-left: 4rem;
+    counter-increment: step;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      color: #fff;
+      font-weight: 700;
+      background: var(--ink);
+      border-radius: 50%;
+      content: counter(step);
+    }
+
+    &:not(:last-child)::after {
+      position: absolute;
+      top: 0;
+      bottom: -2rem;
+      left: 1.1875rem;
+      width: 2px;
+      background: var(--line);
+      content: '';
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+
+  h3 {
+    margin-bottom: 0.25rem;
+  }
+}
+
+/* Short facts, each with a heading. */
+.facts {
+  display: grid;
+  gap: 0 2.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 1.25rem 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  h3 {
+    margin-bottom: 0.25rem;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+/* The use cases: planning by day on the left, running the night on the right. */
+.finder {
+  display: grid;
+  margin-top: 2rem;
+
+  > div {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--haze);
+
+    + div {
+      color: #d3e0ea;
+      background: var(--ink);
+
+      a {
+        color: #fff;
+
+        &:focus-visible {
+          outline-color: var(--signal);
+        }
+      }
+
+      ul:not([class]) li {
+        border-color: rgb(255 255 255 / 22%);
+      }
+    }
+  }
+
+  h3 {
+    font-size: 1.375rem;
+  }
+
+  ul {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul:not([class]) li {
+    margin: 0;
+    border-top: 1px solid #b9cfcd;
+  }
+
+  a {
+    color: var(--ink);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  li a {
+    display: block;
+    padding: 0.75rem 0;
+    font-weight: 500;
+  }
+}
+
+/* The last thing on the page: what to do next. */
+.closing {
+  display: grid;
+  gap: 1rem 3rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2.5rem;
+  border-top: 3px solid var(--rule);
+
+  p {
+    margin: 0;
+  }
+
+  .button {
+    justify-self: start;
+  }
+}
+
+/* A long guide, with its contents beside it. */
+.guide {
+  margin-top: 3.5rem;
+
+  .contents {
+    padding: 1.5rem;
+    background: var(--haze);
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      display: block;
+      padding: 0.5rem 0;
+      color: var(--ink);
+      font-size: 0.9375rem;
+      line-height: 1.4;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+@media (min-width: 48rem) {
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .finder {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .apps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .closing {
+    grid-template-columns: auto auto;
+  }
+
+  .ticks.across {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 2.5rem;
+  }
+}
+
+@media (min-width: 62rem) {
+  .block:not(.guide *) > .steps {
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 2.5rem;
+
+    li {
+      padding: 4rem 0 0;
+
+      &:not(:last-child)::after {
+        top: 1.1875rem;
+        right: -2.5rem;
+        bottom: auto;
+        left: 0;
+        width: auto;
+        height: 2px;
+      }
+    }
+  }
+
+  .guide {
+    .contents {
+      position: sticky;
+      top: 1.5rem;
+    }
+
+    app-sections .block:first-child {
+      margin-top: 0;
+    }
   }
 }
 

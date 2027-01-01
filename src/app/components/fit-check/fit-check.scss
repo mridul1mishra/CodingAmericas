@@ -1,0 +1,66 @@
+:host {
+  display: block;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+label {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--page);
+  border: 1px solid var(--line);
+  cursor: pointer;
+
+  + label {
+    margin-top: -1px;
+  }
+
+  &:hover {
+    background: var(--haze);
+  }
+
+  &:has(:checked) {
+    position: relative;
+    color: var(--ink);
+    background: var(--haze);
+    border-color: var(--ink);
+  }
+}
+
+input {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0.125rem 0 0;
+  accent-color: var(--ink);
+}
+
+.result {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 4px solid var(--line);
+
+  p {
+    margin: 0;
+  }
+
+  &.custom {
+    border-color: var(--accent);
+  }
+}
+
+.note {
+  font-size: 0.9375rem;
+}

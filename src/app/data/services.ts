@@ -13,6 +13,8 @@ export interface Project {
   name: string;
   seo: Seo;
   summary: string;
+  /** What the app might show, with made-up details. */
+  slip: Slip;
   /** What goes wrong without this app. */
   problem: string;
   /** How it works, in order. */
@@ -20,6 +22,8 @@ export interface Project {
   /** How it works with the other apps for the same industry. */
   support: string;
   features: string[];
+  /** A small working example, shown instead of the picture. */
+  demo?: { kind: 'shift-board' | 'booking'; heading: string };
   /** Fuller content, shown below the steps. */
   sections?: Section[];
   questions?: Question[];
@@ -41,6 +45,15 @@ export interface Guide {
   next: { heading: string; text: string; link: string; label: string };
 }
 
+/** A made-up example of what an app holds. See components/slip. */
+export interface Slip {
+  title: string;
+  rows: [string, string][];
+  status: string;
+  /** Shows the status in yellow, because someone needs to act. */
+  attention?: boolean;
+}
+
 export interface Question {
   question: string;
   answer: string;
@@ -52,6 +65,8 @@ export interface Section {
   /** Guides only: lists this section on the app page under this short name, and links to it. */
   useCase?: { id: string; name: string };
   text: string;
+  /** Lets the reader tick the points, and answers depending on whether any are ticked. */
+  checklist?: { none: string; some: string };
   /** Shows the points as numbered steps instead of bullets. */
   numbered?: boolean;
   /** The first column names each row. */
@@ -133,6 +148,16 @@ export const SERVICES: Service[] = [
           ],
         },
         summary: 'See what is in stock at every location, and reorder before you run out.',
+        slip: {
+          title: 'Blue mug, 12 oz',
+          rows: [
+            ['Main Street', '3 left'],
+            ['Warehouse', '60'],
+            ['Website', '63 to sell'],
+          ],
+          status: 'Low at Main Street: move 12',
+          attention: true,
+        },
         problem:
           'A stock count that is updated by hand is out of date as soon as something sells. The result is orders you cannot fill and money tied up in items that are not moving.',
         steps: [
@@ -162,6 +187,15 @@ export const SERVICES: Service[] = [
           ],
         },
         summary: 'Move each order from checkout to shipping without copying details by hand.',
+        slip: {
+          title: 'Order 2081',
+          rows: [
+            ['Items', '2 blue mugs'],
+            ['Paid', '$38'],
+            ['Ships from', 'Warehouse'],
+          ],
+          status: 'Label printed, customer told',
+        },
         problem:
           'Copying an order from your website into a shipping tool takes a few minutes and invites mistakes. At busy times, those minutes become late deliveries.',
         steps: [
@@ -192,6 +226,15 @@ export const SERVICES: Service[] = [
         },
         summary:
           'Let customers start a return online and put the item back in stock when it arrives.',
+        slip: {
+          title: 'Return for order 2081',
+          rows: [
+            ['Item', '1 blue mug'],
+            ['Reason', 'Wrong color'],
+            ['Refund', '$19'],
+          ],
+          status: 'Refund sent, back in stock',
+        },
         problem:
           'Returns that arrive by email are easy to lose. The customer waits, the refund is late, and the item sits in a corner when it could be sold again.',
         steps: [
@@ -379,6 +422,16 @@ export const SERVICES: Service[] = [
           ],
         },
         summary: 'Guide each new client through your forms and checks, step by step.',
+        slip: {
+          title: 'New client: Lee Bakery',
+          rows: [
+            ['Service', 'Bookkeeping'],
+            ['Engagement letter', 'Signed'],
+            ['Bank details', 'Missing'],
+          ],
+          status: 'Waiting on the client',
+          attention: true,
+        },
         problem:
           'New clients form their first opinion of your firm while filling in your forms. Long emails and repeated requests slow them down and keep your team chasing.',
         steps: [
@@ -408,6 +461,15 @@ export const SERVICES: Service[] = [
           ],
         },
         summary: 'Request, receive, and organize client documents in one place.',
+        slip: {
+          title: 'Lee Bakery, tax documents',
+          rows: [
+            ['Bank statements', '12 of 12'],
+            ['Payroll reports', '4 of 4'],
+            ['Receipts', 'Not received'],
+          ],
+          status: 'Reminder goes out Friday',
+        },
         problem:
           'Client files arrive in emails, texts, and paper copies. Finding the latest version takes time, and it is hard to tell what is still missing.',
         steps: [
@@ -437,6 +499,16 @@ export const SERVICES: Service[] = [
           ],
         },
         summary: 'See the numbers your firm runs on without waiting for a manual report.',
+        slip: {
+          title: 'All clients, this week',
+          rows: [
+            ['On track', '41'],
+            ['Waiting on client', '6'],
+            ['Late', '3'],
+          ],
+          status: '3 need attention',
+          attention: true,
+        },
         problem:
           'If a report takes a day to put together, it is already old when people read it. Different versions of the same number also lead to long meetings.',
         steps: [
@@ -506,6 +578,16 @@ export const SERVICES: Service[] = [
           ],
         },
         summary: 'Know where every lead came from, who owns it, and what happens next.',
+        slip: {
+          title: 'New lead: Harbor Gym',
+          rows: [
+            ['Came from', 'Spring guide'],
+            ['Owner', 'Maya'],
+            ['Next step', 'Call on Tuesday'],
+          ],
+          status: 'Follow up due today',
+          attention: true,
+        },
         problem:
           'Leads arrive from forms, ads, calls, and email. When nobody owns a lead, nobody follows up, and you cannot tell which campaign paid off.',
         steps: [
@@ -535,6 +617,15 @@ export const SERVICES: Service[] = [
           ],
         },
         summary: 'Send clear campaign reports without rebuilding a spreadsheet every month.',
+        slip: {
+          title: 'Monthly report: Harbor Gym',
+          rows: [
+            ['Leads', '38'],
+            ['Customers', '11'],
+            ['Best source', 'Spring guide'],
+          ],
+          status: 'Ready to send',
+        },
         problem:
           'Monthly reports often mean a day of exports, copied charts, and checked totals, repeated for every client.',
         steps: [
@@ -565,6 +656,16 @@ export const SERVICES: Service[] = [
         },
         summary:
           'Take content from idea to published without losing track of versions or approvals.',
+        slip: {
+          title: 'Spring guide',
+          rows: [
+            ['Draft', 'Version 3'],
+            ['Editor', 'Approved'],
+            ['Client', 'Not yet'],
+          ],
+          status: 'Waiting for client approval',
+          attention: true,
+        },
         problem:
           'Drafts move between documents, chats, and inboxes. Feedback gets missed, and an old version goes live.',
         steps: [
@@ -603,6 +704,74 @@ export const SERVICES: Service[] = [
       'A cleaning company runs on timing: the right crew, at the right address, with the right notes. When bookings, schedules, and invoices live in different places, details get lost. We build apps that carry each job from request to payment.',
     together:
       'A booking becomes a job on the schedule, and a finished job becomes an invoice. The address, price, and notes are entered once and follow the job all the way through.',
+    sections: [
+      {
+        heading: 'Homes or offices? The work is different',
+        text: 'Most cleaning software is made for one or the other. If you do both, this is where it usually stops fitting:',
+        table: {
+          caption: 'How house cleaning and commercial cleaning differ',
+          columns: ['', 'House cleaning', 'Commercial cleaning'],
+          rows: [
+            [
+              'Booking',
+              'The customer sees a price and books online',
+              'A site visit, then a written quote',
+            ],
+            [
+              'Schedule',
+              'Several homes a day, with frequent changes',
+              'The same buildings every week, often at night',
+            ],
+            [
+              'Instructions',
+              'Keys, pets, and products to avoid',
+              'Alarm steps, badges, and a checklist for each area',
+            ],
+            ['Invoice', 'Paid after each visit', 'One invoice a month for each contract'],
+            [
+              'Proof',
+              'Photos when something was already broken',
+              'Check-ins and inspection reports',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Ready-made or custom?',
+        text: 'Plenty of good ready-made tools exist for cleaning companies, and most small teams should start with one. Custom software is for the parts they do not cover.',
+        checklist: {
+          none: 'Nothing ticked? A ready-made tool is probably enough, and it will cost you less.',
+          some: 'You may have outgrown ready-made tools. Custom software is worth a conversation.',
+        },
+        points: [
+          { text: 'You book, schedule, and invoice in three separate tools.' },
+          { text: 'You clean homes and commercial buildings, and no single tool suits both.' },
+          {
+            text: 'Your prices follow your own rules, such as by room, by building, or by contract.',
+          },
+          { text: 'You pay for a large tool but use only a small part of it.' },
+        ],
+      },
+      {
+        heading: 'Start with one app, not three',
+        text: 'You do not have to replace everything at once. Starting small costs less and shows early whether custom software is right for you.',
+        numbered: true,
+        points: [
+          {
+            lead: 'Pick the biggest headache.',
+            text: 'Missed bookings, last-minute schedule changes, or late invoices.',
+          },
+          {
+            lead: 'Try it with one crew.',
+            text: 'The others carry on as they do now, so nothing stops if it needs changes.',
+          },
+          {
+            lead: 'Connect the next step.',
+            text: 'Once it works, link it to the tools you already have, or build the next app.',
+          },
+        ],
+      },
+    ],
     questions: [
       {
         question: 'Is a custom app right for a small cleaning company?',
@@ -624,16 +793,27 @@ export const SERVICES: Service[] = [
         slug: 'online-booking',
         name: 'Online booking',
         seo: {
-          title: 'Online booking for cleaning businesses',
+          title: 'Cleaning business booking software',
           description:
-            'Let customers see a price, pick an open time, and book a cleaning at any hour. Custom booking software for US cleaning businesses.',
+            'Custom cleaning business booking software for US companies. Customers see a price, pick an open time, and book at any hour, without a phone call.',
           keywords: [
-            'online booking for cleaning businesses',
+            'cleaning business booking software',
             'house cleaning booking software',
-            'instant cleaning quote calculator',
+            'maid service booking software',
+            'cleaning booking system',
           ],
         },
         summary: 'Let customers choose a service and a time without calling the office.',
+        slip: {
+          title: 'Thursday, 7 PM',
+          rows: [
+            ['Job', 'Office, 4,000 sq ft'],
+            ['Address', '12 Example Street'],
+            ['Price', '$180'],
+          ],
+          status: 'Booked online at 9:42 PM',
+        },
+        demo: { kind: 'booking', heading: 'It is 9:42 PM, and nobody answers the phone' },
         problem:
           'Customers often look for a cleaner in the evening, when nobody is there to answer the phone. If they cannot book, they try the next company.',
         steps: [
@@ -647,6 +827,371 @@ export const SERVICES: Service[] = [
           'Prices based on home size, service type, and extras',
           'Open times that match when your crews are free',
           'One-time and repeat bookings',
+        ],
+        sections: [
+          {
+            heading: 'Ready-made or custom?',
+            text: 'If your prices are simple, start with a ready-made booking tool. Many are made for home services, and you can have one running this week. Custom software is worth a look when booking has to follow your own rules.',
+            checklist: {
+              none: 'Nothing ticked? A ready-made booking tool is probably enough, and it will cost you less.',
+              some: 'A ready-made form may send you bookings you still have to fix by hand. Custom software is worth a conversation.',
+            },
+            points: [
+              { text: 'Your price depends on things a standard form does not ask about.' },
+              { text: 'You can only offer a time if the right crew is free and close enough.' },
+              { text: 'Homes and offices need different questions, and sometimes a visit first.' },
+              { text: 'Someone copies each online booking into another calendar or tool.' },
+            ],
+          },
+          {
+            heading: 'What affects the cost',
+            text: 'These make the biggest difference to a booking project:',
+            points: [
+              {
+                lead: 'Price rules:',
+                text: 'a price for each home size is simple, and a price for each room, extra, and area is not.',
+              },
+              {
+                lead: 'Open times:',
+                text: 'fixed time slots are simple. Checking crews, job length, and travel takes more work.',
+              },
+              {
+                lead: 'Payments:',
+                text: 'deposits, saved cards, and refunds each need their own rules.',
+              },
+              {
+                lead: 'Connections:',
+                text: 'every calendar, payment, or accounting tool adds setup and testing.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'What is cleaning business booking software?',
+            answer:
+              'It is software that lets customers describe the job, see a price, and choose an open time by themselves. The booking then appears on your calendar with the details your crew needs.',
+          },
+          {
+            question: 'Can we add it to the website we already have?',
+            answer:
+              'Usually, yes. Booking can open from a button on your current site, so you do not need a new website.',
+          },
+          {
+            question: 'Do customers have to create an account?',
+            answer:
+              'No. A first booking should need only their details. An account is useful later, for repeat customers who want to see or change visits.',
+          },
+          {
+            question: 'Can it take a deposit?',
+            answer:
+              'Yes, through a payment provider such as Stripe or Square. The provider holds the card details, so your business does not store them.',
+          },
+        ],
+        guides: [
+          {
+            slug: 'how-to-price-house-cleaning',
+            name: 'Before the booking: set your prices',
+            seo: {
+              title: 'How to price house cleaning services',
+              description:
+                'How to price house cleaning for your business: hourly, flat rate, or by size, with a worked example, repeat visits, and showing prices online.',
+              keywords: [
+                'how to price house cleaning',
+                'house cleaning pricing chart',
+                'cleaning quote calculator',
+                'cleaning estimate calculator',
+              ],
+            },
+            summary:
+              'Work out prices that cover your costs, then show them to customers without a phone call.',
+            sections: [
+              {
+                heading: 'Three ways to charge',
+                useCase: { id: 'ways-to-charge', name: 'Hourly, flat rate, or by size' },
+                text: 'There is no single right way. Many owners start by the hour and move to flat rates once they know how long jobs take.',
+                table: {
+                  caption: 'Ways to price house cleaning, compared',
+                  columns: ['Method', 'Works well when', 'Watch out for'],
+                  rows: [
+                    [
+                      'By the hour',
+                      'The job is hard to predict, such as a first visit',
+                      'Customers worry about slow work, and fast crews earn you less',
+                    ],
+                    [
+                      'Flat rate',
+                      'You know how long that kind of home takes',
+                      'A cluttered home can wipe out the profit',
+                    ],
+                    [
+                      'By size or room',
+                      'Customers book online and want a price at once',
+                      'Two homes of the same size can need very different work',
+                    ],
+                  ],
+                },
+              },
+              {
+                heading: 'Work out your own price',
+                useCase: { id: 'worked-example', name: 'A worked example' },
+                numbered: true,
+                text: 'Prices differ a lot between areas, so start from your own costs and not from a competitor. These numbers are only an example:',
+                points: [
+                  {
+                    lead: 'Estimate the work.',
+                    text: 'Say a home takes 3 staff hours. That is one person for three hours, or three people for one.',
+                  },
+                  {
+                    lead: 'Add what the work costs you.',
+                    text: 'If an hour costs $25 with wages, payroll taxes, and insurance, that is $75.',
+                  },
+                  {
+                    lead: 'Add supplies and travel.',
+                    text: 'With $15 for this visit, the total is $90.',
+                  },
+                  {
+                    lead: 'Leave room for everything else.',
+                    text: 'To keep 40% for office costs and profit, divide $90 by 0.6. The price is $150.',
+                  },
+                ],
+              },
+              {
+                heading: 'What should change the price',
+                useCase: {
+                  id: 'what-changes-the-price',
+                  name: 'Extras, pets, and other things that change the price',
+                },
+                text: 'Ask about these before you give a number. They are also the questions your booking form needs:',
+                points: [
+                  {
+                    lead: 'Bathrooms and kitchens:',
+                    text: 'they take longer than bedrooms, so count them separately.',
+                  },
+                  {
+                    lead: 'Condition:',
+                    text: 'ask when the home was last cleaned by a professional.',
+                  },
+                  {
+                    lead: 'Extras:',
+                    text: 'ovens, refrigerators, inside windows, and laundry each need a price.',
+                  },
+                  { lead: 'Pets:', text: 'hair adds time, and some staff may have allergies.' },
+                  {
+                    lead: 'Distance:',
+                    text: 'a far address costs you travel time, even for a small job.',
+                  },
+                  {
+                    lead: 'Stairs and parking:',
+                    text: 'carrying equipment up three floors is part of the job.',
+                  },
+                ],
+              },
+              {
+                heading: 'First visits and deep cleans',
+                useCase: { id: 'first-visits', name: 'First visits, deep cleans, and move-outs' },
+                text: 'A first visit nearly always takes longer, because you are catching up on months of dirt. Charge more for it, or make a deep clean the required first visit. Say why on the booking page. Customers accept a higher first price more easily when they can see the regular price beside it.',
+              },
+              {
+                heading: 'Discounts for repeat visits',
+                useCase: {
+                  id: 'repeat-discounts',
+                  name: 'Discounts for weekly and monthly customers',
+                },
+                text: 'Weekly homes are quicker to clean and easier to plan, so a lower price can still earn more. Two things to decide first:',
+                points: [
+                  {
+                    lead: 'How much you save.',
+                    text: 'Compare how long the home takes weekly and monthly. Your discount should be smaller than the difference.',
+                  },
+                  {
+                    lead: 'What happens if they stop.',
+                    text: 'Some customers book weekly for the price, then cancel after one visit. Decide whether the first visit is charged at the full rate.',
+                  },
+                ],
+              },
+              {
+                heading: 'Should you show prices online?',
+                useCase: { id: 'prices-online', name: 'Showing a price on your website' },
+                text: 'For standard homes, usually yes. People who see a price can decide at night, when your phone is off. Choose how exact to be:',
+                points: [
+                  {
+                    lead: 'An exact price',
+                    text: 'suits apartments and regular homes, where jobs are similar.',
+                  },
+                  {
+                    lead: 'A range',
+                    text: 'suits deep cleans and large homes. Confirm the final price before the visit.',
+                  },
+                  {
+                    lead: 'No price',
+                    text: 'suits offices and jobs after building work. Offer a visit instead.',
+                  },
+                ],
+              },
+            ],
+            questions: [
+              {
+                question: 'Is it better to charge by the hour or a flat rate?',
+                answer:
+                  'A flat rate is easier for customers to accept and rewards a fast crew. By the hour is safer when you cannot tell how long a job will take. Many businesses use both.',
+              },
+              {
+                question: 'How often should I check my prices?',
+                answer:
+                  'At least once a year, and whenever wages, insurance, or fuel go up. Compare the time you planned with the time jobs really took.',
+              },
+              {
+                question: 'Can software work out the price for me?',
+                answer:
+                  'Yes, once you have set the rules. It can ask the questions, add the extras, and show the same price your office would give.',
+              },
+            ],
+            next: {
+              heading: 'Next: what happens after they book',
+              text: 'A booking only counts if the visit goes ahead. See what to ask, when to remind people, and a cancellation policy you can copy.',
+              link: '/cleaning/online-booking/cancellation-policy-and-reminders',
+              label: 'See what to do after the booking',
+            },
+          },
+          {
+            slug: 'cancellation-policy-and-reminders',
+            name: 'After the booking: keep the visit',
+            seo: {
+              title: 'Cleaning cancellation policy and reminders',
+              description:
+                'A cleaning service cancellation policy you can copy, plus what to ask new clients, when to send reminders, and how to handle deposits and lockouts.',
+              keywords: [
+                'cleaning service cancellation policy',
+                'house cleaning cancellation policy',
+                'cleaning client intake form',
+                'cleaning appointment reminder',
+              ],
+            },
+            summary:
+              'Get the right details, cut last-minute cancellations, and turn a first visit into a regular one.',
+            sections: [
+              {
+                heading: 'What to ask when someone books',
+                useCase: { id: 'what-to-ask', name: 'What to ask a new client' },
+                text: 'Ask only what the crew needs. Every extra question loses a few customers, so leave the rest for later:',
+                points: [
+                  { lead: 'Getting in:', text: 'who will be home, or how the crew gets a key.' },
+                  { lead: 'The home:', text: 'bedrooms, bathrooms, pets, and parking.' },
+                  { lead: 'Priorities:', text: 'what matters most if time runs short.' },
+                  {
+                    lead: 'Things to avoid:',
+                    text: 'allergies, delicate surfaces, and rooms to leave alone.',
+                  },
+                  {
+                    lead: 'Contact:',
+                    text: 'a mobile number for the day, and whether you may send texts.',
+                  },
+                  {
+                    lead: 'Not on the form:',
+                    text: 'alarm codes. Collect them separately, and limit who can see them.',
+                  },
+                ],
+              },
+              {
+                heading: 'When to send reminders',
+                useCase: { id: 'reminders', name: 'Confirmations and reminders' },
+                numbered: true,
+                text: 'Most missed visits are forgotten, not canceled. Four short messages are usually enough:',
+                points: [
+                  {
+                    lead: 'Right away.',
+                    text: 'Confirm the date, price, and address, with a link to change it.',
+                  },
+                  {
+                    lead: 'Two days before.',
+                    text: 'Early enough to fill the gap if they need to move the visit.',
+                  },
+                  { lead: 'On the day.', text: 'Say when the crew will arrive and who is coming.' },
+                  { lead: 'Afterwards.', text: 'Ask how it went, and offer the next visit.' },
+                ],
+              },
+              {
+                heading: 'A cancellation policy you can copy',
+                useCase: { id: 'cancellation-policy', name: 'A cancellation policy you can copy' },
+                text: 'Change the words in brackets to suit your business. Keep it short, show it before people book, and have a lawyer check it if you plan to charge fees.',
+                points: [
+                  {
+                    lead: 'Changing a visit',
+                    text: '“You can move or cancel your visit free of charge until [24 hours] before it starts.”',
+                  },
+                  {
+                    lead: 'Late cancellation',
+                    text: '“If you cancel later than that, we charge [$50], because the crew’s time was kept for you.”',
+                  },
+                  {
+                    lead: 'If we cannot get in',
+                    text: '“If nobody lets us in within [15 minutes] and we cannot reach you, we treat the visit as a late cancellation.”',
+                  },
+                  {
+                    lead: 'If we cancel',
+                    text: '“If we have to cancel, we offer you the next open time or a full refund.”',
+                  },
+                ],
+              },
+              {
+                heading: 'Deposits and saved cards',
+                useCase: { id: 'deposits', name: 'Deposits and cards on file' },
+                text: 'A policy only works if you can collect the fee. A saved card does that without an awkward phone call. Some ground rules:',
+                points: [
+                  {
+                    lead: 'Say it first.',
+                    text: 'Show what you will charge and when, before the customer enters a card.',
+                  },
+                  {
+                    lead: 'Never store card numbers.',
+                    text: 'Let a payment provider, such as Stripe or Square, hold them.',
+                  },
+                  {
+                    lead: 'Ask for deposits where the risk is high.',
+                    text: 'Move-outs and deep cleans take a crew’s whole day.',
+                  },
+                  {
+                    lead: 'Be fair.',
+                    text: 'Waive the first late fee for a good customer. Keeping them is worth more.',
+                  },
+                ],
+              },
+              {
+                heading: 'Let customers change visits themselves',
+                useCase: { id: 'changes', name: 'Letting customers reschedule' },
+                text: 'People who find it hard to move a visit often just cancel it. A link in each reminder lets them choose another open time. Set a cutoff, such as 24 hours before, after which they have to call. The crew’s schedule should update at the same moment, so nobody drives to an empty house.',
+              },
+              {
+                heading: 'Turning one visit into many',
+                useCase: { id: 'repeat-customers', name: 'Turning first visits into regular ones' },
+                text: 'The best time to offer regular visits is the day after a good clean. Send the price for weekly, every two weeks, and monthly, and let them choose a day with one tap. Keep the same cleaner where you can, because trust is a big reason people stay.',
+              },
+            ],
+            questions: [
+              {
+                question: 'How much should a late cancellation fee be?',
+                answer:
+                  'There is no standard amount. Some businesses charge a fixed fee, and others part of the visit price. It should cover the crew’s lost time without feeling like a punishment.',
+              },
+              {
+                question: 'Do I need permission to text customers?',
+                answer:
+                  'For automated texts in the US, generally yes. Ask when they book, and include a way to stop. Check the rules with a lawyer if you also send offers by text.',
+              },
+              {
+                question: 'Do I need a written service agreement?',
+                answer:
+                  'It helps for regular customers. Cover the work, price, access, damage, cancellations, and how either side can end it. Have a lawyer in your state check it.',
+              },
+            ],
+            next: {
+              heading: 'Next step: tell us how customers book today',
+              text: 'Send us how you price jobs and how many bookings you take in a week. We will tell you if a ready-made tool would do the job.',
+              link: '/contact',
+              label: 'Tell us about your project',
+            },
+          },
         ],
       },
       {
@@ -663,6 +1208,16 @@ export const SERVICES: Service[] = [
           ],
         },
         summary: 'Assign jobs, plan the day, and tell crews about changes right away.',
+        demo: { kind: 'shift-board', heading: 'One sick call, and the night falls apart' },
+        slip: {
+          title: 'Thursday, 7 PM',
+          rows: [
+            ['Crew', 'Rosa and Ken'],
+            ['Address', '12 Example Street'],
+            ['Notes', 'Use the side door'],
+          ],
+          status: 'Crew has it on their phones',
+        },
         problem:
           'One sick day or a late cancellation can upset the whole schedule. Sorting it out by text message leaves someone at the wrong address.',
         steps: [
@@ -680,7 +1235,11 @@ export const SERVICES: Service[] = [
         sections: [
           {
             heading: 'Ready-made or custom?',
-            text: 'Start with a ready-made tool if you run a few crews with simple, repeating jobs. It costs little and you can try it this week. Custom software is worth a look when:',
+            text: 'Start with a ready-made tool if you run a few crews with simple, repeating jobs. It costs little and you can try it this week. Custom software is worth a look when a ready-made tool no longer fits how you work.',
+            checklist: {
+              none: 'Nothing ticked? A ready-made tool is probably enough, and it will cost you less.',
+              some: 'A ready-made tool may leave you with extra work. Custom software is worth a conversation.',
+            },
             points: [
               {
                 text: 'You manage many sites, and each contract has its own rules, hours, or reports.',
@@ -1179,6 +1738,15 @@ export const SERVICES: Service[] = [
           ],
         },
         summary: 'Send a quote quickly, then turn the finished job into an invoice.',
+        slip: {
+          title: 'Invoice 1042',
+          rows: [
+            ['Job', 'Office, 4,000 sq ft'],
+            ['Finished', 'Thursday, 9:10 PM'],
+            ['Total', '$180'],
+          ],
+          status: 'Paid online',
+        },
         problem:
           'A slow quote can lose the job, and a forgotten invoice means working for free. Both are common when paperwork waits until the evening.',
         steps: [
@@ -1248,6 +1816,15 @@ export const SERVICES: Service[] = [
           ],
         },
         summary: 'Let patients find and book an open appointment at any hour.',
+        slip: {
+          title: 'Tuesday, 10:30 AM',
+          rows: [
+            ['Visit', 'Checkup, 30 minutes'],
+            ['With', 'Dr. Patel'],
+            ['Booked', 'Online, 8:15 PM'],
+          ],
+          status: 'Intake form sent',
+        },
         problem:
           'Phones are busiest when staff are busiest. Patients who cannot get through may put off the visit or go elsewhere.',
         steps: [
@@ -1276,6 +1853,15 @@ export const SERVICES: Service[] = [
           ],
         },
         summary: 'Collect patient details before the visit instead of on a clipboard.',
+        slip: {
+          title: 'Forms for Tuesday, 10:30 AM',
+          rows: [
+            ['Medical history', 'Done'],
+            ['Insurance card', 'Photo received'],
+            ['Consent', 'Signed'],
+          ],
+          status: 'Ready before arrival',
+        },
         problem:
           'Paper forms mean patients arrive early, staff retype the answers, and unclear handwriting causes mistakes.',
         steps: [
@@ -1305,6 +1891,16 @@ export const SERVICES: Service[] = [
           ],
         },
         summary: 'Remind patients at the right time and let them confirm in one tap.',
+        slip: {
+          title: 'Reminder for Tuesday',
+          rows: [
+            ['First text', 'No reply'],
+            ['Second text', 'No reply'],
+            ['Visit', '10:30 AM'],
+          ],
+          status: 'Staff should call',
+          attention: true,
+        },
         problem:
           'An empty slot cannot be sold later. Calling every patient to confirm takes time that the front desk does not have.',
         steps: [

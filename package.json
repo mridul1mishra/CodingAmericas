@@ -24,6 +24,7 @@
     "@angular/ssr": "^22.3.2",
     "@neondatabase/serverless": "^1.2.2",
     "@vercel/functions": "^4.0.9",
+    "bootstrap": "^5.3.8",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
