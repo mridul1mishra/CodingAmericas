@@ -23,7 +23,7 @@ export interface Project {
   support: string;
   features: string[];
   /** A small working example, shown instead of the picture. */
-  demo?: { kind: 'shift-board' | 'booking'; heading: string };
+  demo?: { kind: 'shift-board' | 'booking' | 'queue' | 'app-chooser'; heading: string };
   /** Fuller content, shown below the steps. */
   sections?: Section[];
   questions?: Question[];
@@ -85,8 +85,12 @@ export interface Service {
   summary: string;
   /** Path inside the public folder. Use a 16:9 picture, such as 1280 x 720. */
   image: string;
-  /** Set to true to list it under "Other" in the menu and on the home page. */
+  /** Set to true to list it under "Other industries" on the home page. */
   other?: boolean;
+  /** True for the technology hub, which is not an industry. */
+  technology?: boolean;
+  /** Replaces the headings written for industries. "offer" completes "… is one of the". */
+  headings?: { intro: string; projects: string; offer: string; together: string };
   intro: string;
   /** A small working example, shown below the intro. */
   demo?: { kind: 'price-list'; heading: string; text: string };
@@ -945,7 +949,7 @@ export const SERVICES: Service[] = [
         },
         demo: { kind: 'booking', heading: 'It is 9:42 PM, and nobody answers the phone' },
         problem:
-          'Customers often look for a cleaner in the evening, when nobody is there to answer the phone. If they cannot book, they try the next company.',
+          'Customers often look for a cleaner in the evening, when nobody is there to answer the phone. If they cannot book, they try the next company. Try it here instead:',
         steps: [
           'The customer enters the property size, service, and address.',
           'They see a price and the times that are open.',
@@ -1349,7 +1353,7 @@ export const SERVICES: Service[] = [
           status: 'Crew has it on their phones',
         },
         problem:
-          'One sick day or a late cancellation can upset the whole schedule. Sorting it out by text message leaves someone at the wrong address.',
+          'One sick day or a late cancellation can upset the whole schedule. Sorting it out by text message leaves someone at the wrong address. Try it here instead:',
         steps: [
           'Jobs appear on a calendar, ready to assign.',
           'Crews see their route, notes, and checklist on their phones.',
@@ -2048,7 +2052,2940 @@ export const SERVICES: Service[] = [
       },
     ],
   },
+  {
+    slug: 'technology',
+    name: 'Technology',
+    seo: {
+      title: 'Custom web application development',
+      description:
+        'Custom web application development for US businesses with .NET, Angular, React, and SQL, connected to your ERP or Salesforce and hosted in your cloud.',
+      keywords: [
+        'custom web application development',
+        'azure development company',
+        'aws application development',
+      ],
+    },
+    technology: true,
+    audience: 'technical teams',
+    image: 'images/technology.svg',
+    summary:
+      'What we build with, how we choose it, and how it connects to the systems you already have.',
+    headings: {
+      intro: 'Why the technology matters',
+      projects: 'What you can hire us for',
+      offer: 'services we offer',
+      together: 'Often combined with',
+    },
+    intro:
+      'You should not have to care which language your software is written in. But you will live with the choice for years. It decides who can maintain the software, what it costs to run, and how easily it connects to everything else.',
+    together:
+      'Many projects combine several of these. For example, an old system is moved to modern .NET one piece at a time, while it stays connected to the ERP and Salesforce.',
+    sections: [
+      {
+        heading: 'What we build with',
+        text: 'These are the tools our team uses, and when each one makes sense:',
+        table: {
+          caption: 'The technology we use and when we choose it',
+          columns: ['Part', 'What we use', 'When it makes sense'],
+          rows: [
+            [
+              'Screens in a browser',
+              'Angular or React',
+              'Business apps with many screens, users, and roles',
+            ],
+            [
+              'Phone apps',
+              'Flutter, React Native, or native iOS and Android',
+              'Work away from a desk, with a camera, or without a signal',
+            ],
+            ['Business rules', '.NET with C#', 'Software the company depends on every day'],
+            ['Data', 'SQL databases', 'Orders, customers, money, and anything you report on'],
+            [
+              'Hosting',
+              'AWS, Microsoft Azure, or Google Cloud',
+              'Usually the one your company already pays for',
+            ],
+            [
+              'Running at scale',
+              'Containers on Azure Kubernetes Service (AKS)',
+              'Systems with many parts, or sudden busy periods',
+            ],
+            [
+              'Passing messages',
+              'Message queues and Kafka',
+              'Systems that must not lose data when one of them stops',
+            ],
+            [
+              'Business systems',
+              'Salesforce and ERP systems',
+              'Sales, stock, and finance that have to agree',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'How we choose',
+        text: 'The newest tool is rarely the right answer. We look at these first:',
+        points: [
+          {
+            lead: 'What your team knows.',
+            text: 'If you have developers, they should be able to take over the code.',
+          },
+          {
+            lead: 'What you already pay for.',
+            text: 'Adding to an existing cloud account is usually cheaper than starting a second one.',
+          },
+          {
+            lead: 'What it has to connect to.',
+            text: 'Your ERP or Salesforce often settles the question.',
+          },
+          {
+            lead: 'The simplest thing that works.',
+            text: 'Kafka and Kubernetes are powerful, and most small apps need neither.',
+          },
+        ],
+      },
+      {
+        heading: 'Questions to ask any software company',
+        text: 'Ask us these, and ask everyone else you are talking to:',
+        points: [
+          {
+            lead: 'Who owns the code?',
+            text: 'It should be in the contract, along with when it becomes yours.',
+          },
+          {
+            lead: 'Where will it run?',
+            text: 'An account in your company’s name is easier to keep if you change vendors.',
+          },
+          {
+            lead: 'Who can see our data?',
+            text: 'Ask for names or roles, which country they work in, and how access is removed.',
+          },
+          {
+            lead: 'How is it tested?',
+            text: 'Ask what happens before a change reaches your staff, and who checks it.',
+          },
+          {
+            lead: 'What happens if it breaks at night?',
+            text: 'Agree on support hours and response times before launch.',
+          },
+          {
+            lead: 'How would another team take over?',
+            text: 'A good answer mentions documents, access, and a handoff period.',
+          },
+        ],
+      },
+    ],
+    questions: [
+      {
+        question: 'Do we have to choose the technology ourselves?',
+        answer:
+          'No. Tell us what you use today and what you want to change. We will recommend something and explain why in plain language.',
+      },
+      {
+        question: 'Can you work with our own developers?',
+        answer:
+          'Yes. We can build one part while your team builds another, or take on work they do not have time for. We agree on who owns which part at the start.',
+      },
+      {
+        question: 'Can you take over software that someone else built?',
+        answer:
+          'Often, yes. We look at the code, the database, and how it is released first. Then we tell you what we found before you commit to anything larger.',
+      },
+      {
+        question: 'Do we need Kubernetes or Kafka?',
+        answer:
+          'Probably not for a single app with a few hundred users. They earn their cost when many systems or many teams depend on each other.',
+      },
+    ],
+    projects: [
+      {
+        slug: 'angular-react-development',
+        name: 'Web app development',
+        seo: {
+          title: 'Angular and React development services',
+          description:
+            'Angular and React development services for US businesses: customer portals, dashboards, and staff apps that are fast, clear, and work on any screen.',
+          keywords: [
+            'angular development company',
+            'react development company',
+            'angular development services',
+            'react development services',
+          ],
+        },
+        summary:
+          'Portals, dashboards, and staff apps that run in any browser, with nothing to install.',
+        slip: {
+          title: 'Customer portal',
+          rows: [
+            ['Open orders', '4'],
+            ['Unpaid invoices', '1, due Friday'],
+            ['Last message', 'Answered'],
+          ],
+          status: 'Works on phone, tablet, and desktop',
+        },
+        problem:
+          'Staff can put up with a slow, confusing screen, but they pay for it every day in extra clicks and mistakes. Customers do not put up with it. They call you instead, or leave.',
+        steps: [
+          'We watch how people do the job now, and sketch the main screens.',
+          'You try a working version early, with your own examples.',
+          'We finish the details: speed, small screens, and keyboard use.',
+        ],
+        support:
+          'The screens usually sit on top of a .NET service, and the same service can feed a phone app.',
+        features: [
+          'Customer portals, dashboards, and staff tools',
+          'Screens that fit phones, tablets, and desktops',
+          'Different views for each kind of user',
+        ],
+        guides: [
+          {
+            slug: 'web-portal-development',
+            name: 'Customer, partner, and staff portals',
+            seo: {
+              title: 'Web portal development services',
+              description:
+                'Web portal development for US businesses: customer, supplier, and staff portals. See what to put in the first version and how to keep data private.',
+              keywords: [
+                'web portal development services',
+                'customer portal development',
+                'client portal development',
+                'b2b customer portal',
+              ],
+            },
+            summary:
+              'A private place to sign in, check things, and get things done without calling you.',
+            sections: [
+              {
+                heading: 'A portal for customers',
+                useCase: {
+                  id: 'customers',
+                  name: 'Customers who call to ask about orders and invoices',
+                },
+                text: 'Look at what people call and email about in a normal week. The first version should answer the top three or four:',
+                points: [
+                  {
+                    lead: 'Where is my order?',
+                    text: 'The same status your staff see, in words a customer understands.',
+                  },
+                  {
+                    lead: 'Can you resend the invoice?',
+                    text: 'Every invoice and payment, ready to download.',
+                  },
+                  {
+                    lead: 'Can I order that again?',
+                    text: 'Past orders with their own agreed prices, repeated in a few clicks.',
+                  },
+                  {
+                    lead: 'Did you get my request?',
+                    text: 'One place to ask, with a reply and a history, not a shared inbox.',
+                  },
+                ],
+              },
+              {
+                heading: 'A portal for suppliers and partners',
+                useCase: {
+                  id: 'partners',
+                  name: 'Suppliers, dealers, or contractors who send you files',
+                },
+                text: 'Partners often send the same information by email, in many formats. A portal lets them enter it once, in the form you need:',
+                points: [
+                  {
+                    lead: 'Documents that expire:',
+                    text: 'insurance, licenses, and tax forms, with a reminder before they run out.',
+                  },
+                  {
+                    lead: 'Orders and confirmations:',
+                    text: 'the partner accepts, changes a date, or asks a question in one place.',
+                  },
+                  {
+                    lead: 'Prices and stock:',
+                    text: 'dealers see what applies to them, and nothing else.',
+                  },
+                  {
+                    lead: 'Payment status:',
+                    text: 'fewer calls that ask when an invoice will be paid.',
+                  },
+                ],
+              },
+              {
+                heading: 'A portal for your own staff',
+                useCase: {
+                  id: 'staff',
+                  name: 'Staff who open five systems to answer one question',
+                },
+                text: 'A staff portal does not replace your other systems. It shows the useful parts of each on one screen:',
+                points: [
+                  {
+                    lead: 'One search:',
+                    text: 'type a customer name, and see orders, messages, and unpaid invoices together.',
+                  },
+                  {
+                    lead: 'Requests and approvals:',
+                    text: 'time off, purchases, and discounts, with a record of who agreed.',
+                  },
+                  {
+                    lead: 'Lists that need action:',
+                    text: 'what is late or stuck, not a page of charts.',
+                  },
+                ],
+              },
+              {
+                heading: 'Who can see what',
+                useCase: { id: 'access', name: 'Keeping each customer’s data private' },
+                text: 'This is the part that must be right on the first day. Settle it before anyone designs a screen:',
+                table: {
+                  caption: 'Questions about access to settle before building a portal',
+                  columns: ['Decide', 'Why it matters', 'A good starting point'],
+                  rows: [
+                    [
+                      'Who invites people',
+                      'Staff leave, and their access has to end',
+                      'One contact at each customer manages their own people',
+                    ],
+                    [
+                      'How they sign in',
+                      'Passwords are shared and reused',
+                      'A second step, such as a code from an app',
+                    ],
+                    [
+                      'What each person sees',
+                      'A buyer may not need to see every invoice',
+                      'Two or three simple roles',
+                    ],
+                    [
+                      'Where the check is made',
+                      'Hiding a button does not protect the data behind it',
+                      'The server checks every request',
+                    ],
+                    [
+                      'What is recorded',
+                      'You may need to show who opened a file',
+                      'A log of sign-ins, downloads, and changes',
+                    ],
+                  ],
+                },
+              },
+              {
+                heading: 'Buy a portal, or build one?',
+                useCase: {
+                  id: 'buy-or-build',
+                  name: 'Deciding between a ready-made portal and your own',
+                },
+                text: 'Your accounting, support, or sales system may already include a customer portal. Try that first. Then check what is true for you:',
+                checklist: {
+                  none: 'Nothing checked? Turn on the portal you already have, and see if people use it.',
+                  some: 'These are good reasons to look at your own portal.',
+                },
+                points: [
+                  { text: 'Customers need information from two or more of our systems.' },
+                  { text: 'Our prices or approval rules differ for each customer.' },
+                  { text: 'The ready-made portal charges for every user, and we have many.' },
+                  { text: 'We tried a portal, and customers went back to calling.' },
+                ],
+              },
+            ],
+            questions: [
+              {
+                question: 'How do we get customers to use it?',
+                answer:
+                  'Put a link to the portal in the emails they already open, such as an invoice or an order update. Start with a few friendly customers, and fix what confuses them before you invite everyone.',
+              },
+              {
+                question: 'Does it need to connect to our ERP?',
+                answer:
+                  'Usually, because that is where orders and invoices live. The portal can read from the ERP first, and send changes back in a later version.',
+              },
+              {
+                question: 'Can it look like our website?',
+                answer:
+                  'Yes. It can use your logo, colors, and web address, so customers know they are in the right place.',
+              },
+            ],
+            next: {
+              heading: 'Next: connect it to the systems you have',
+              text: 'A portal is only as good as the information in it. See how orders, stock, and invoices can be kept in step.',
+              link: '/technology/erp-salesforce-integration',
+              label: 'See ERP and Salesforce integration',
+            },
+          },
+          {
+            slug: 'angularjs-migration',
+            name: 'Moving off AngularJS',
+            seo: {
+              title: 'AngularJS migration services',
+              description:
+                'Move an old AngularJS app to modern Angular or React one screen at a time. See how to check your version, compare the routes, and plan the work.',
+              keywords: [
+                'angularjs migration',
+                'angularjs to angular migration',
+                'angularjs to react migration',
+                'angular migration services',
+              ],
+            },
+            summary:
+              'How to find out what you have, choose a route, and move without stopping the business.',
+            sections: [
+              {
+                heading: 'Is it AngularJS or Angular?',
+                useCase: { id: 'which-version', name: 'Finding out which version you have' },
+                text: 'The names are nearly the same, but the products are not. Ask your developer for the version number:',
+                table: {
+                  caption: 'How to tell AngularJS from Angular by version number',
+                  columns: ['Version', 'Name', 'What it means'],
+                  rows: [
+                    [
+                      '1.x',
+                      'AngularJS',
+                      'Official support ended on December 31, 2021. Plan a move',
+                    ],
+                    [
+                      '2 or later, but old',
+                      'Angular',
+                      'Upgrade one version at a time. This is not a rebuild',
+                    ],
+                    ['A current version', 'Angular', 'Keep up with the regular updates'],
+                  ],
+                },
+              },
+              {
+                heading: 'What happens if you leave it',
+                useCase: { id: 'risk', name: 'Deciding how urgent it is' },
+                text: 'The app will not stop on a certain day. The risk grows slowly, and it depends on how the app is used:',
+                points: [
+                  {
+                    lead: 'Security:',
+                    text: 'new problems found in AngularJS do not get an official fix.',
+                  },
+                  {
+                    lead: 'Audits:',
+                    text: 'customers and insurers may ask about unsupported software, and want a plan.',
+                  },
+                  { lead: 'People:', text: 'fewer developers want to work on it every year.' },
+                  {
+                    lead: 'Most urgent:',
+                    text: 'apps that anyone can reach on the internet, or that hold personal or payment data.',
+                  },
+                ],
+              },
+              {
+                heading: 'Four routes, compared',
+                useCase: { id: 'routes', name: 'Choosing between Angular, React, and a rewrite' },
+                text: 'There is no single best route. It depends on the size of the app and the people who will look after it:',
+                table: {
+                  caption: 'Ways to move off AngularJS',
+                  columns: ['Route', 'Good when', 'Watch out for'],
+                  rows: [
+                    [
+                      'Angular, screen by screen',
+                      'The app is large and in daily use',
+                      'Both versions load together for a while, so pages are heavier',
+                    ],
+                    [
+                      'React, screen by screen',
+                      'Your developers already use React',
+                      'You have to choose and connect more of the parts yourself',
+                    ],
+                    [
+                      'A new app, switched on at once',
+                      'The app is small, or much of it is unused',
+                      'Nobody sees a benefit until the end',
+                    ],
+                    [
+                      'Paid support for the old one',
+                      'You need time, or the app will be retired soon',
+                      'It is a yearly cost, and you still have to move one day',
+                    ],
+                  ],
+                },
+              },
+              {
+                heading: 'Moving while people keep working',
+                numbered: true,
+                useCase: { id: 'plan', name: 'Planning a move with no downtime' },
+                text: 'Angular has an official tool that runs old and new code in the same app. A careful move looks like this:',
+                points: [
+                  {
+                    lead: 'Write down what it does.',
+                    text: 'Cover the important tasks with automatic tests, so you can prove nothing was lost.',
+                  },
+                  {
+                    lead: 'Move one small screen.',
+                    text: 'It shows the real speed of the work before you promise a date.',
+                  },
+                  {
+                    lead: 'Move the busy screens.',
+                    text: 'Release each one when it is ready. People keep one sign-in and one menu.',
+                  },
+                  {
+                    lead: 'Remove the old code.',
+                    text: 'The job is done only when AngularJS no longer loads.',
+                  },
+                ],
+              },
+              {
+                heading: 'What makes it bigger or smaller',
+                useCase: { id: 'size', name: 'Estimating the size of the job' },
+                text: 'Collect these before you ask anyone for a price, and the answers will be easier to compare:',
+                points: [
+                  { lead: 'Screens:', text: 'how many there are, and how many people really use.' },
+                  {
+                    lead: 'Add-ons:',
+                    text: 'grids, charts, and date pickers made for AngularJS each need a replacement.',
+                  },
+                  {
+                    lead: 'Rules inside screens:',
+                    text: 'prices or checks worked out in the browser may belong on the server.',
+                  },
+                  {
+                    lead: 'Tests:',
+                    text: 'an app without any needs more time for checking by hand.',
+                  },
+                ],
+              },
+            ],
+            questions: [
+              {
+                question: 'Can you convert the code automatically?',
+                answer:
+                  'Only partly. Tools can help with simple, repeated changes. Screens still need to be rebuilt and checked by a person, because the two versions work in different ways.',
+              },
+              {
+                question: 'Should we redesign it at the same time?',
+                answer:
+                  'Change a little, not everything. Fix the screens people complain about, and leave the rest familiar. A full redesign makes it harder to tell whether a difference is a mistake.',
+              },
+              {
+                question: 'Does the server code have to change?',
+                answer:
+                  'Often not. If the screens already get their data from a service, the new screens can use the same one.',
+              },
+            ],
+            next: {
+              heading: 'Is the rest of the system old too?',
+              text: 'If the server or database is also out of date, plan them together. See how to replace an old system one piece at a time.',
+              link: '/technology/legacy-application-modernization',
+              label: 'See legacy modernization',
+            },
+          },
+        ],
+        sections: [
+          {
+            heading: 'Angular or React?',
+            text: 'Both are free, widely used, and good for business apps. The best choice usually depends on the people who will look after it:',
+            table: {
+              caption: 'Angular and React compared for business apps',
+              columns: ['', 'Angular', 'React'],
+              rows: [
+                [
+                  'What you get',
+                  'A complete kit, with forms, pages, and testing included',
+                  'The part that draws screens. You choose the rest',
+                ],
+                [
+                  'Suits',
+                  'Large staff apps with many forms and several developers',
+                  'Customer-facing sites, and apps that change often',
+                ],
+                [
+                  'Code style',
+                  'One standard way, so new developers settle in quickly',
+                  'Flexible, so the team must agree on its own rules',
+                ],
+                [
+                  'Phone apps',
+                  'Shares ideas and some code with a phone app',
+                  'Shares skills and some code with React Native',
+                ],
+                [
+                  'Choose it if',
+                  'Your developers already know it',
+                  'Your developers already know it',
+                ],
+              ],
+            },
+          },
+          {
+            heading: 'What makes a business screen good',
+            text: 'Looks matter, but these decide whether people are still happy after a month:',
+            points: [
+              {
+                lead: 'The common job is quick.',
+                text: 'The task people do fifty times a day should take the fewest clicks.',
+              },
+              {
+                lead: 'Errors help.',
+                text: 'A message should say what is wrong and how to fix it, next to the right box.',
+              },
+              {
+                lead: 'It works by keyboard.',
+                text: 'Fast staff avoid the mouse, and some people cannot use one.',
+              },
+              {
+                lead: 'It opens quickly.',
+                text: 'Large tables load in parts, so nobody waits for ten thousand rows.',
+              },
+            ],
+          },
+          {
+            heading: 'What affects the cost',
+            text: 'These make the biggest difference to a web app:',
+            points: [
+              {
+                lead: 'Number of different screens:',
+                text: 'ten similar lists cost far less than ten unusual ones.',
+              },
+              { lead: 'Kinds of user:', text: 'each role needs its own view and its own testing.' },
+              {
+                lead: 'Design:',
+                text: 'starting from a standard set of parts is cheaper than a design made from nothing.',
+              },
+              {
+                lead: 'The data behind it:',
+                text: 'a clean service to connect to saves more time than anything else.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'Can we see something you built with Angular?',
+            answer:
+              'You are looking at it. This website is built with Angular, including the examples you can try, such as the night shift schedule and the booking form on our cleaning pages.',
+          },
+          {
+            question: 'Can you join our existing Angular or React project?',
+            answer:
+              'Yes. We start by reading the code and fixing something small, so both sides can see how we work before taking on more.',
+          },
+          {
+            question: 'Will it work on old browsers?',
+            answer:
+              'We support current versions of Chrome, Edge, Safari, and Firefox. If your staff must use something older, tell us first, because it affects the choice of tools.',
+          },
+        ],
+      },
+      {
+        slug: 'mobile-app-development',
+        name: 'Mobile app development',
+        seo: {
+          title: 'React Native and iOS app development',
+          description:
+            'Business phone apps for US companies: React Native, Flutter, and native iOS and Android. See which one you need, or if a web app is enough.',
+          keywords: [
+            'react native development company',
+            'flutter app development company',
+            'ios app development company',
+            'business mobile app development',
+          ],
+        },
+        summary: 'Apps for iPhone and Android, for people who work away from a desk.',
+        slip: {
+          title: 'Delivery 318',
+          rows: [
+            ['Photo', 'Taken, 2:14 PM'],
+            ['Signature', 'J. Alvarez'],
+            ['Signal', 'None'],
+          ],
+          status: 'Saved on the phone, sends later',
+          attention: true,
+        },
+        demo: { kind: 'app-chooser', heading: 'Do you even need a phone app?' },
+        problem:
+          'Many companies ask for an app when a good web page would do. Others start with a web page and run into its limits. Check what you need, and see where we would start:',
+        steps: [
+          'We agree on who will use it, where, and on which phones.',
+          'You test it on your own phone every few weeks.',
+          'We publish it, or install it on your staff’s phones privately.',
+        ],
+        support:
+          'A phone app nearly always needs a service behind it, usually in .NET, and often shares it with a web app.',
+        features: [
+          'One app for iPhone and Android, or a native app for each',
+          'Photos, signatures, barcodes, and location',
+          'Work that is saved without a signal and sent later',
+        ],
+        guides: [
+          {
+            slug: 'field-service-mobile-app',
+            name: 'Apps for staff in the field',
+            seo: {
+              title: 'Field service mobile app development',
+              description:
+                'Plan a field service mobile app: job lists, photos, signatures, scanning, and work without a signal. See what to build first and what to test.',
+              keywords: [
+                'field service mobile app',
+                'field service app development',
+                'offline mobile app',
+                'barcode scanner app development',
+              ],
+            },
+            summary: 'For technicians, drivers, and inspectors who work where the signal does not.',
+            sections: [
+              {
+                heading: 'Repairs, installations, and inspections',
+                useCase: { id: 'jobs', name: 'Technicians and inspectors with a list of jobs' },
+                text: 'The app should answer one question when it opens: what do I do next? Each job then holds everything for that visit:',
+                points: [
+                  {
+                    lead: 'Before:',
+                    text: 'address, gate code, contact, and what was done last time.',
+                  },
+                  {
+                    lead: 'During:',
+                    text: 'a checklist for that type of job, with photos and parts used.',
+                  },
+                  {
+                    lead: 'After:',
+                    text: 'a signature, and a report the customer receives the same day.',
+                  },
+                  {
+                    lead: 'If it cannot be finished:',
+                    text: 'a reason from a short list, so the office can book the next visit.',
+                  },
+                ],
+              },
+              {
+                heading: 'Deliveries and pickups',
+                useCase: { id: 'deliveries', name: 'Drivers who need proof of delivery' },
+                text: 'A driver has one hand free and a truck blocking the road. Keep it to a few large buttons:',
+                points: [
+                  {
+                    lead: 'Stops in order:',
+                    text: 'with a link to the maps app the driver already likes.',
+                  },
+                  { lead: 'Proof:', text: 'a photo, a name, and the time, saved with the order.' },
+                  { lead: 'Problems:', text: 'damaged, refused, or nobody home, with a photo.' },
+                  {
+                    lead: 'Updates:',
+                    text: 'customers see that the order is on its way, and call less often.',
+                  },
+                ],
+              },
+              {
+                heading: 'Scanning and counting',
+                useCase: { id: 'scanning', name: 'Scanning stock, equipment, or parts' },
+                text: 'Choose the scanner before you choose how to build the app, because it can decide the rest:',
+                table: {
+                  caption: 'Ways to scan barcodes with a mobile app',
+                  columns: ['Scanner', 'Good for', 'Watch out for'],
+                  rows: [
+                    [
+                      'Phone camera',
+                      'A few scans a day',
+                      'Slow in poor light, and for hundreds of scans',
+                    ],
+                    [
+                      'Bluetooth scanner',
+                      'Many scans, with phones you already own',
+                      'Charging and pairing one more device',
+                    ],
+                    [
+                      'Rugged handheld',
+                      'Warehouses, and all-day scanning',
+                      'The price of each device, and most of them run Android',
+                    ],
+                  ],
+                },
+              },
+              {
+                heading: 'Working without a signal',
+                useCase: {
+                  id: 'offline',
+                  name: 'Basements, rural sites, and other places with no signal',
+                },
+                text: 'The app saves work on the phone first and sends it when it can. The hard part is deciding what happens when two people change the same thing:',
+                points: [
+                  {
+                    lead: 'Show what is waiting:',
+                    text: 'people need to see that their work is safe but not sent yet.',
+                  },
+                  {
+                    lead: 'Give each fact one owner:',
+                    text: 'the technician decides what was done, and the office decides when the next visit is.',
+                  },
+                  {
+                    lead: 'Keep both versions:',
+                    text: 'if two people edited the same note, ask a person. Do not delete one quietly.',
+                  },
+                  {
+                    lead: 'Load only what is needed:',
+                    text: 'today’s jobs, not every customer since 2009.',
+                  },
+                ],
+              },
+              {
+                heading: 'Testing it for real',
+                numbered: true,
+                useCase: { id: 'trial', name: 'Trying it with a few people first' },
+                text: 'An app that works at a desk can fail on a roof. Before everyone gets it:',
+                points: [
+                  {
+                    lead: 'Choose three people.',
+                    text: 'Include one who does not like new technology.',
+                  },
+                  {
+                    lead: 'Use real jobs.',
+                    text: 'With gloves, sunlight, old phones, and no signal.',
+                  },
+                  {
+                    lead: 'Keep the paper for two weeks.',
+                    text: 'Compare the two, and look for what is missing.',
+                  },
+                  {
+                    lead: 'Fix, then add a team.',
+                    text: 'Add people one team at a time, so help is easy to give.',
+                  },
+                ],
+              },
+            ],
+            questions: [
+              {
+                question: 'Should we use a ready-made field service app?',
+                answer:
+                  'Often, yes. Many good ones exist, and they cost less to start. Your own app makes sense when your checklists, prices, or connections to other systems do not fit any of them.',
+              },
+              {
+                question: 'Can staff use their own phones?',
+                answer:
+                  'Yes, but agree on the rules first: who pays, what you can see, and how work data is removed when someone leaves. Rules about repaying staff for phone use vary by state, so ask your HR adviser.',
+              },
+              {
+                question: 'Will it track where people are?',
+                answer:
+                  'Only if you want it to. Many companies record the location only when a job starts and ends. Tell staff what is recorded and why.',
+              },
+            ],
+            next: {
+              heading: 'Next: what it will cost',
+              text: 'Working without a signal and connecting a scanner both add to the budget. See what else does, and how to start smaller.',
+              link: '/technology/mobile-app-development/mobile-app-cost',
+              label: 'See what a mobile app costs',
+            },
+          },
+          {
+            slug: 'mobile-app-cost',
+            name: 'Budgeting for an app',
+            seo: {
+              title: 'Mobile app development cost',
+              description:
+                'What decides mobile app development cost: what to build first, yearly costs people forget, and how to compare quotes from software companies.',
+              keywords: [
+                'mobile app development cost',
+                'enterprise mobile app development',
+                'app maintenance services',
+              ],
+            },
+            summary: 'What you pay for, what you pay every year, and how to compare quotes fairly.',
+            sections: [
+              {
+                heading: 'Why quotes are so different',
+                useCase: { id: 'quotes', name: 'Understanding why prices vary so much' },
+                text: 'Two companies can give very different prices for the same one-page idea, because each one imagined a different app. These choices change the price most:',
+                table: {
+                  caption: 'Choices that change the cost of a mobile app',
+                  columns: ['Choice', 'Costs less', 'Costs more'],
+                  rows: [
+                    ['Phones', 'One shared app for iPhone and Android', 'A native app for each'],
+                    ['Signal', 'Needs a connection', 'Works for hours without one'],
+                    [
+                      'Data',
+                      'Your system already has an API',
+                      'Someone has to build the connection first',
+                    ],
+                    [
+                      'Users',
+                      'One kind of user',
+                      'Customers, staff, and managers, each with their own screens',
+                    ],
+                    [
+                      'Design',
+                      'The phone’s standard buttons and lists',
+                      'Custom screens and animation',
+                    ],
+                    ['Devices', 'The phone only', 'Scanners, printers, or sensors'],
+                  ],
+                },
+              },
+              {
+                heading: 'Costs that come back every year',
+                useCase: { id: 'yearly', name: 'Planning for costs after launch' },
+                text: 'Building the app is a one-time cost. Keeping it working is not:',
+                points: [
+                  {
+                    lead: 'Store accounts:',
+                    text: 'Apple charges $99 a year. Google charges $25 once.',
+                  },
+                  {
+                    lead: 'Hosting:',
+                    text: 'the server and database behind the app, paid monthly.',
+                  },
+                  {
+                    lead: 'Updates:',
+                    text: 'new versions of iOS and Android can break small things, even if you change nothing.',
+                  },
+                  {
+                    lead: 'Outside services:',
+                    text: 'maps, text messages, and payments usually charge by use.',
+                  },
+                  { lead: 'Support:', text: 'someone has to answer when a person cannot sign in.' },
+                  {
+                    lead: 'Store fees:',
+                    text: 'the stores can take a share of digital items sold in the app. Physical goods and real-world services are normally not included.',
+                  },
+                ],
+              },
+              {
+                heading: 'Start with a smaller version',
+                numbered: true,
+                useCase: { id: 'first-version', name: 'Starting with a small budget' },
+                text: 'The cheapest feature is the one you do not build. To find your first version:',
+                points: [
+                  {
+                    lead: 'Name one person and one job.',
+                    text: 'For example, a driver who records a delivery.',
+                  },
+                  {
+                    lead: 'List the steps of that job.',
+                    text: 'Anything that is not a step can wait.',
+                  },
+                  {
+                    lead: 'Test a drawing of the screens.',
+                    text: 'Changing a drawing takes minutes. Changing an app takes days.',
+                  },
+                  {
+                    lead: 'Build it and measure.',
+                    text: 'Let what people do decide what you pay for next.',
+                  },
+                ],
+              },
+              {
+                heading: 'How to compare quotes',
+                useCase: { id: 'compare', name: 'Comparing quotes from several companies' },
+                text: 'Send every company the same page of information, then ask each one these questions:',
+                points: [
+                  {
+                    lead: 'What is not included?',
+                    text: 'Look for testing, store setup, the server, and moving your data.',
+                  },
+                  {
+                    lead: 'How are changes priced?',
+                    text: 'You will have new ideas. Agree on how they are handled.',
+                  },
+                  {
+                    lead: 'What do we get at each stage?',
+                    text: 'You should be able to use something, not just read a report.',
+                  },
+                  {
+                    lead: 'Who owns the code and accounts?',
+                    text: 'Both should be yours, in writing.',
+                  },
+                ],
+              },
+              {
+                heading: 'Is it worth it?',
+                useCase: { id: 'worth-it', name: 'Checking that the app will pay for itself' },
+                text: 'Work out what the problem costs you now. This example uses made-up numbers, so put in your own:',
+                table: {
+                  caption: 'An example of what a paper process costs in a year',
+                  columns: ['Step', 'Example'],
+                  rows: [
+                    ['Time lost to paper, per person', '30 minutes a day'],
+                    ['People', '12'],
+                    ['Working days in a year', '250'],
+                    ['Hours lost in a year', '1,500'],
+                    ['Cost of an hour, with taxes and benefits', '$35'],
+                    ['Cost of the problem in a year', '$52,500'],
+                  ],
+                },
+              },
+            ],
+            questions: [
+              {
+                question: 'Why is there no price on this page?',
+                answer:
+                  'Because a number without the details would mislead you. Tell us who will use the app and what it must do, and we will say what it depends on and where you could save.',
+              },
+              {
+                question: 'Is a web app cheaper?',
+                answer:
+                  'Usually. There is one version to build, and no app store. If people will be online and do not need special phone features, start there.',
+              },
+              {
+                question: 'Is it cheaper to build for one kind of phone first?',
+                answer:
+                  'It can be, if your staff all use the same kind. With React Native or Flutter the saving is smaller, because most of the code is shared.',
+              },
+            ],
+            next: {
+              heading: 'Next step: tell us about the one job',
+              text: 'Send us who will use the app, what they do today, and roughly how many of them there are. That is enough to start.',
+              link: '/contact',
+              label: 'Tell us about your project',
+            },
+          },
+        ],
+        sections: [
+          {
+            heading: 'Three ways to put your app on a phone',
+            text: 'The right one depends on what the app must do, not on which is newest:',
+            table: {
+              caption: 'Ways to build for phones, compared',
+              columns: ['', 'Web app', 'React Native or Flutter', 'Native iOS and Android'],
+              rows: [
+                ['Cost', 'Lowest', 'In the middle', 'Usually highest: two apps'],
+                ['App stores', 'Not needed', 'Yes', 'Yes'],
+                ['Without a signal', 'Limited', 'Good', 'Best'],
+                [
+                  'Phone features',
+                  'Camera and location',
+                  'Nearly all',
+                  'All, as soon as they are released',
+                ],
+                [
+                  'Updates',
+                  'Instant',
+                  'Often quick, sometimes through the store',
+                  'Through the store',
+                ],
+              ],
+            },
+          },
+          {
+            heading: 'React Native or Flutter?',
+            text: 'Both build one app for iPhone and Android from mostly the same code. These usually settle it:',
+            points: [
+              {
+                lead: 'You already use React:',
+                text: 'React Native lets the same developers work on the website and the app.',
+              },
+              {
+                lead: 'The design is unusual:',
+                text: 'Flutter draws every pixel itself, so custom screens look the same on both phones.',
+              },
+              {
+                lead: 'You need a special device:',
+                text: 'check that it has a good library for one or the other before you choose.',
+              },
+              {
+                lead: 'You are replacing one app first:',
+                text: 'either can be added to an existing native app, one screen at a time.',
+              },
+            ],
+          },
+          {
+            heading: 'What to plan for besides the code',
+            text: 'These surprise people who are launching their first app:',
+            points: [
+              {
+                lead: 'Store accounts:',
+                text: 'Apple charges a yearly fee and Google a one-time fee. Open both in your company’s name.',
+              },
+              {
+                lead: 'Review:',
+                text: 'both stores check your app before it goes live, and can ask for changes.',
+              },
+              {
+                lead: 'Private apps:',
+                text: 'an app for staff does not have to be public, but it still needs setting up.',
+              },
+              {
+                lead: 'Yearly updates:',
+                text: 'new phones and new versions of iOS and Android mean an app is never completely finished.',
+              },
+              {
+                lead: 'Lost phones:',
+                text: 'decide what is stored on the phone, and how to remove it from a distance.',
+              },
+              {
+                lead: 'Permission:',
+                text: 'ask for the camera or location only when the person needs it, and say why.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'Should we start with iPhone or Android?',
+            answer:
+              'For staff, start with the phones they have. For customers, look at which phones visit your website now. With React Native or Flutter you usually build for both at once.',
+          },
+          {
+            question: 'Can you update an app someone else built?',
+            answer:
+              'Often, yes. We need the code, the store accounts, and the signing keys. If some are missing, we tell you what can be recovered before you spend more.',
+          },
+          {
+            question: 'Can our web app become a phone app later?',
+            answer:
+              'The service behind it can be used again, which is a large part of the work. The screens usually need to be built again for a phone.',
+          },
+        ],
+      },
+      {
+        slug: 'net-development-services',
+        name: 'Business software development',
+        seo: {
+          title: '.NET development services',
+          description:
+            '.NET development services for US businesses: web apps, APIs, and scheduled jobs in C#, new or taken over from another team, connected to your data.',
+          keywords: [
+            '.net development services',
+            '.net development company',
+            'custom .net development',
+            'asp.net development company',
+          ],
+        },
+        summary:
+          'Web apps, APIs, and scheduled jobs in C#, for software your business runs on every day.',
+        slip: {
+          title: 'Nightly price update',
+          rows: [
+            ['Started', '1:00 AM'],
+            ['Products checked', '12,480'],
+            ['Prices changed', '214'],
+          ],
+          status: 'Finished, no errors',
+        },
+        problem:
+          'Business software often starts small, and then everyone depends on it. If it was built in a hurry, each change takes longer than the last, and nobody wants to touch it.',
+        steps: [
+          'We learn what the software must do, and look at any code you already have.',
+          'We build in short stages, and you try each one.',
+          'We release it to your cloud, and agree on who looks after it.',
+        ],
+        support:
+          'It is the usual base for system integration, and the usual destination when an old system is modernized.',
+        features: [
+          'Web apps with Angular or React screens',
+          'APIs that your other systems can use',
+          'Scheduled jobs, reports, and SQL databases',
+        ],
+        guides: [
+          {
+            slug: 'api-development-services',
+            name: 'APIs for apps and partners',
+            seo: {
+              title: 'API development services',
+              description:
+                'API development for US businesses: connect your website, phone app, and partners to one system. What to decide, how to keep it safe, and what to ask.',
+              keywords: [
+                'api development services',
+                'custom api development',
+                'asp.net api development',
+                'partner api development',
+              ],
+            },
+            summary:
+              'An API is a door to your system that other software can use, with rules about who gets in.',
+            sections: [
+              {
+                heading: 'One API for your website and phone app',
+                useCase: {
+                  id: 'website-and-app',
+                  name: 'A website and a phone app that need the same data',
+                },
+                text: 'Without an API, the same rule gets written twice, and the two slowly disagree. With one, prices, stock, and permissions live in a single place:',
+                points: [
+                  {
+                    lead: 'One set of rules:',
+                    text: 'a discount works the same way on every screen.',
+                  },
+                  {
+                    lead: 'New screens cost less:',
+                    text: 'the next app uses what is already there.',
+                  },
+                  {
+                    lead: 'Old phones keep working:',
+                    text: 'people do not all update an app on the same day, so old versions need support for a while.',
+                  },
+                ],
+              },
+              {
+                heading: 'An API for partners and customers',
+                useCase: {
+                  id: 'partners',
+                  name: 'Partners or customers who want to connect to you',
+                },
+                text: 'Large customers may ask to send orders straight from their own system. Once they depend on your API, it is a promise, so treat it like a product:',
+                points: [
+                  {
+                    lead: 'Clear documents:',
+                    text: 'their developer should manage a first test without calling you.',
+                  },
+                  {
+                    lead: 'A practice copy:',
+                    text: 'a place to send test orders that never reach the warehouse.',
+                  },
+                  {
+                    lead: 'Notice before changes:',
+                    text: 'new versions run beside the old one until everyone has moved.',
+                  },
+                  { lead: 'Limits:', text: 'one partner’s mistake should not slow everyone down.' },
+                ],
+              },
+              {
+                heading: 'Opening up a system that has no API',
+                useCase: { id: 'no-api', name: 'An older system that has no API' },
+                text: 'Many older systems can still be connected. Start at the top of this list, because each step down is harder to look after:',
+                table: {
+                  caption: 'Ways to connect to a system that has no API',
+                  columns: ['Way in', 'Good when', 'Watch out for'],
+                  rows: [
+                    [
+                      'A new API in front of its database',
+                      'You own the database and understand it',
+                      'Reading is fairly safe. Writing can skip the system’s own checks',
+                    ],
+                    [
+                      'Files in and out',
+                      'The system can import and export',
+                      'Data is only as fresh as the last file',
+                    ],
+                    [
+                      'Software that clicks the screens',
+                      'Nothing else is possible',
+                      'It breaks when a screen changes',
+                    ],
+                  ],
+                },
+              },
+              {
+                heading: 'Keeping it safe',
+                useCase: { id: 'security', name: 'Making sure the wrong people cannot get in' },
+                text: 'An API can be tested by strangers all day long. These should be in the first version, not added later:',
+                points: [
+                  {
+                    lead: 'Each caller has its own key:',
+                    text: 'so you can turn one off without stopping the rest.',
+                  },
+                  {
+                    lead: 'Every request is checked:',
+                    text: 'being signed in is not enough. May this customer see this order?',
+                  },
+                  {
+                    lead: 'Small answers:',
+                    text: 'send only the fields that are needed, never the whole customer record.',
+                  },
+                  {
+                    lead: 'A log:',
+                    text: 'who asked for what, and when, kept long enough to look into a problem.',
+                  },
+                ],
+              },
+              {
+                heading: 'What to prepare before you ask for a quote',
+                numbered: true,
+                useCase: { id: 'prepare', name: 'Getting ready to ask for a price' },
+                text: 'You do not need technical documents. These four things help most:',
+                points: [
+                  { lead: 'Who will use it.', text: 'Your own apps, a few partners, or anyone.' },
+                  {
+                    lead: 'What they need to do.',
+                    text: 'For example: check stock, place an order, get an invoice.',
+                  },
+                  {
+                    lead: 'How often.',
+                    text: 'Ten times a day and ten times a second are different projects.',
+                  },
+                  {
+                    lead: 'What happens if it stops.',
+                    text: 'This decides how much to spend on backups and support.',
+                  },
+                ],
+              },
+            ],
+            questions: [
+              {
+                question: 'REST or GraphQL?',
+                answer:
+                  'REST is the usual choice, and the one most partners expect. GraphQL helps when many different screens each need a different mix of data. If you are not sure, REST is the safer start.',
+              },
+              {
+                question: 'Can we charge partners for using it?',
+                answer:
+                  'Yes. Each partner has its own key, so use can be counted and billed. Count it from the first day, even if you do not charge yet.',
+              },
+              {
+                question: 'Do we need a separate API product to manage it?',
+                answer:
+                  'Not at first. Cloud services can add keys, limits, and reports in front of an API later, when you have enough partners to need them.',
+              },
+            ],
+            next: {
+              heading: 'Next: connect it to your ERP or Salesforce',
+              text: 'Most APIs end up passing orders and customers between bigger systems. See how to do that without losing any.',
+              link: '/technology/erp-salesforce-integration',
+              label: 'See ERP and Salesforce integration',
+            },
+          },
+          {
+            slug: 'net-migration-services',
+            name: 'Upgrading an older version',
+            seo: {
+              title: '.NET migration services',
+              description:
+                'Support for .NET 8 and 9 ended in November 2026. See which version you have, what an upgrade involves, and how to move Web Forms or VB6 safely.',
+              keywords: [
+                '.net migration services',
+                '.net framework to .net core migration',
+                'vb6 to .net migration',
+                'vb6 migration',
+              ],
+            },
+            summary:
+              'Microsoft stopped supporting .NET 8 and .NET 9 in November 2026. Here is what that means for you.',
+            sections: [
+              {
+                heading: 'Which version do you have?',
+                useCase: {
+                  id: 'which-version',
+                  name: 'Finding out if your version still gets security fixes',
+                },
+                text: 'Ask your developer, or the company that hosts the software, for the version number. Then find it here:',
+                table: {
+                  caption: '.NET versions and whether Microsoft supports them, as of January 2027',
+                  columns: ['You have', 'Security fixes from Microsoft', 'What to do'],
+                  rows: [
+                    [
+                      '.NET 10 or 11',
+                      'Yes, until November 14, 2028',
+                      'Plan the next upgrade during 2028',
+                    ],
+                    [
+                      '.NET 8 or 9',
+                      'Ended on November 10, 2026',
+                      'Upgrade soon. It is usually a small job',
+                    ],
+                    [
+                      '.NET 5, 6, or 7, or .NET Core',
+                      'Ended in 2024 or earlier',
+                      'Upgrade now, and check the add-ons too',
+                    ],
+                    [
+                      '.NET Framework 4.8',
+                      'Yes, along with Windows',
+                      'Not urgent. Move when you need something new',
+                    ],
+                    [
+                      'Visual Basic 6',
+                      'Only the files that run it on Windows',
+                      'Plan a replacement. The tools to change it lost support in 2008',
+                    ],
+                  ],
+                },
+              },
+              {
+                heading: 'From .NET 8 to .NET 10 or 11',
+                useCase: { id: 'recent', name: 'Moving up from .NET 6, 8, or 9' },
+                text: 'These versions are close relatives, so most of the code stays as it is. The time goes into what surrounds it:',
+                points: [
+                  {
+                    lead: 'Add-ons:',
+                    text: 'parts made by other companies need versions that support the new .NET.',
+                  },
+                  {
+                    lead: 'The server:',
+                    text: 'the new version has to be available where the software runs.',
+                  },
+                  {
+                    lead: 'Testing:',
+                    text: 'small changes in dates, text, or sign-in are easy to miss.',
+                  },
+                  {
+                    lead: 'A way back:',
+                    text: 'keep the old version ready to switch on again for a few days.',
+                  },
+                ],
+              },
+              {
+                heading: 'From .NET Framework to modern .NET',
+                useCase: { id: 'framework', name: 'Leaving .NET Framework and Web Forms' },
+                text: 'This is a bigger step, because some parts were left behind. What the software is built with decides how much has to change:',
+                table: {
+                  caption: 'How much work it takes to move each part of .NET Framework',
+                  columns: ['Built with', 'Effort', 'Why'],
+                  rows: [
+                    ['Business rules in plain C#', 'Low', 'Most of it moves with few changes'],
+                    [
+                      'ASP.NET MVC or Web API',
+                      'Medium',
+                      'The ideas are the same, and the setup is different',
+                    ],
+                    ['WCF services', 'Medium', 'A separate project, CoreWCF, covers many cases'],
+                    [
+                      'Web Forms screens',
+                      'High',
+                      'They do not exist in modern .NET, so screens are rebuilt',
+                    ],
+                    [
+                      'Windows Workflow or .NET Remoting',
+                      'High',
+                      'Microsoft does not offer these in modern .NET',
+                    ],
+                  ],
+                },
+              },
+              {
+                heading: 'From Visual Basic 6',
+                useCase: { id: 'vb6', name: 'Replacing a Visual Basic 6 program' },
+                text: 'A VB6 program can keep running on Windows 11, so there is time to do this properly. A few things to know:',
+                points: [
+                  {
+                    lead: 'It is a rebuild:',
+                    text: 'converters exist, but the result is often hard to read and to change.',
+                  },
+                  {
+                    lead: 'The rules are the treasure:',
+                    text: 'years of small decisions are hidden in the code. Write them down first.',
+                  },
+                  {
+                    lead: 'Old add-ons are the risk:',
+                    text: 'grids and report tools from companies that no longer exist.',
+                  },
+                  {
+                    lead: 'Save the code now:',
+                    text: 'make sure you have all of it, and that it still builds. Many companies do not.',
+                  },
+                ],
+              },
+              {
+                heading: 'How an upgrade goes',
+                numbered: true,
+                useCase: { id: 'plan', name: 'Planning an upgrade around a busy season' },
+                text: 'The steps are the same for a small upgrade and a large one. Only the time changes:',
+                points: [
+                  {
+                    lead: 'Make a list.',
+                    text: 'Every program, its version, its add-ons, and who uses it.',
+                  },
+                  {
+                    lead: 'Start with the riskiest.',
+                    text: 'Software that faces the internet comes before an office tool.',
+                  },
+                  {
+                    lead: 'Upgrade a copy.',
+                    text: 'Run the old and the new with the same data, and compare.',
+                  },
+                  {
+                    lead: 'Switch at a quiet time.',
+                    text: 'Not at the end of the month, and not in your busy season.',
+                  },
+                ],
+              },
+            ],
+            questions: [
+              {
+                question: 'Will our software stop working because support ended?',
+                answer:
+                  'No. It keeps running as before. The change is that Microsoft no longer fixes security problems found in that version, so the risk grows over time.',
+              },
+              {
+                question: 'Should we choose .NET 10 or .NET 11?',
+                answer:
+                  'Microsoft supports both until the same day, November 14, 2028. Choose .NET 11 if your add-ons are ready for it, and .NET 10 if they are not.',
+              },
+              {
+                question: 'How often will we have to do this?',
+                answer:
+                  'Each version gets two or three years of support. A small upgrade every year or two is cheaper and safer than a large one every six years.',
+              },
+            ],
+            next: {
+              heading: 'Is the whole system due for replacement?',
+              text: 'Sometimes the version is not the real problem. See how to decide what to keep, move, or replace.',
+              link: '/technology/legacy-application-modernization',
+              label: 'See legacy modernization',
+            },
+          },
+        ],
+        sections: [
+          {
+            heading: 'Where .NET fits well',
+            text: 'It is a common choice for business software in US companies, for good reasons:',
+            points: [
+              {
+                lead: 'Complicated rules:',
+                text: 'pricing, approvals, and contracts stay readable as they grow.',
+              },
+              {
+                lead: 'Long life:',
+                text: 'Microsoft supports it, and it is not hard to find developers who know it.',
+              },
+              {
+                lead: 'Microsoft companies:',
+                text: 'it works closely with Azure, SQL Server, and staff sign-in.',
+              },
+              {
+                lead: 'Speed:',
+                text: 'it handles large files and many users without special tricks.',
+              },
+            ],
+          },
+          {
+            heading: '.NET Framework or modern .NET?',
+            text: 'The names are confusing, and the difference matters if you have older software:',
+            table: {
+              caption: 'The older .NET Framework compared with modern .NET',
+              columns: ['', '.NET Framework', 'Modern .NET'],
+              rows: [
+                ['Runs on', 'Windows only', 'Windows, Linux, and containers'],
+                ['New features', 'None: version 4.8.1 is the last', 'A new version every year'],
+                [
+                  'Security fixes',
+                  'Yes, along with Windows',
+                  'Yes, while that version is supported',
+                ],
+                [
+                  'Good choice for',
+                  'Older software that works and rarely changes',
+                  'Anything new, or anything that still changes',
+                ],
+                [
+                  'Plan for',
+                  'A move, if you need cloud hosting or new features',
+                  'A small upgrade every year or two',
+                ],
+              ],
+            },
+          },
+          {
+            heading: 'Taking over an existing .NET system',
+            numbered: true,
+            text: 'You may have lost the people who built it. A careful handoff looks like this:',
+            points: [
+              {
+                lead: 'Get it running.',
+                text: 'Collect the code, the database, and every password and key, and build a working copy.',
+              },
+              {
+                lead: 'List the risks.',
+                text: 'Old components, missing backups, and settings that only one person knows.',
+              },
+              {
+                lead: 'Fix what cannot wait.',
+                text: 'Security and backups come before new features.',
+              },
+              {
+                lead: 'Plan the rest.',
+                text: 'Decide which parts to keep, improve, or replace, with a cost for each.',
+              },
+            ],
+          },
+          {
+            heading: 'What affects the cost',
+            text: 'These make the biggest difference to a .NET project:',
+            points: [
+              {
+                lead: 'Number of connections:',
+                text: 'every outside system adds setup, testing, and ways to fail.',
+              },
+              {
+                lead: 'State of the old code:',
+                text: 'code with tests is faster to change than code without them.',
+              },
+              {
+                lead: 'Roles and permissions:',
+                text: 'the more kinds of users, the more rules to build and check.',
+              },
+              {
+                lead: 'Downtime:',
+                text: 'a system that can stop overnight is simpler to release than one that never stops.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'Is .NET only for Windows?',
+            answer:
+              'Not any more. Modern .NET also runs on Linux and in containers. Only the older .NET Framework needs Windows.',
+          },
+          {
+            question: 'Should we use Angular or React with it?',
+            answer:
+              'Both work well with .NET. If your developers know one of them, use that one. If not, we suggest one based on the kind of screens you need.',
+          },
+          {
+            question: 'Can you add to our system without rebuilding it?',
+            answer:
+              'Often, yes. A new part can sit beside the old system and share its data, which is usually quicker and safer than starting again.',
+          },
+        ],
+      },
+      {
+        slug: 'erp-salesforce-integration',
+        name: 'Connecting your systems',
+        seo: {
+          title: 'ERP and Salesforce integration services',
+          description:
+            'ERP and Salesforce integration services for US companies. Connect sales, stock, and finance so orders are entered once and nothing is lost.',
+          keywords: [
+            'erp integration services',
+            'salesforce integration services',
+            'api integration services',
+          ],
+        },
+        summary:
+          'Connect sales, stock, and finance, so an order is entered once and every system agrees.',
+        slip: {
+          title: 'Order 2081',
+          rows: [
+            ['Salesforce', 'Won, Tuesday 4:10 PM'],
+            ['ERP', 'Created, 4:11 PM'],
+            ['Warehouse', 'Waiting, retry at 4:15'],
+          ],
+          status: '1 step will retry by itself',
+          attention: true,
+        },
+        demo: { kind: 'queue', heading: 'The ERP stops, and the orders keep coming' },
+        problem:
+          'When two systems are joined directly, one stopping can lose data in the other. A queue sits between them and keeps each order safe until it has arrived. Turn the ERP off, place a few orders, and turn it back on.',
+        steps: [
+          'We list what moves between your systems, and which one is right when they disagree.',
+          'We build one connection first, and test it with real records.',
+          'We add alerts, so your team hears about a problem before your customers do.',
+        ],
+        support:
+          'We usually build connections in .NET, and they are often the first step in replacing an old system.',
+        features: [
+          'Orders, customers, prices, and stock kept in step',
+          'Retries and alerts when a system is down',
+          'A record of what was sent, when, and what came back',
+        ],
+        guides: [
+          {
+            slug: 'salesforce-erp-integration',
+            name: 'Salesforce and your ERP',
+            seo: {
+              title: 'Salesforce integration with your ERP',
+              description:
+                'Plan a Salesforce integration with NetSuite, SAP, QuickBooks, or Dynamics 365: what to share, which system decides, and where projects go wrong.',
+              keywords: [
+                'salesforce erp integration',
+                'salesforce netsuite integration',
+                'salesforce sap integration',
+                'salesforce quickbooks integration',
+                'salesforce dynamics 365 integration',
+              ],
+            },
+            summary: 'So sales staff see what finance knows, and nobody types a won deal twice.',
+            sections: [
+              {
+                heading: 'From a won deal to an order',
+                useCase: { id: 'deal-to-order', name: 'Won deals that someone types into the ERP' },
+                text: 'This is where most companies start, because the cost of typing it again is easy to see:',
+                numbered: true,
+                points: [
+                  {
+                    lead: 'The deal is won.',
+                    text: 'Salesforce checks that nothing is missing, such as a billing address.',
+                  },
+                  {
+                    lead: 'The customer is matched.',
+                    text: 'If the ERP knows them already, that record is used. If not, a new one is created.',
+                  },
+                  {
+                    lead: 'The order is created.',
+                    text: 'With the same products, prices, and terms.',
+                  },
+                  {
+                    lead: 'The number comes back.',
+                    text: 'The salesperson sees the order number in Salesforce, or a clear reason why it failed.',
+                  },
+                ],
+              },
+              {
+                heading: 'What sales staff should see',
+                useCase: {
+                  id: 'sales-view',
+                  name: 'Sales staff who ask finance before every call',
+                },
+                text: 'It is tempting to copy the whole ERP into Salesforce. Most teams need only a few facts:',
+                points: [
+                  { lead: 'Late payments:', text: 'before they offer the next discount.' },
+                  {
+                    lead: 'Recent orders:',
+                    text: 'what was bought, when, and whether it has shipped.',
+                  },
+                  { lead: 'Stock:', text: 'what can be promised today.' },
+                  { lead: 'Agreed prices:', text: 'so the quote matches the invoice.' },
+                ],
+              },
+              {
+                heading: 'Which system decides',
+                useCase: { id: 'which-decides', name: 'Customer records that do not match' },
+                text: 'If both systems can change the same field, they will argue. Give each one an owner before any work starts. This is a common split:',
+                table: {
+                  caption: 'Which system usually decides each kind of information',
+                  columns: ['Information', 'Usually decided in', 'The other system'],
+                  rows: [
+                    [
+                      'Possible customers and deals',
+                      'Salesforce',
+                      'Does not see them until they are won',
+                    ],
+                    ['Contact names and phone numbers', 'Salesforce', 'Gets a copy'],
+                    ['Billing address and payment terms', 'ERP', 'Shows them, but cannot edit'],
+                    ['Products, prices, and stock', 'ERP', 'Gets a copy'],
+                    ['Orders and invoices', 'ERP', 'Shows the status'],
+                  ],
+                },
+              },
+              {
+                heading: 'How your ERP changes the work',
+                useCase: { id: 'your-erp', name: 'NetSuite, SAP, QuickBooks, or Dynamics 365' },
+                text: 'The idea is always the same, but the way in is different. Know these before you compare prices:',
+                table: {
+                  caption: 'How connecting Salesforce differs by ERP',
+                  columns: ['ERP', 'How it connects', 'Check first'],
+                  rows: [
+                    [
+                      'NetSuite',
+                      'Web services over the internet',
+                      'How many requests your account allows at the same time',
+                    ],
+                    [
+                      'SAP',
+                      'Depends on the product and its age',
+                      'The exact product and version, and who manages it',
+                    ],
+                    [
+                      'QuickBooks Online',
+                      'Web services over the internet',
+                      'Whether your plan has the features you want to share',
+                    ],
+                    [
+                      'QuickBooks Desktop',
+                      'A small program on your own computer or server',
+                      'That the computer stays on and can reach the company file',
+                    ],
+                    [
+                      'Dynamics 365',
+                      'Web services over the internet',
+                      'Which Dynamics product you have, because there are several',
+                    ],
+                    [
+                      'An ERP of your own',
+                      'Its database, its files, or a new API',
+                      'Who still understands it',
+                    ],
+                  ],
+                },
+              },
+              {
+                heading: 'Where these projects go wrong',
+                useCase: { id: 'problems', name: 'An earlier integration that staff do not trust' },
+                text: 'Few of these are about the code. All of them can be avoided:',
+                points: [
+                  {
+                    lead: 'Duplicates:',
+                    text: 'the same customer three times in Salesforce becomes three in the ERP. Clean up first.',
+                  },
+                  {
+                    lead: 'Quiet failures:',
+                    text: 'an order that did not arrive, and nobody was told. Someone must get an alert.',
+                  },
+                  {
+                    lead: 'Too many requests:',
+                    text: 'Salesforce limits how many an account can make in a day. Send changes in groups.',
+                  },
+                  {
+                    lead: 'Testing with perfect data:',
+                    text: 'try the strange orders too: part shipments, returns, and two currencies.',
+                  },
+                ],
+              },
+            ],
+            questions: [
+              {
+                question: 'Is there a ready-made connector for this?',
+                answer:
+                  'For the common systems, usually several. Look at those first. They fit when you use both systems in a standard way, and stop fitting when you have many of your own fields and rules.',
+              },
+              {
+                question: 'Have you connected our ERP before?',
+                answer:
+                  'Ask us, with the name and version, and we will tell you plainly. If it is new to us, we will say so before you spend anything.',
+              },
+              {
+                question: 'Do changes have to appear at once?',
+                answer:
+                  'Rarely. Won deals should move within minutes. Stock is often fine every 15 minutes, and prices once a night. Slower is simpler and costs less.',
+              },
+            ],
+            next: {
+              heading: 'Do you also sell online?',
+              text: 'The same ideas apply to a store, with more orders and less time to fix mistakes.',
+              link: '/technology/erp-salesforce-integration/ecommerce-erp-integration',
+              label: 'See online store and ERP',
+            },
+          },
+          {
+            slug: 'ecommerce-erp-integration',
+            name: 'Your online store and your ERP',
+            seo: {
+              title: 'Ecommerce ERP integration',
+              description:
+                'Ecommerce ERP integration for US sellers: send orders in, and stock, prices, and tracking out. Avoid overselling and survive your busiest day.',
+              keywords: [
+                'ecommerce erp integration',
+                'shopify erp integration',
+                'edi integration services',
+                'online store inventory sync',
+              ],
+            },
+            summary:
+              'Orders go in, and stock, prices, and tracking come back, even on your busiest day.',
+            sections: [
+              {
+                heading: 'Orders from the store to the ERP',
+                useCase: { id: 'orders', name: 'Online orders that someone types in by hand' },
+                text: 'A simple order is easy. Decide early what should happen with the rest:',
+                points: [
+                  {
+                    lead: 'Guests:',
+                    text: 'a new customer in the ERP each time, or one shared account for online sales.',
+                  },
+                  {
+                    lead: 'Discounts and gift cards:',
+                    text: 'the ERP needs to know how the total was reached, or finance cannot match it.',
+                  },
+                  {
+                    lead: 'Sales tax:',
+                    text: 'one system works it out, and the other records the result.',
+                  },
+                  {
+                    lead: 'Changes after the order:',
+                    text: 'a new address, a canceled item, or a partial refund.',
+                  },
+                ],
+              },
+              {
+                heading: 'Stock that is right',
+                useCase: { id: 'stock', name: 'Selling things you no longer have' },
+                text: 'Overselling happens in the gap between a sale and the next stock update. There are three ways to make it smaller, and they work best together:',
+                points: [
+                  {
+                    lead: 'Send changes, not everything:',
+                    text: 'update the ten products that moved, not all ten thousand.',
+                  },
+                  {
+                    lead: 'Hold stock at the order:',
+                    text: 'take it off the count when the customer pays, not when the box ships.',
+                  },
+                  {
+                    lead: 'Keep a small reserve:',
+                    text: 'show zero online when two are left, for the products that sell fastest.',
+                  },
+                ],
+              },
+              {
+                heading: 'How often to send each thing',
+                useCase: { id: 'timing', name: 'Deciding what has to be instant' },
+                text: 'Instant updates cost more to build and to watch. This is a sensible start for most stores:',
+                table: {
+                  caption: 'How often to share each kind of store data',
+                  columns: ['Data', 'Direction', 'How often'],
+                  rows: [
+                    ['New orders', 'Store to ERP', 'Within a few minutes'],
+                    ['Stock', 'ERP to store', 'Every few minutes, or at each change'],
+                    ['Tracking numbers', 'ERP to store', 'When the label is printed'],
+                    ['Prices', 'ERP to store', 'Once a night, and before a sale starts'],
+                    [
+                      'New products',
+                      'ERP to store',
+                      'Once a day, after someone adds photos and text',
+                    ],
+                    [
+                      'Payments and refunds',
+                      'Store to ERP',
+                      'Once a day, matched to the bank deposit',
+                    ],
+                  ],
+                },
+              },
+              {
+                heading: 'Your busiest day',
+                useCase: { id: 'busy-day', name: 'Getting through a big sale or a holiday' },
+                text: 'The store can take orders faster than most ERPs can accept them. A queue lets them wait in line safely. Before a big day:',
+                numbered: true,
+                points: [
+                  {
+                    lead: 'Test with more orders than you expect.',
+                    text: 'Use a copy of the system, a few weeks before.',
+                  },
+                  {
+                    lead: 'Set alerts.',
+                    text: 'If orders wait longer than usual, a person should know.',
+                  },
+                  { lead: 'Stop changing things.', text: 'No new releases in the last two weeks.' },
+                  {
+                    lead: 'Decide who is on call.',
+                    text: 'Write down the name, the phone number, and the first thing to check.',
+                  },
+                ],
+              },
+              {
+                heading: 'Large stores and marketplaces',
+                useCase: { id: 'retailers', name: 'Selling through big retailers or marketplaces' },
+                text: 'Selling through other companies adds their rules to yours:',
+                points: [
+                  {
+                    lead: 'EDI:',
+                    text: 'many big retailers send orders as EDI files. They may charge you when a reply is late or wrong.',
+                  },
+                  {
+                    lead: 'Marketplaces:',
+                    text: 'each has its own product codes, so you need a list that matches them to yours.',
+                  },
+                  {
+                    lead: 'One count of stock:',
+                    text: 'every place you sell takes from the same shelf.',
+                  },
+                ],
+              },
+            ],
+            questions: [
+              {
+                question: 'Can this work with Shopify?',
+                answer:
+                  'Yes. Shopify can tell other systems when an order is placed, and accept stock and tracking in return. Check its app store first, because a ready-made app may be enough.',
+              },
+              {
+                question: 'What happens if the ERP is down for an hour?',
+                answer:
+                  'With a queue, orders wait and go in when it is back. Without one, someone has to find and type the missing orders. Our integration page has an example you can try.',
+              },
+              {
+                question: 'Can we change ERP later?',
+                answer:
+                  'Yes. If the store talks to a layer in the middle and not to the ERP directly, only one side of that layer has to change.',
+              },
+            ],
+            next: {
+              heading: 'Next step: tell us what you sell and where',
+              text: 'Send us your store platform, your ERP, and roughly how many orders you get on a normal day and a busy one.',
+              link: '/contact',
+              label: 'Tell us about your project',
+            },
+          },
+        ],
+        sections: [
+          {
+            heading: 'Three ways to connect two systems',
+            text: 'The right one depends on how much data you move, and what happens if it is late:',
+            table: {
+              caption: 'Ways to connect business systems, compared',
+              columns: ['Method', 'Works well when', 'Watch out for'],
+              rows: [
+                [
+                  'Ready-made connector',
+                  'Both systems are common and you use them in a standard way',
+                  'Monthly fees, and little room for your own rules',
+                ],
+                [
+                  'Direct connection',
+                  'One system needs an answer from the other at once',
+                  'If one stops, the other may stop too',
+                ],
+                [
+                  'Message queue',
+                  'Orders and updates must arrive, even if they are a minute late',
+                  'One more part to run and watch',
+                ],
+              ],
+            },
+          },
+          {
+            heading: 'Decide these before anyone writes code',
+            text: 'Most integration problems are business questions, not technical ones:',
+            points: [
+              {
+                lead: 'Which system is right?',
+                text: 'If a customer’s address differs, one system has to win.',
+              },
+              {
+                lead: 'How fast is fast enough?',
+                text: 'Once an hour is often fine, and much cheaper than instantly.',
+              },
+              {
+                lead: 'Who fixes a failed record?',
+                text: 'Name a person, and give them a screen that shows what went wrong.',
+              },
+              {
+                lead: 'What about old data?',
+                text: 'Duplicates and missing codes need cleaning before the first sync, not after.',
+              },
+            ],
+          },
+          {
+            heading: 'Is a ready-made connector enough?',
+            text: 'Look for one first. If a good connector exists for your two systems, it will usually be cheaper than custom work.',
+            checklist: {
+              none: 'Nothing checked? Try a ready-made connector first. It will probably cost you less.',
+              some: 'A standard connector may not be enough. A custom connection is worth a conversation.',
+            },
+            points: [
+              { text: 'Your ERP is old, heavily changed, or has no connector for it.' },
+              { text: 'One order has to be split, combined, or approved on the way.' },
+              { text: 'You have tried a connector, and staff still correct records by hand.' },
+              { text: 'You have to prove what was sent and when.' },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'Which ERP systems can you connect?',
+            answer:
+              'It depends on whether the ERP offers an API, a database we may read, or files. Tell us the name and version, and we will check before we quote.',
+          },
+          {
+            question: 'Do we need Kafka for this?',
+            answer:
+              'Usually not. A simple message queue is enough to connect two or three systems. Kafka suits a large, constant flow of events that many systems read.',
+          },
+          {
+            question: 'Will it slow down our ERP?',
+            answer:
+              'It should not. We can limit how often we call it, send updates in groups, and run heavy work outside business hours.',
+          },
+        ],
+      },
+      {
+        slug: 'legacy-application-modernization',
+        name: 'Modernizing old systems',
+        seo: {
+          title: 'Legacy application modernization',
+          description:
+            'Legacy application modernization for US businesses. Move old .NET, Access, and Excel systems to modern software one piece at a time.',
+          keywords: ['legacy application modernization', 'legacy system modernization'],
+        },
+        summary:
+          'Replace the old system everyone is afraid to touch, one piece at a time, while people keep working.',
+        slip: {
+          title: 'Moving off the old system',
+          rows: [
+            ['Customers', 'Moved'],
+            ['Orders', 'Moved'],
+            ['Invoices', 'Checking totals'],
+          ],
+          status: 'Old system still on, as backup',
+        },
+        problem:
+          'The old system still works, so replacing it never feels urgent. Then the person who understands it retires, or a Windows update breaks it, and it becomes urgent in one afternoon.',
+        steps: [
+          'We find out what the system really does, including what nobody wrote down.',
+          'We move one piece, and run it beside the old one until the numbers match.',
+          'We repeat that until the old system can be turned off.',
+        ],
+        support:
+          'The new parts are usually built in .NET, and system integration keeps old and new in step during the move.',
+        features: [
+          'A list of what to keep, move, or drop',
+          'Data moved and checked against the old system',
+          'Old and new running together during the change',
+        ],
+        guides: [
+          {
+            slug: 'access-excel-to-web-app',
+            name: 'Replacing Access or Excel',
+            seo: {
+              title: 'Convert Access or Excel to a web app',
+              description:
+                'When to convert an Access database or Excel file to a web app, when to leave it alone, and how to move the data and rules without losing anything.',
+              keywords: [
+                'convert access database to web app',
+                'access database to web application',
+                'convert excel to web app',
+                'ms access replacement',
+                'access to sql server migration',
+              ],
+            },
+            summary: 'For the file that started small and now runs part of the company.',
+            sections: [
+              {
+                heading: 'Signs you have outgrown it',
+                useCase: { id: 'signs', name: 'Deciding if it is time to move' },
+                text: 'Access and Excel are good tools, and many files should stay exactly where they are. Check what is true for you:',
+                checklist: {
+                  none: 'Nothing checked? Keep the file, and make sure it is backed up.',
+                  some: 'These are common reasons to move. The more you checked, the sooner it is worth a talk.',
+                },
+                points: [
+                  { text: 'Two people cannot work in it at the same time.' },
+                  { text: 'People outside the office need it.' },
+                  { text: 'There are several copies, and nobody is sure which is right.' },
+                  { text: 'Only one person can fix it.' },
+                  { text: 'Anyone who opens it can see or change everything.' },
+                ],
+              },
+              {
+                heading: 'Three ways forward for Access',
+                useCase: {
+                  id: 'access',
+                  name: 'An Access database that is slow or keeps breaking',
+                },
+                text: 'You may not need a whole new app. An Access file can hold 2 GB, and problems often start long before that, when many people share it over a network:',
+                table: {
+                  caption: 'Ways to move on from an Access database',
+                  columns: ['Way', 'What changes', 'Good when'],
+                  rows: [
+                    [
+                      'Move only the data',
+                      'The tables go to SQL Server. People keep the same Access screens',
+                      'The screens are fine, and the file is slow or gets damaged',
+                    ],
+                    [
+                      'Build a web app',
+                      'New screens in a browser, for any computer or phone',
+                      'People work in several places, or need different permissions',
+                    ],
+                    [
+                      'Buy a product',
+                      'You work the way the product does',
+                      'The database does a common job, such as tracking contacts',
+                    ],
+                  ],
+                },
+              },
+              {
+                heading: 'From a spreadsheet to an app',
+                useCase: { id: 'excel', name: 'A spreadsheet that gets emailed around' },
+                text: 'The app should not look like a spreadsheet. First find out which jobs the file is really doing:',
+                points: [
+                  {
+                    lead: 'A list:',
+                    text: 'customers, jobs, or equipment. This becomes a screen with search.',
+                  },
+                  {
+                    lead: 'A calculator:',
+                    text: 'a price or a quote. The formulas become tested rules.',
+                  },
+                  {
+                    lead: 'A checklist:',
+                    text: 'who did what, and what is next. This becomes a status and a reminder.',
+                  },
+                  {
+                    lead: 'A report:',
+                    text: 'totals for a meeting. This can often stay in Excel, filled in for you.',
+                  },
+                ],
+              },
+              {
+                heading: 'Finding the hidden rules',
+                useCase: {
+                  id: 'hidden-rules',
+                  name: 'A file full of formulas and macros nobody understands',
+                },
+                text: 'The person who made the file solved real problems with it. Look for their decisions before you replace anything:',
+                points: [
+                  { lead: 'Colors:', text: 'a yellow row may mean “call before you deliver.”' },
+                  {
+                    lead: 'Numbers inside formulas:',
+                    text: 'a 1.07 may be a tax rate that changed years ago.',
+                  },
+                  {
+                    lead: 'Hidden sheets and macros:',
+                    text: 'some do important work, and some have done nothing since 2014.',
+                  },
+                  {
+                    lead: 'Habits:',
+                    text: 'watch someone use it for an hour. They will do things that no formula shows.',
+                  },
+                ],
+              },
+              {
+                heading: 'Making the switch',
+                numbered: true,
+                useCase: { id: 'switch', name: 'Switching without losing a day of work' },
+                text: 'A small tool can often be replaced in one step, if you prepare for it:',
+                points: [
+                  {
+                    lead: 'Move one part first.',
+                    text: 'The list that most people use, with real data in it.',
+                  },
+                  {
+                    lead: 'Work in both for two weeks.',
+                    text: 'Compare the totals at the end of each day.',
+                  },
+                  {
+                    lead: 'Make the old file read-only.',
+                    text: 'People can still look things up, but cannot add to it.',
+                  },
+                  {
+                    lead: 'Keep an export.',
+                    text: 'People will always want a spreadsheet sometimes, and that is fine.',
+                  },
+                ],
+              },
+            ],
+            questions: [
+              {
+                question: 'Could we use Power Apps or a similar tool?',
+                answer:
+                  'Often, yes, if you already pay for Microsoft 365 and the job is simple. Check the cost for each user, and think about who will look after it. A custom app fits better when the rules are complicated or customers will use it.',
+              },
+              {
+                question: 'Can you convert the file automatically?',
+                answer:
+                  'The data can mostly be moved by tools. Screens, macros, and formulas need a person, because many of them should be changed and not copied.',
+              },
+              {
+                question: 'Will it still work with Excel?',
+                answer:
+                  'It can. Lists can be downloaded as a spreadsheet, and a spreadsheet can be uploaded and checked for mistakes before it is saved.',
+              },
+            ],
+            next: {
+              heading: 'Next: move the data safely',
+              text: 'Old files hold duplicates, gaps, and surprises. See how to clean, move, and check your data before the switch.',
+              link: '/technology/legacy-application-modernization/data-migration-services',
+              label: 'See how to move the data',
+            },
+          },
+          {
+            slug: 'data-migration-services',
+            name: 'Moving your data',
+            seo: {
+              title: 'Data migration services',
+              description:
+                'Plan a data migration to a new system: what to move, how to clean it, how to prove nothing was lost, and what to do on the day of the switch.',
+              keywords: [
+                'data migration services',
+                'legacy system migration',
+                'legacy database migration',
+                'salesforce data migration',
+              ],
+            },
+            summary:
+              'How to leave an old system with everything you need, and proof that it all arrived.',
+            sections: [
+              {
+                heading: 'Decide what to move',
+                useCase: {
+                  id: 'what-to-move',
+                  name: 'Twenty years of records, and not all of them useful',
+                },
+                text: 'Moving everything sounds safe, but it fills the new system with old problems. Sort your records into three groups:',
+                table: {
+                  caption: 'How to decide which records to move',
+                  columns: ['Group', 'Examples', 'What to do'],
+                  rows: [
+                    ['In use', 'Active customers, open orders, current prices', 'Clean and move'],
+                    [
+                      'May be needed',
+                      'Closed orders, old invoices, past employees',
+                      'Keep in a simple archive that people can search',
+                    ],
+                    [
+                      'Not needed',
+                      'Test records, duplicates, a fax list from 2003',
+                      'Leave behind, once someone has agreed in writing',
+                    ],
+                  ],
+                },
+              },
+              {
+                heading: 'Clean it before you move it',
+                useCase: {
+                  id: 'cleaning',
+                  name: 'Duplicates, gaps, and addresses in the wrong box',
+                },
+                text: 'It is easier to fix records in the system that people already know. Look for these first:',
+                points: [
+                  {
+                    lead: 'Duplicates:',
+                    text: 'agree on which one wins, and what is kept from the other.',
+                  },
+                  {
+                    lead: 'Missing details:',
+                    text: 'the new system may refuse a customer without a ZIP code.',
+                  },
+                  {
+                    lead: 'Notes that hide facts:',
+                    text: 'a discount typed into a comment will not apply itself.',
+                  },
+                  {
+                    lead: 'Old codes:',
+                    text: 'status 7 meant something once. Find the person who knows.',
+                  },
+                ],
+              },
+              {
+                heading: 'Practice, then move',
+                numbered: true,
+                useCase: { id: 'rehearsal', name: 'Planning the move, step by step' },
+                text: 'A good move is a little boring, because it has been done before on a copy:',
+                points: [
+                  {
+                    lead: 'Match the fields.',
+                    text: 'Write down where each old field goes. Someone from the business approves the list.',
+                  },
+                  {
+                    lead: 'Move a copy.',
+                    text: 'Time it, fix what breaks, and do it again until nothing does.',
+                  },
+                  {
+                    lead: 'Let people check it.',
+                    text: 'Ask them to find the customers they know best.',
+                  },
+                  {
+                    lead: 'Do the real move.',
+                    text: 'With the same steps, in the same order, at a quiet time.',
+                  },
+                ],
+              },
+              {
+                heading: 'Prove that nothing was lost',
+                useCase: {
+                  id: 'proof',
+                  name: 'Showing your accountant or auditor that it all arrived',
+                },
+                text: 'A number that matches is better than a feeling that it went well. Agree on the checks before the move:',
+                points: [
+                  {
+                    lead: 'Counts:',
+                    text: 'the same number of customers, orders, and invoices, or a list that explains each difference.',
+                  },
+                  { lead: 'Totals:', text: 'money owed to you and by you, to the cent.' },
+                  {
+                    lead: 'Samples:',
+                    text: 'fifty records, compared by eye, including the strangest ones.',
+                  },
+                  {
+                    lead: 'A signature:',
+                    text: 'the person who owns the data agrees that it is right.',
+                  },
+                ],
+              },
+              {
+                heading: 'The day of the switch',
+                useCase: { id: 'switch-day', name: 'Switching over on a weekend' },
+                text: 'Decide these in advance, while everyone is calm:',
+                points: [
+                  {
+                    lead: 'When the old system stops:',
+                    text: 'nobody adds records after this time, or they will be missed.',
+                  },
+                  {
+                    lead: 'The point of no return:',
+                    text: 'an hour by which you go ahead, or go back and try another day.',
+                  },
+                  { lead: 'Who decides:', text: 'one person, who can be reached by phone.' },
+                  {
+                    lead: 'How long to keep the old system:',
+                    text: 'read-only, until after the next year-end at least. Ask your accountant what the law requires.',
+                  },
+                ],
+              },
+            ],
+            questions: [
+              {
+                question: 'How long does a data migration take?',
+                answer:
+                  'The final move may take only hours. Most of the time goes into the weeks before, for matching fields, cleaning records, and practice runs. Messy data adds more time than large data.',
+              },
+              {
+                question: 'Can we move the data in stages?',
+                answer:
+                  'Yes, and for a large system it is often safer. Old and new then have to share records for a while, which is extra work to build and remove again.',
+              },
+              {
+                question: 'How is our data kept safe during the move?',
+                answer:
+                  'Agree on this before you share anything: who has access, where copies are kept, and when they are deleted. Practice runs can use data with names and account numbers changed.',
+              },
+            ],
+            next: {
+              heading: 'Next step: tell us what you are leaving',
+              text: 'Send us the name of the old system, roughly how many records it holds, and where you want to go.',
+              link: '/contact',
+              label: 'Tell us about your project',
+            },
+          },
+        ],
+        sections: [
+          {
+            heading: 'Is it time?',
+            text: 'Old does not mean bad. If a system is stable, secure, and easy to support, leave it alone. These are better reasons to act than age:',
+            checklist: {
+              none: 'Nothing checked? Leave it running, keep good backups, and look again next year.',
+              some: 'Your risk is growing. Planning now is cheaper than replacing it in an emergency.',
+            },
+            points: [
+              { text: 'Only one or two people know how to fix it.' },
+              {
+                text: 'It runs on a version of Windows or a database that no longer gets security fixes.',
+              },
+              { text: 'Small changes take weeks, or are avoided completely.' },
+              { text: 'Staff keep spreadsheets because the system cannot do what they need.' },
+            ],
+          },
+          {
+            heading: 'Four choices, not one',
+            text: 'You do not always need to rebuild. Different parts of the same system can take different routes:',
+            table: {
+              caption: 'Ways to deal with an old system, compared',
+              columns: ['Choice', 'Good when', 'The risk'],
+              rows: [
+                [
+                  'Leave it',
+                  'It works, and little depends on it',
+                  'Knowledge and support keep shrinking',
+                ],
+                [
+                  'Move it as it is',
+                  'The hardware or hosting is the only problem',
+                  'You keep the old problems in a new place',
+                ],
+                [
+                  'Rebuild it in pieces',
+                  'The business depends on it and it must change',
+                  'Old and new have to stay in step for a while',
+                ],
+                [
+                  'Buy a replacement',
+                  'What it does is no longer special to you',
+                  'You have to work the way the new tool does',
+                ],
+              ],
+            },
+          },
+          {
+            heading: 'Why one piece at a time',
+            numbered: true,
+            text: 'Replacing everything in one weekend is where many of these projects go wrong. Smaller moves are easier to check and to undo:',
+            points: [
+              {
+                lead: 'Start where it hurts.',
+                text: 'Choose a part that people complain about and that can stand alone.',
+              },
+              {
+                lead: 'Keep both in step.',
+                text: 'The new part sends its data to the old system, so nothing else notices.',
+              },
+              {
+                lead: 'Compare the results.',
+                text: 'Run both, and explain every difference before you switch.',
+              },
+              {
+                lead: 'Turn the old part off.',
+                text: 'Keep a copy you can read, for audits and old questions.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'How long does it take?',
+            answer:
+              'It depends on the size and how much is undocumented. Moving one piece first gives you a real answer: you see how long it took, and can plan the rest from that.',
+          },
+          {
+            question: 'Will our staff have to stop working?',
+            answer:
+              'They should not have to. The old system stays on until each new part has been checked, and the final switch can be planned for a quiet time.',
+          },
+          {
+            question: 'We have no documentation. Is that a problem?',
+            answer:
+              'It is common. The code, the data, and the people who use it every day can tell us most of what we need. It does add time at the start.',
+          },
+        ],
+      },
+      {
+        slug: 'software-consulting-services',
+        name: 'Software consulting',
+        seo: {
+          title: 'Software consulting services',
+          description:
+            'Software consulting services for US businesses: a second opinion, a software review, or a plan you can use, before you spend money on building anything.',
+          keywords: [
+            'software consulting services',
+            'software development consulting',
+            'technology consulting services',
+            'software consulting company',
+            'small business it consulting',
+          ],
+        },
+        summary:
+          'Advice before you spend: a review, a plan, or a second opinion, in plain language.',
+        slip: {
+          title: 'Software review',
+          rows: [
+            ['Problems found', '14'],
+            ['Can wait', '11'],
+            ['Need a new system', 'No'],
+          ],
+          status: '3 to fix first',
+          attention: true,
+        },
+        problem:
+          'Big software decisions are often made with advice from the company that is selling something. You need someone to explain the choices, the cost, and the risks before you sign.',
+        steps: [
+          'You tell us the decision you have to make, and by when.',
+          'We talk to your people, and look at the software and the numbers.',
+          'You get a short written answer: what to do, why, and what it may cost.',
+        ],
+        support:
+          'It often comes first, and sometimes the advice is to buy a product, or to change nothing.',
+        features: [
+          'A written recommendation, not only a meeting',
+          'Costs and risks for each choice',
+          'No paid partnerships with software companies',
+        ],
+        guides: [
+          {
+            slug: 'software-audit',
+            name: 'Reviewing software you have',
+            seo: {
+              title: 'Software audit and code review',
+              description:
+                'What a software audit covers, what you get, and how to prepare. For companies with software that is slow, risky, late, or about to change hands.',
+              keywords: [
+                'software audit',
+                'code review services',
+                'technical due diligence',
+                'software architecture consulting',
+              ],
+            },
+            summary: 'Find out what you really have, what is at risk, and what to fix first.',
+            sections: [
+              {
+                heading: 'When software feels risky',
+                useCase: {
+                  id: 'risky',
+                  name: 'Software that is slow, breaks often, or worries you',
+                },
+                text: 'People usually know that something is wrong, but not what. A review turns a bad feeling into a list. We look at:',
+                points: [
+                  {
+                    lead: 'Security:',
+                    text: 'who can get in, what they can see, and which parts no longer get fixes.',
+                  },
+                  {
+                    lead: 'Speed:',
+                    text: 'where the time goes, and if it is the code, the database, or the server.',
+                  },
+                  {
+                    lead: 'Backups:',
+                    text: 'not only if they exist, but if anyone has tried to restore one.',
+                  },
+                  {
+                    lead: 'Ease of change:',
+                    text: 'how long a small change takes, and how often it breaks something else.',
+                  },
+                ],
+              },
+              {
+                heading: 'When a project is late',
+                useCase: { id: 'late-project', name: 'A project that is late or over budget' },
+                text: 'The aim is to find out what can still be saved, not who to blame:',
+                points: [
+                  {
+                    lead: 'What works today:',
+                    text: 'we run it, and compare it with what was promised.',
+                  },
+                  {
+                    lead: 'What is left:',
+                    text: 'the real list, which is often longer than the one in the last report.',
+                  },
+                  {
+                    lead: 'Why it slowed down:',
+                    text: 'unclear decisions are as common as bad code.',
+                  },
+                  {
+                    lead: 'Your choices:',
+                    text: 'continue, make it smaller, change teams, or stop.',
+                  },
+                ],
+              },
+              {
+                heading: 'When a company is for sale',
+                useCase: { id: 'buying-a-company', name: 'Buying a company, or selling yours' },
+                text: 'If software is part of what is being bought, someone should look inside. This is called technical due diligence:',
+                table: {
+                  caption: 'What technical due diligence checks',
+                  columns: ['Check', 'What it can show'],
+                  rows: [
+                    [
+                      'Who owns the code',
+                      'Parts written by a contractor with no agreement in place',
+                    ],
+                    ['Who understands it', 'One person, who may leave after the sale'],
+                    [
+                      'What it is built from',
+                      'Free components with license terms that do not suit you',
+                    ],
+                    ['What it costs to run', 'A cloud bill that grows faster than sales'],
+                    ['What has been put off', 'Upgrades that the buyer will have to pay for'],
+                  ],
+                },
+              },
+              {
+                heading: 'What you get',
+                useCase: { id: 'report', name: 'Knowing what the report will look like' },
+                text: 'A long report that nobody reads is no use. Ours should answer four questions:',
+                points: [
+                  {
+                    lead: 'How bad is it?',
+                    text: 'one page, for people who do not write software.',
+                  },
+                  {
+                    lead: 'What comes first?',
+                    text: 'every problem, in order, with the risk of leaving it.',
+                  },
+                  {
+                    lead: 'How much work is it?',
+                    text: 'small, medium, or large for each one, so you can plan.',
+                  },
+                  {
+                    lead: 'How do we know?',
+                    text: 'the evidence, so your own developers can check it.',
+                  },
+                ],
+              },
+              {
+                heading: 'How to prepare',
+                numbered: true,
+                useCase: { id: 'prepare', name: 'Getting ready for a review' },
+                text: 'A little preparation saves days:',
+                points: [
+                  {
+                    lead: 'Find the code.',
+                    text: 'And check that it is the version you are running. Sometimes it is not.',
+                  },
+                  {
+                    lead: 'List the accounts.',
+                    text: 'Hosting, web address, email, and app stores, and who can sign in.',
+                  },
+                  {
+                    lead: 'Write down the complaints.',
+                    text: 'The ten things people grumble about most.',
+                  },
+                  {
+                    lead: 'Tell the people who built it.',
+                    text: 'Explain that it is about the software, not about them.',
+                  },
+                ],
+              },
+            ],
+            questions: [
+              {
+                question: 'Is this the same as a software license audit?',
+                answer:
+                  'No. A license audit counts whether you have paid for the software you use. We review software that was built for you: its code, security, and design.',
+              },
+              {
+                question: 'Will the report tell us to rebuild everything?',
+                answer:
+                  'Rarely. Most systems need some urgent fixes and a plan for the rest. If a rebuild really is the cheaper way, the report shows the reasons.',
+              },
+              {
+                question: 'Is this a security test?',
+                answer:
+                  'Only in part. We read the code and the settings for common problems. If you need a formal penetration test, for a customer or an insurer, ask a company that specializes in it.',
+              },
+            ],
+            next: {
+              heading: 'If the system is simply too old',
+              text: 'A review often ends with the same question: fix it, or replace it? See how to decide, one piece at a time.',
+              link: '/technology/legacy-application-modernization',
+              label: 'See legacy modernization',
+            },
+          },
+          {
+            slug: 'software-selection',
+            name: 'Choosing what to buy or build',
+            seo: {
+              title: 'Software and ERP selection consulting',
+              description:
+                'How to choose business software or an ERP: write down your needs, compare fairly, see past the sales demo, and work out the full five-year cost.',
+              keywords: [
+                'software selection consulting',
+                'erp selection consultant',
+                'erp consulting services',
+                'build vs buy software',
+              ],
+            },
+            summary:
+              'How to compare products, see past the sales demo, and know when to build your own.',
+            sections: [
+              {
+                heading: 'Start with the work, not the product',
+                numbered: true,
+                useCase: { id: 'needs', name: 'Working out what you really need' },
+                text: 'If you begin with products, every one of them looks useful. Begin here:',
+                points: [
+                  {
+                    lead: 'Describe ten real tasks.',
+                    text: 'The way they happen now, with the exceptions.',
+                  },
+                  {
+                    lead: 'Mark what you cannot live without.',
+                    text: 'If everything is marked, nothing is. Aim for a third.',
+                  },
+                  {
+                    lead: 'List what it must connect to.',
+                    text: 'Accounting, your website, the bank, and sign-in.',
+                  },
+                  { lead: 'Agree on who decides.', text: 'Before the first demo, not after it.' },
+                ],
+              },
+              {
+                heading: 'Buy, build, or both',
+                useCase: { id: 'build-or-buy', name: 'Deciding whether to buy or build' },
+                text: 'It is not always one or the other. Many companies buy the common parts and build the part that makes them different:',
+                table: {
+                  caption: 'Buying software, building it, or doing both',
+                  columns: ['Choice', 'Good when', 'Watch out for'],
+                  rows: [
+                    [
+                      'Buy',
+                      'Other companies do this job the same way',
+                      'Paying per user, forever, and changing how you work',
+                    ],
+                    [
+                      'Build',
+                      'The way you do it is why customers choose you',
+                      'You need a budget to look after it every year',
+                    ],
+                    [
+                      'Buy and connect',
+                      'Good products cover most of it',
+                      'The connections are software too, and need care',
+                    ],
+                    [
+                      'Change nothing',
+                      'The problem is small, or is not about software',
+                      'Check again in a year',
+                    ],
+                  ],
+                },
+              },
+              {
+                heading: 'Seeing past the sales demo',
+                useCase: { id: 'demos', name: 'Sitting through demos that all look perfect' },
+                text: 'A demo shows the product on its best day. Make every company do the same test:',
+                points: [
+                  {
+                    lead: 'Your tasks, your data:',
+                    text: 'send three of your ten tasks in advance, including an awkward one.',
+                  },
+                  {
+                    lead: 'Ask to see it, not hear it:',
+                    text: '“It can do that” and “let me show you” are different answers.',
+                  },
+                  {
+                    lead: 'Ask what is extra:',
+                    text: 'which of the things you just saw are not in the price?',
+                  },
+                  {
+                    lead: 'Call a customer like you:',
+                    text: 'same size, same industry, and not chosen for being the happiest.',
+                  },
+                ],
+              },
+              {
+                heading: 'The cost over five years',
+                useCase: {
+                  id: 'five-years',
+                  name: 'Comparing prices that are impossible to compare',
+                },
+                text: 'The monthly price is only one part. Put all of these in one table, for every choice:',
+                points: [
+                  {
+                    lead: 'Users:',
+                    text: 'at the number you expect in five years, not the number today.',
+                  },
+                  {
+                    lead: 'Setup:',
+                    text: 'moving your data, connecting other systems, and training.',
+                  },
+                  {
+                    lead: 'Your own time:',
+                    text: 'the hours your staff will spend, which no quote includes.',
+                  },
+                  { lead: 'Price increases:', text: 'ask what the contract allows at renewal.' },
+                  {
+                    lead: 'Support:',
+                    text: 'which level is included, and how fast they must answer.',
+                  },
+                  {
+                    lead: 'Leaving:',
+                    text: 'how you get your data out, in what format, and at what cost.',
+                  },
+                ],
+              },
+              {
+                heading: 'Choosing an ERP',
+                useCase: { id: 'erp', name: 'Replacing or buying an ERP' },
+                text: 'An ERP touches nearly everyone, so a mistake is expensive. A few extra rules:',
+                points: [
+                  {
+                    lead: 'The installer matters as much as the product:',
+                    text: 'meet the people who will do the work, not only the sales team.',
+                  },
+                  {
+                    lead: 'Change as little as possible:',
+                    text: 'each custom change has to be checked at every upgrade.',
+                  },
+                  {
+                    lead: 'Start with finance and stock:',
+                    text: 'add the rest when those two are right.',
+                  },
+                  {
+                    lead: 'Avoid your busy season:',
+                    text: 'and leave a month free after the launch.',
+                  },
+                ],
+              },
+            ],
+            questions: [
+              {
+                question: 'Do software companies pay you to recommend them?',
+                answer:
+                  'No. We have no paid partnerships with software companies, so nobody pays us when you choose their product. Ask every consultant this question, and get the answer in writing.',
+              },
+              {
+                question: 'How many products should we compare?',
+                answer:
+                  'Look at many on paper, and no more than three or four in a demo. After that, people stop remembering which one did what.',
+              },
+              {
+                question: 'Can you help after we choose?',
+                answer:
+                  'Yes. We can connect the new product to your other systems, move the data, or build the part that it does not cover.',
+              },
+            ],
+            next: {
+              heading: 'Next step: tell us what you are choosing',
+              text: 'Send us the decision, the products you are looking at, and the date you need an answer.',
+              link: '/contact',
+              label: 'Tell us about your project',
+            },
+          },
+        ],
+        sections: [
+          {
+            heading: 'Questions we can help you answer',
+            text: 'Most consulting work starts with one of these:',
+            points: [
+              {
+                lead: 'Should we build or buy?',
+                text: 'We compare real products with the cost of your own, over several years.',
+              },
+              {
+                lead: 'Is this quote fair?',
+                text: 'We look for what is missing, and for what you do not need.',
+              },
+              {
+                lead: 'Why is this project late?',
+                text: 'We look at the plan, the code, and how decisions are made.',
+              },
+              {
+                lead: 'Which cloud, and how much?',
+                text: 'AWS, Azure, or Google Cloud, and what your monthly bill should look like.',
+              },
+              {
+                lead: 'What do we do with the old system?',
+                text: 'Leave it, move it, rebuild it, or replace it.',
+              },
+              { lead: 'Where do we start?', text: 'Ten ideas, one budget. We put them in order.' },
+            ],
+          },
+          {
+            heading: 'Three ways to work with us',
+            text: 'Choose the smallest one that answers your question:',
+            table: {
+              caption: 'Ways to use our consulting services',
+              columns: ['Way', 'Good for', 'What you get'],
+              rows: [
+                [
+                  'One question',
+                  'A decision you have to make soon',
+                  'A call, and a short written answer',
+                ],
+                [
+                  'A review',
+                  'Software or a project that worries you',
+                  'A report with the problems in order, and what to do first',
+                ],
+                [
+                  'Regular advice',
+                  'Companies with no technical manager',
+                  'Someone to ask before each decision, and to check what vendors tell you',
+                ],
+              ],
+            },
+          },
+          {
+            heading: 'Do you need a consultant?',
+            text: 'Not always. Someone on your own team may already know the answer. Check what is true for you:',
+            checklist: {
+              none: 'Nothing checked? Ask your own team first. It is free, and they know the business.',
+              some: 'An outside opinion could save you money here.',
+            },
+            points: [
+              { text: 'We are about to sign a large software contract.' },
+              { text: 'Two vendors are telling us opposite things.' },
+              { text: 'Nobody here can judge if the technical advice we get is good.' },
+              { text: 'We have spent a lot on a project and have little to show for it.' },
+            ],
+          },
+          {
+            heading: 'How to get good advice from anyone',
+            text: 'These apply to us too:',
+            points: [
+              {
+                lead: 'Ask who earns from the answer.',
+                text: 'We have no paid partnerships with software companies. We do build software, so ask us to show why building is better than buying.',
+              },
+              {
+                lead: 'Ask for the other choices.',
+                text: 'A recommendation should say what was turned down, and why.',
+              },
+              {
+                lead: 'Ask what would change their mind.',
+                text: 'If nothing would, it is not advice.',
+              },
+              {
+                lead: 'Get it in writing.',
+                text: 'You should be able to give it to another company and have them understand it.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'Who will we work with?',
+            answer:
+              'A senior consultant based in the United States. You speak to the person who does the work, and the same person explains the answer to your team.',
+          },
+          {
+            question: 'Do we have to hire you to build it afterward?',
+            answer:
+              'No. The advice is a separate piece of work. You can build it with your own team, with another company, with us, or not at all.',
+          },
+          {
+            question: 'What does consulting cost?',
+            answer:
+              'It depends on the question. One decision takes much less time than a review of a large system. We agree on the price and on what you will get before we start.',
+          },
+          {
+            question: 'Do you need access to our systems?',
+            answer:
+              'Not for every question. For a review, we usually need to read the code and see the software running. We agree on who has access, and when it ends, before you share anything.',
+          },
+        ],
+      },
+    ],
+  },
 ];
 
-export const MAIN_SERVICES = SERVICES.filter((service) => !service.other);
-export const OTHER_SERVICES = SERVICES.filter((service) => service.other);
+/** Who we build for. Technology, below, is what we do for them. */
+export const INDUSTRIES = SERVICES.filter((service) => !service.technology);
+export const MAIN_SERVICES = INDUSTRIES.filter((service) => !service.other);
+export const OTHER_SERVICES = INDUSTRIES.filter((service) => service.other);
+export const TECHNOLOGY = SERVICES.find((service) => service.technology)!;

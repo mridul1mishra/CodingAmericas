@@ -36,9 +36,19 @@ export const routes: Routes = [
     path: 'services',
     title: 'Services',
     data: {
-      description: 'Every app we build for retail, marketing, cleaning, clinics, and finance.',
+      description:
+        'Web, mobile, and .NET development, system integration, and custom apps for retail, finance, marketing, cleaning, and clinics in the US.',
     },
     loadComponent: () => import('./pages/services/services').then((m) => m.Services),
+  },
+  {
+    path: 'about/how-we-work',
+    title: 'Our software development process',
+    data: {
+      description:
+        'How we build custom software in seven steps: understand, plan, design, build, test, launch, and support. See what you get and what we need from you.',
+    },
+    loadComponent: () => import('./pages/process/process').then((m) => m.Process),
   },
   {
     path: 'about',

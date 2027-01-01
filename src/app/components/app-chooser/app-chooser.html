@@ -1,0 +1,17 @@
+<div class="row">
+  <fieldset class="col-lg-7">
+    <legend>Check what your app needs</legend>
+    @for (need of needs; track need.id) {
+      <label>
+        <input type="checkbox" (change)="toggle(need.id)" />
+        <span>{{ need.text }}</span>
+      </label>
+    }
+  </fieldset>
+  <div class="col-lg-5 answer" role="status">
+    <p>Our first suggestion</p>
+    <h3>{{ answer().name }}</h3>
+    <p>{{ answer().reason }}</p>
+  </div>
+</div>
+<p class="note">A starting point, not a quote. Budget and deadlines matter too.</p>

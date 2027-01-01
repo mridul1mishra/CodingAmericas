@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Breadcrumb } from '../../components/breadcrumb/breadcrumb';
 import { Card } from '../../components/card/card';
-import { SERVICES } from '../../data/services';
+import { INDUSTRIES, TECHNOLOGY } from '../../data/services';
 
 @Component({
   imports: [Breadcrumb, Card, RouterLink],
@@ -11,5 +11,5 @@ import { SERVICES } from '../../data/services';
   templateUrl: './services.html',
 })
 export class Services {
-  protected readonly services = SERVICES;
+  protected readonly services = [TECHNOLOGY, ...INDUSTRIES];
 }

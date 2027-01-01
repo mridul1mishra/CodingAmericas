@@ -26,21 +26,20 @@ describe('site', () => {
     expect(header.querySelector('.brand')?.getAttribute('aria-label')).toBe(`${SITE.name} home`);
 
     const buttons = [...header.querySelectorAll('button')];
-    expect(buttons.map((b) => b.textContent?.trim())).toEqual([
-      'Retail',
-      'Finance',
-      'Marketing',
-      'Other',
-    ]);
+    expect(buttons.map((b) => b.textContent?.trim())).toEqual(['Services', 'Industries', 'About']);
     buttons[0].click();
     buttons[1].click();
     await fixture.whenStable();
-    expect(buttons.map((b) => b.getAttribute('aria-expanded'))).toEqual([
-      'false',
-      'true',
-      'false',
-      'false',
-    ]);
+    expect(buttons.map((b) => b.getAttribute('aria-expanded'))).toEqual(['false', 'true', 'false']);
+    expect(header.querySelector('a[href="/contact"]')?.textContent).toBe('Contact us');
+    const links = [...header.querySelectorAll('.dropdown a')].map((a) => a.getAttribute('href'));
+    expect(links).toEqual(
+      expect.arrayContaining([
+        ...SERVICES.map(({ slug }) => `/${slug}`),
+        '/about',
+        '/about/how-we-work',
+      ]),
+    );
   });
 
   it('gives every industry and project its own address and title', async () => {
@@ -104,7 +103,14 @@ describe('site', () => {
       ...hub.projects.map((app) => `/${hub.slug}/${app.slug}`),
       ...guidePages(hub).map((guide) => guide.path),
     ]);
-    for (const path of ['/services', '/about', '/contact', '/privacy', ...paths]) {
+    for (const path of [
+      '/services',
+      '/about/how-we-work',
+      '/about',
+      '/contact',
+      '/privacy',
+      ...paths,
+    ]) {
       await harness.navigateByUrl(path);
       const links = document.head.querySelectorAll('link[rel="canonical"]');
       expect([...links].map((link) => link.getAttribute('href'))).toEqual([`${SITE.url}${path}`]);
@@ -182,6 +188,43 @@ describe('site', () => {
     press('Keep Tea towel at $12');
     expect(demo.querySelector('.status')?.textContent).toContain('1 price changed');
     expect(demo.textContent).toContain('You sell it for $34 and keep 50%');
+  });
+
+  it('keeps orders in the example queue until the ERP is back', async () => {
+    const harness = await RouterTestingHarness.create('/technology/erp-salesforce-integration');
+    const demo = harness.routeNativeElement!.querySelector('app-queue-demo')!;
+    const [order, power] = demo.querySelectorAll('button');
+    const press = (button: HTMLElement) => {
+      button.click();
+      harness.detectChanges();
+    };
+    press(power);
+    press(order);
+    press(order);
+    expect(demo.querySelector('.message')?.textContent).toContain('2 orders are waiting');
+    press(power);
+    expect(demo.querySelector('.message')?.textContent).toContain('Every order has reached');
+    expect(demo.textContent).toContain('Order 2082');
+  });
+
+  it('numbers the steps of our process in order', async () => {
+    const harness = await RouterTestingHarness.create('/about/how-we-work');
+    const numbers = [...harness.routeNativeElement!.querySelectorAll('.number')];
+    expect(numbers.map((n) => Number(n.textContent))).toEqual([1, 2, 3, 4, 5, 6, 7]);
+  });
+
+  it('suggests the right kind of phone app', async () => {
+    const harness = await RouterTestingHarness.create('/technology/mobile-app-development');
+    const chooser = harness.routeNativeElement!.querySelector('app-chooser')!;
+    const boxes = chooser.querySelectorAll('input');
+    const answer = () => chooser.querySelector('h3')?.textContent;
+    expect(answer()).toBe('You may not need a phone app');
+    boxes[1].click();
+    harness.detectChanges();
+    expect(answer()).toContain('React Native or Flutter');
+    boxes[3].click();
+    harness.detectChanges();
+    expect(answer()).toBe('Native iOS and Android apps');
   });
 
   it('books a cleaning on the example form', async () => {

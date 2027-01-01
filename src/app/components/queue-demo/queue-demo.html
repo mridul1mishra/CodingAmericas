@@ -1,0 +1,33 @@
+<div class="stages">
+  <div>
+    <h3>Your website</h3>
+    <p>Customers order at any hour.</p>
+    <button class="button" type="button" [disabled]="waiting().length === limit" (click)="order()">
+      Place an order
+    </button>
+  </div>
+  <div class="queue">
+    <h3>The queue</h3>
+    <ul>
+      @for (order of waiting(); track order) {
+        <li class="waiting">Order {{ order }}</li>
+      } @empty {
+        <li class="none">Nothing waiting</li>
+      }
+    </ul>
+  </div>
+  <div>
+    <h3>Your ERP is {{ running() ? 'on' : 'off' }}</h3>
+    <ul>
+      @for (order of received(); track order) {
+        <li>Order {{ order }}</li>
+      } @empty {
+        <li class="none">No orders yet</li>
+      }
+    </ul>
+    <button class="button quiet" type="button" (click)="toggle()">
+      Turn the ERP {{ running() ? 'off' : 'on' }}
+    </button>
+  </div>
+</div>
+<p class="message" role="status">{{ message() }}</p>

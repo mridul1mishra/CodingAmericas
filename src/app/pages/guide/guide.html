@@ -29,7 +29,11 @@
     </div>
   </nav>
   <div class="col-lg-8">
-    <app-sections [sections]="guide().sections" [hub]="service().slug" />
+    <app-sections
+      [sections]="guide().sections"
+      [hub]="service().slug"
+      [topic]="guide().seo.title"
+    />
   </div>
 </div>
 
@@ -44,7 +48,7 @@
 </section>
 
 <section class="block">
-  <h2>More on {{ project().name.toLowerCase() }}</h2>
+  <h2>{{ service().technology ? 'Related pages' : 'More on ' + project().name.toLowerCase() }}</h2>
   <ul class="facts">
     @for (page of related(); track page.link) {
       <li>

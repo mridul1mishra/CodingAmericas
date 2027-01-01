@@ -28,13 +28,19 @@
 @if (project().demo; as demo) {
   <section class="block band night">
     <h2>{{ demo.heading }}</h2>
-    <p>{{ project().problem }} Try it here instead:</p>
+    <p>{{ project().problem }}</p>
     @switch (demo.kind) {
       @case ('shift-board') {
         <app-shift-board />
       }
       @case ('booking') {
         <app-booking-demo />
+      }
+      @case ('queue') {
+        <app-queue-demo />
+      }
+      @case ('app-chooser') {
+        <app-chooser />
       }
     }
   </section>
@@ -58,7 +64,13 @@
 
 @if (project().guides; as guides) {
   <section class="block">
-    <h2>What do you need {{ project().seo.title.toLowerCase() }} for?</h2>
+    <h2>
+      {{
+        service().technology
+          ? 'What do you need help with?'
+          : 'What do you need ' + project().seo.title.toLowerCase() + ' for?'
+      }}
+    </h2>
     <p>Choose the closest match to go straight to it.</p>
     <div class="finder">
       @for (guide of guides; track guide.slug) {
@@ -93,11 +105,12 @@
 }
 
 <section class="block">
-  <h2>Works with the rest of your day</h2>
+  <h2>{{ service().headings?.together ?? 'Works with the rest of your day' }}</h2>
   <p>
     {{ project().name }} is one of the
-    <a [routerLink]="['/', service().slug]">apps we build for {{ service().audience }}</a
-    >.
+    <a [routerLink]="['/', service().slug]">{{
+      service().headings?.offer ?? 'apps we build for ' + service().audience
+    }}</a>.
     {{ project().support }}
   </p>
   <ul class="facts">

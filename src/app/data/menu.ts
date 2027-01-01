@@ -1,16 +1,26 @@
-import { MAIN_SERVICES, OTHER_SERVICES } from './services';
+import { INDUSTRIES, TECHNOLOGY } from './services';
 
-/**
- * The header menu. Each main industry links to its hub page, then its apps.
- * "Other" lists the remaining industries, which link to their own pages.
- */
+/** The header menu: what we do, who we do it for, and who we are. */
 export const MENU = [
-  ...MAIN_SERVICES.map(({ slug, name, projects }) => ({
-    name,
+  {
+    name: 'Services',
     links: [
-      { name: `All ${name.toLowerCase()} apps`, path: `/${slug}` },
-      ...projects.map((app) => ({ name: app.name, path: `/${slug}/${app.slug}` })),
+      ...TECHNOLOGY.projects.map(({ name, slug }) => ({
+        name,
+        path: `/${TECHNOLOGY.slug}/${slug}`,
+      })),
+      { name: 'Technology we use', path: `/${TECHNOLOGY.slug}` },
     ],
-  })),
-  { name: 'Other', links: OTHER_SERVICES.map(({ slug, name }) => ({ name, path: `/${slug}` })) },
+  },
+  {
+    name: 'Industries',
+    links: INDUSTRIES.map(({ slug, name }) => ({ name, path: `/${slug}` })),
+  },
+  {
+    name: 'About',
+    links: [
+      { name: 'About us', path: '/about' },
+      { name: 'How we work', path: '/about/how-we-work' },
+    ],
+  },
 ];

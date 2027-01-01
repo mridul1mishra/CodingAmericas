@@ -13,7 +13,9 @@
 </section>
 
 <section class="block row">
-  <h2 class="col-lg-5">What slows {{ service().audience }} down</h2>
+  <h2 class="col-lg-5">
+    {{ service().headings?.intro ?? 'What slows ' + service().audience + ' down' }}
+  </h2>
   <p class="col-lg-7 lead">{{ service().intro }}</p>
 </section>
 
@@ -26,7 +28,7 @@
 }
 
 <section class="block band haze">
-  <h2>Apps we build for {{ service().audience }}</h2>
+  <h2>{{ service().headings?.projects ?? 'Apps we build for ' + service().audience }}</h2>
   <p>{{ service().together }}</p>
   <ul class="apps">
     @for (project of service().projects; track project.slug) {

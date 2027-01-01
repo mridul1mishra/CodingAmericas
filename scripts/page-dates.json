@@ -1,11 +1,15 @@
 {
   "/": {
-    "modified": "2026-12-27",
-    "content": "11a0f6cd83ed0c54"
+    "modified": "2027-01-01",
+    "content": "ceb69a0282086814"
   },
   "/about": {
-    "modified": "2026-12-31",
-    "content": "440239daaaaa9aab"
+    "modified": "2027-01-01",
+    "content": "704aa0a092931e0e"
+  },
+  "/about/how-we-work": {
+    "modified": "2027-01-01",
+    "content": "86256b0804c4234a"
   },
   "/cleaning": {
     "modified": "2027-01-01",
@@ -112,7 +116,83 @@
     "content": "f31e2b58d0b9dd20"
   },
   "/services": {
-    "modified": "2026-12-27",
-    "content": "ddbbd17e7920d219"
+    "modified": "2027-01-01",
+    "content": "f09be6eda0b629b3"
+  },
+  "/technology": {
+    "modified": "2027-01-01",
+    "content": "1aae479533a1698d"
+  },
+  "/technology/angular-react-development": {
+    "modified": "2027-01-01",
+    "content": "61f224e6505708eb"
+  },
+  "/technology/angular-react-development/angularjs-migration": {
+    "modified": "2027-01-01",
+    "content": "44c15fcd1714be4f"
+  },
+  "/technology/angular-react-development/web-portal-development": {
+    "modified": "2027-01-01",
+    "content": "5322e0c8afb646cf"
+  },
+  "/technology/erp-salesforce-integration": {
+    "modified": "2027-01-01",
+    "content": "423358e51b37dc65"
+  },
+  "/technology/erp-salesforce-integration/ecommerce-erp-integration": {
+    "modified": "2027-01-01",
+    "content": "04666a9c071d8dd1"
+  },
+  "/technology/erp-salesforce-integration/salesforce-erp-integration": {
+    "modified": "2027-01-01",
+    "content": "a6c3393e403eef88"
+  },
+  "/technology/legacy-application-modernization": {
+    "modified": "2027-01-01",
+    "content": "a82c56966f9bbed1"
+  },
+  "/technology/legacy-application-modernization/access-excel-to-web-app": {
+    "modified": "2027-01-01",
+    "content": "53f48cae57ce6388"
+  },
+  "/technology/legacy-application-modernization/data-migration-services": {
+    "modified": "2027-01-01",
+    "content": "6c908239e0eb7df0"
+  },
+  "/technology/mobile-app-development": {
+    "modified": "2027-01-01",
+    "content": "3e4a56e60b2e752d"
+  },
+  "/technology/mobile-app-development/field-service-mobile-app": {
+    "modified": "2027-01-01",
+    "content": "75b11ead1bc88fff"
+  },
+  "/technology/mobile-app-development/mobile-app-cost": {
+    "modified": "2027-01-01",
+    "content": "be908c9e2fafa48a"
+  },
+  "/technology/net-development-services": {
+    "modified": "2027-01-01",
+    "content": "067f5e6efb3bc52b"
+  },
+  "/technology/net-development-services/api-development-services": {
+    "modified": "2027-01-01",
+    "content": "f079d8d94c729610"
+  },
+  "/technology/net-development-services/net-migration-services": {
+    "modified": "2027-01-01",
+    "content": "dfd24f4671081541"
+  },
+  "/technology/software-consulting-services": {
+    "modified": "2027-01-01",
+    "content": "9a214f63c2b2b725"
+  },
+  "/technology/software-consulting-services/software-audit": {
+    "modified": "2027-01-01",
+    "content": "ef2c3965625c16f6"
+  },
+  "/technology/software-consulting-services/software-selection": {
+    "modified": "2027-01-01",
+    "content": "7b22cc6fb91ffdba"
   }
 }

@@ -29,6 +29,7 @@ export function buildSchema({
   if (service && project)
     trail.push({ name: project.name, path: `/${service.slug}/${project.slug}` });
   if (guide) trail.push({ name: guide.name, path });
+  if (path.startsWith('/about/')) trail.push({ name: 'About', path: '/about' });
   if (!service && path !== '/') trail.push({ name: title, path });
 
   const graph: object[] = [
@@ -110,7 +111,7 @@ export function buildSchema({
           : {
               hasOfferCatalog: {
                 '@type': 'OfferCatalog',
-                name: `${service.name} apps`,
+                name: service.headings?.projects ?? `${service.name} apps`,
                 itemListElement: service.projects.map((spoke) => ({
                   '@type': 'Offer',
                   itemOffered: {
