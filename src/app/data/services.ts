@@ -85,6 +85,8 @@ export interface Service {
   summary: string;
   /** Path inside the public folder. Use a 16:9 picture, such as 1280 x 720. */
   image: string;
+  /** Describes the picture, for screen readers and image search. */
+  imageAlt: string;
   /** Set to true to list it under "Service businesses" on the home page. */
   other?: boolean;
   /** True for the technology hub, which is not an industry. */
@@ -118,6 +120,7 @@ export const SERVICES: Service[] = [
     },
     audience: 'retailers',
     image: 'images/retail.svg',
+    imageAlt: 'Store shelves with boxes, and a stock list on a phone',
     summary: 'Keep stock, orders, and returns in step without retyping them between systems.',
     intro:
       'Many stores run on several systems that do not talk to each other: a register, a website, a warehouse sheet, and an inbox. Someone fills the gaps by copying numbers between them. We build apps that do that copying for you, so the stock count is right and orders go out on time.',
@@ -685,6 +688,7 @@ export const SERVICES: Service[] = [
     },
     audience: 'accountants and advisors',
     image: 'images/finance.svg',
+    imageAlt: 'A signed form, a rising chart, and stacks of coins',
     summary: 'Collect documents and onboard clients without long email threads.',
     intro:
       'Accountants and advisors lose hours to chasing: a missing form, an unsigned page, a figure someone has to look up. We build apps that ask clients for what you need, show who is waiting on whom, and bring your numbers into one view.',
@@ -1269,6 +1273,7 @@ export const SERVICES: Service[] = [
     },
     audience: 'marketing agencies',
     image: 'images/marketing.svg',
+    imageAlt: 'A megaphone beside a chart on a screen',
     summary: 'Give your team one place to follow leads and report results to clients.',
     intro:
       'Agencies often do the work in one tool, track it in another, and report on it in a third. We build apps that join those steps, so your team spends its time on client work and not on copying data.',
@@ -1813,6 +1818,7 @@ export const SERVICES: Service[] = [
     other: true,
     audience: 'cleaning companies',
     image: 'images/cleaning.svg',
+    imageAlt: 'A spray bottle and bucket beside a cleaning calendar',
     summary: 'Book jobs, schedule crews, and send invoices from one place.',
     intro:
       'A cleaning company runs on timing: the right crew, at the right address, with the right notes. When bookings, schedules, and invoices live in different places, details get lost. We build apps that carry each job from request to payment.',
@@ -3010,6 +3016,7 @@ export const SERVICES: Service[] = [
     other: true,
     audience: 'medical and dental clinics',
     image: 'images/clinics.svg',
+    imageAlt: 'A patient form on a clipboard, a calendar, and a stethoscope',
     summary: 'Cut front-desk phone time with booking and intake that patients complete online.',
     intro:
       'Front-desk staff spend much of the day on the phone: booking, rescheduling, and asking for the same details again. We build apps that let patients do those steps online, so staff can focus on the people in the room.',
@@ -3591,6 +3598,7 @@ export const SERVICES: Service[] = [
     technology: true,
     audience: 'technical teams',
     image: 'images/technology.svg',
+    imageAlt: 'A website and a phone app connected to software and a database',
     summary:
       'What we build with, how we choose it, and how it connects to the systems you already have.',
     headings: {

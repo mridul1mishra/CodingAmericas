@@ -10,9 +10,8 @@
     <a class="button" routerLink="/contact">Tell us about your project</a>
   </div>
   @if (!project().demo) {
-    <!-- Decorative: the text says what the page is about. -->
     <div class="col-lg-6">
-      <img [src]="service().image" alt="" width="640" height="360" />
+      <img [src]="service().image" [alt]="service().imageAlt" width="640" height="360" />
     </div>
   }
   <div [class]="project().demo ? 'col-lg-5' : 'col-12'">

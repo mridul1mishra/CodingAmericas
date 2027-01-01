@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Breadcrumb } from '../../components/breadcrumb/breadcrumb';
+import { TECHNOLOGY } from '../../data/services';
 import { SITE } from '../../site.config';
 
 @Component({
@@ -10,4 +11,5 @@ import { SITE } from '../../site.config';
 })
 export class About {
   protected readonly site = SITE;
+  protected readonly services = TECHNOLOGY.projects;
 }

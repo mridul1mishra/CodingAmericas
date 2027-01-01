@@ -6,9 +6,8 @@
     <p class="lead">{{ service().summary }}</p>
     <a class="button" routerLink="/contact">Tell us about your project</a>
   </div>
-  <!-- Decorative: the text says what the page is about. -->
   <div class="col-lg-6">
-    <img [src]="service().image" alt="" width="640" height="360" />
+    <img [src]="service().image" [alt]="service().imageAlt" width="640" height="360" />
   </div>
 </section>
 

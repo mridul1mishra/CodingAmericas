@@ -7,15 +7,37 @@
     </p>
     <a class="button" routerLink="/contact">Tell us about your project</a>
   </div>
-  <!-- Decorative: the text says what we do. -->
-  <img src="images/hero.svg" alt="" width="560" height="460" fetchpriority="high" />
+  <img
+    src="images/hero.svg"
+    alt="A dashboard on a laptop and the same app on a phone"
+    width="560"
+    height="460"
+    fetchpriority="high"
+  />
 </section>
 
+<section class="block band haze">
+  <h2>What we do</h2>
+  <p>Some companies come with a plan, and others with a problem. Start where you are:</p>
+  <ul class="facts">
+    @for (service of services; track service.slug) {
+      <li>
+        <h3>
+          <a [routerLink]="'/technology/' + service.slug">{{ service.name }}</a>
+        </h3>
+        <p>{{ service.summary }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<h2 class="more">Industries we build for</h2>
 <ul class="cards">
   @for (service of main; track service.slug) {
     <li>
       <app-card
         [image]="service.image"
+        [imageAlt]="service.imageAlt"
         [title]="service.name"
         [description]="service.summary"
         [link]="'/' + service.slug"
@@ -30,6 +52,7 @@
     <li>
       <app-card
         [image]="service.image"
+        [imageAlt]="service.imageAlt"
         [title]="service.name"
         [description]="service.summary"
         [link]="'/' + service.slug"
@@ -58,4 +81,14 @@
     </p>
     <a routerLink="/about/how-we-work">See all seven steps</a>
   </div>
+</section>
+
+<app-faq class="block" [questions]="questions" />
+
+<section class="block closing">
+  <div>
+    <h2>Tell us how you do it today</h2>
+    <p>If a ready-made tool would do the job for less, we will say so.</p>
+  </div>
+  <a class="button" routerLink="/contact">Tell us about your project</a>
 </section>

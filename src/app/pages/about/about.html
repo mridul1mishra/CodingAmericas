@@ -16,6 +16,18 @@
 </section>
 
 <section class="text">
+  <h2>How we can help</h2>
+  <ul>
+    @for (service of services; track service.slug) {
+      <li>
+        <a [routerLink]="'/technology/' + service.slug">{{ service.name }}</a>:
+        {{ service.summary }}
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="text">
   <h2>Who you will work with</h2>
   <p>
     We assign you a solution architect, based in the United States, who plans the project with you.
@@ -31,6 +43,17 @@
     <li>You see working software as we build it, not only at the end.</li>
   </ul>
   <p><a routerLink="/about/how-we-work">See how a project runs, step by step</a></p>
+</section>
+
+<section class="text">
+  <h2>Advice you can trust</h2>
+  <p>
+    We have no paid partnerships with software companies, so nobody pays us when you choose their
+    product. We do build software, and that is why we show you the other choices too, with their
+    costs. You can also hire us only for
+    <a routerLink="/technology/software-consulting-services">advice</a>, and build with someone
+    else.
+  </p>
 </section>
 
 <section class="text">

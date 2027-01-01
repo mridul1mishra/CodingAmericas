@@ -31,10 +31,14 @@ const servicePages: Routes = SERVICES.flatMap((service) => [
 ]);
 
 export const routes: Routes = [
-  { path: '', loadComponent: () => import('./pages/home/home').then((m) => m.Home) },
+  {
+    path: '',
+    title: 'Custom software for US businesses',
+    loadComponent: () => import('./pages/home/home').then((m) => m.Home),
+  },
   {
     path: 'services',
-    title: 'Services',
+    title: 'Software services and industries',
     data: {
       description:
         'Web, mobile, and .NET development, system integration, and custom apps for retail, finance, marketing, cleaning, and clinics in the US.',
@@ -52,7 +56,7 @@ export const routes: Routes = [
   },
   {
     path: 'about',
-    title: 'About us',
+    title: 'About us, part of Celer Systems',
     data: {
       description:
         'CodingAmericas builds custom software for US businesses. We are part of Celer Systems, headquartered in Folsom, California.',
@@ -61,7 +65,7 @@ export const routes: Routes = [
   },
   {
     path: 'contact',
-    title: 'Contact',
+    title: 'Contact us about your software',
     data: {
       description:
         'Tell us what your business needs. Send CodingAmericas a message about your custom software project, and we will reply by email.',

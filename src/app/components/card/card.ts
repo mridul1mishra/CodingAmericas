@@ -10,6 +10,7 @@ import { RouterLink } from '@angular/router';
 })
 export class Card {
   readonly image = input<string>();
+  readonly imageAlt = input('');
   readonly title = input.required<string>();
   readonly description = input.required<string>();
   readonly link = input.required<string>();

@@ -1,12 +1,11 @@
 <article>
   @if (image(); as src) {
-    <!-- Decorative: the title already says what the card is about. -->
-    <img [src]="src" alt="" width="640" height="360" />
+    <img [src]="src" [alt]="imageAlt()" width="640" height="360" />
   }
   <div class="body">
-    <h2>
+    <h3>
       <a [routerLink]="link()">{{ title() }}</a>
-    </h2>
+    </h3>
     <p>{{ description() }}</p>
   </div>
 </article>
