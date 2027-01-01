@@ -88,6 +88,8 @@ export interface Service {
   /** Set to true to list it under "Other" in the menu and on the home page. */
   other?: boolean;
   intro: string;
+  /** A small working example, shown below the intro. */
+  demo?: { kind: 'price-list'; heading: string; text: string };
   /** How the apps for this industry work together. */
   together: string;
   /** Fuller content, shown between the apps and the questions. */
@@ -114,9 +116,127 @@ export const SERVICES: Service[] = [
     image: 'images/retail.svg',
     summary: 'Keep stock, orders, and returns in step without retyping them between systems.',
     intro:
-      'Many stores run on several systems that do not talk to each other: a till, a website, a warehouse sheet, and an inbox. Someone fills the gaps by copying numbers between them. We build apps that do that copying for you, so the stock count is right and orders go out on time.',
+      'Many stores run on several systems that do not talk to each other: a register, a website, a warehouse sheet, and an inbox. Someone fills the gaps by copying numbers between them. We build apps that do that copying for you, so the stock count is right and orders go out on time.',
+    demo: {
+      kind: 'price-list',
+      heading: 'Your supplier just sent a new price list',
+      text: 'Every supplier uses its own names, and one missed increase can cost you money for months. Here the list is already matched to your products, and only the prices that need a decision are left. Try it:',
+    },
     together:
       'Each sale lowers the stock count, each return raises it again, and both show up against the original order. You can start with the one that costs you the most time and add the others later.',
+    sections: [
+      {
+        heading: 'Where ready-made retail systems stop',
+        text: 'Selling, taking payment, and counting simple stock are solved problems. You do not need custom software for them. These are the jobs that often still end up in a spreadsheet:',
+        points: [
+          {
+            lead: 'Supplier price lists:',
+            text: 'every supplier sends a different file, with its own names and codes, and someone has to match them by hand.',
+          },
+          {
+            lead: 'Cases and single items:',
+            text: 'you buy by the case, sell one at a time, and need the count to be right for both.',
+          },
+          {
+            lead: 'Kits and gift sets:',
+            text: 'selling one set should take every item inside it out of stock.',
+          },
+          {
+            lead: 'Selling in several places:',
+            text: 'the last one sells in the store and on the website within the same minute.',
+          },
+          {
+            lead: 'Special orders:',
+            text: 'a deposit, a supplier order, and a customer waiting for a call, kept in three different places.',
+          },
+          {
+            lead: 'Moving stock between stores:',
+            text: 'boxes that have left one store but not reached the next are easy to lose.',
+          },
+        ],
+      },
+      {
+        heading: 'One store or several? The problems change',
+        text: 'A system that suits one store can become extra work with three. This is what usually changes as you grow:',
+        table: {
+          caption: 'How retail work changes from one store to several',
+          columns: ['', 'One store', 'Several stores and a website'],
+          rows: [
+            [
+              'Stock count',
+              'One number, and you can check the shelf',
+              'A number for each place, plus stock on the way',
+            ],
+            [
+              'Reordering',
+              'Order when it looks low',
+              'Move stock between stores before buying more',
+            ],
+            ['Prices', 'Change one label', 'Change registers, labels, and the website together'],
+            ['Returns', 'Back on the same shelf', 'Bought online, returned in a store'],
+            ['Reports', 'You know how the day went', 'You need the same figures from every store'],
+          ],
+        },
+      },
+      {
+        heading: 'Ready-made or custom?',
+        text: 'Most stores should start with a ready-made system, and many never need more. Custom software is for the work your staff do around it.',
+        checklist: {
+          none: 'Nothing checked? Your ready-made system is probably enough, and it will cost you less.',
+          some: 'Your staff may be filling gaps that software could fill. Custom software is worth a conversation.',
+        },
+        points: [
+          { text: 'Someone copies supplier prices or orders into your system by hand.' },
+          { text: 'The stock number on screen is often wrong, so staff walk over to check.' },
+          { text: 'You sell in more than one place and have sold something you did not have.' },
+          {
+            text: 'An important part of the business runs on a spreadsheet only one person understands.',
+          },
+        ],
+      },
+      {
+        heading: 'How to start without stopping the store',
+        text: 'You do not need to replace your register. A first project can sit beside what you already use:',
+        numbered: true,
+        points: [
+          {
+            lead: 'Pick one painful job.',
+            text: 'Choose the one that takes the most hours or causes the most mistakes.',
+          },
+          {
+            lead: 'Test it with real files.',
+            text: 'Use last month’s price lists or orders, and compare the results with what staff did by hand.',
+          },
+          {
+            lead: 'Run both for a short time.',
+            text: 'Keep the old way going until the new numbers match.',
+          },
+          {
+            lead: 'Then connect more.',
+            text: 'Add the next supplier, store, or job once the first one works.',
+          },
+        ],
+      },
+      {
+        heading: 'What affects the cost',
+        text: 'These make the biggest difference to a retail project:',
+        points: [
+          {
+            lead: 'Your current system:',
+            text: 'some store systems share data easily, and others do not. We check this first.',
+          },
+          { lead: 'Number of suppliers:', text: 'each file layout needs its own matching rules.' },
+          {
+            lead: 'How fast stock must update:',
+            text: 'once a night is much simpler than within seconds.',
+          },
+          {
+            lead: 'Your product list:',
+            text: 'missing barcodes and duplicate products have to be cleaned up before anything else.',
+          },
+        ],
+      },
+    ],
     questions: [
       {
         question: 'Will it work with the store software I already use?',
@@ -129,7 +249,17 @@ export const SERVICES: Service[] = [
           'No. Each one works by itself. Most of the benefit of adding a second comes from sharing the same stock and order data.',
       },
       {
-        question: 'Can it cover both my shop and my website?',
+        question: 'We use Shopify, Square, or another store system. Why would we need this?',
+        answer:
+          'You may not. Keep the system you have for selling. Custom software makes sense beside it, for a job it cannot do, such as reading supplier price lists or tracking stock in cases and single items.',
+      },
+      {
+        question: 'What happens to the stock numbers we have now?',
+        answer:
+          'They can usually be loaded from your current system or a spreadsheet. Plan a stock count at the same time, so you start with numbers you trust.',
+      },
+      {
+        question: 'Can it cover both my store and my website?',
         answer: 'Yes. Stock and orders from both can be kept in one place.',
       },
     ],
@@ -740,7 +870,7 @@ export const SERVICES: Service[] = [
         heading: 'Ready-made or custom?',
         text: 'Plenty of good ready-made tools exist for cleaning companies, and most small teams should start with one. Custom software is for the parts they do not cover.',
         checklist: {
-          none: 'Nothing ticked? A ready-made tool is probably enough, and it will cost you less.',
+          none: 'Nothing checked? A ready-made tool is probably enough, and it will cost you less.',
           some: 'You may have outgrown ready-made tools. Custom software is worth a conversation.',
         },
         points: [
@@ -833,7 +963,7 @@ export const SERVICES: Service[] = [
             heading: 'Ready-made or custom?',
             text: 'If your prices are simple, start with a ready-made booking tool. Many are made for home services, and you can have one running this week. Custom software is worth a look when booking has to follow your own rules.',
             checklist: {
-              none: 'Nothing ticked? A ready-made booking tool is probably enough, and it will cost you less.',
+              none: 'Nothing checked? A ready-made booking tool is probably enough, and it will cost you less.',
               some: 'A ready-made form may send you bookings you still have to fix by hand. Custom software is worth a conversation.',
             },
             points: [
@@ -1025,7 +1155,7 @@ export const SERVICES: Service[] = [
                   },
                   {
                     lead: 'No price',
-                    text: 'suits offices and jobs after building work. Offer a visit instead.',
+                    text: 'suits offices and cleanup after construction. Offer a visit instead.',
                   },
                 ],
               },
@@ -1108,7 +1238,7 @@ export const SERVICES: Service[] = [
                     text: 'Early enough to fill the gap if they need to move the visit.',
                   },
                   { lead: 'On the day.', text: 'Say when the crew will arrive and who is coming.' },
-                  { lead: 'Afterwards.', text: 'Ask how it went, and offer the next visit.' },
+                  { lead: 'Afterward.', text: 'Ask how it went, and offer the next visit.' },
                 ],
               },
               {
@@ -1237,7 +1367,7 @@ export const SERVICES: Service[] = [
             heading: 'Ready-made or custom?',
             text: 'Start with a ready-made tool if you run a few crews with simple, repeating jobs. It costs little and you can try it this week. Custom software is worth a look when a ready-made tool no longer fits how you work.',
             checklist: {
-              none: 'Nothing ticked? A ready-made tool is probably enough, and it will cost you less.',
+              none: 'Nothing checked? A ready-made tool is probably enough, and it will cost you less.',
               some: 'A ready-made tool may leave you with extra work. Custom software is worth a conversation.',
             },
             points: [
@@ -1424,7 +1554,7 @@ export const SERVICES: Service[] = [
                   },
                   { lead: 'Training:', text: 'medical areas, chemicals, or floor machines.' },
                   {
-                    lead: 'Expiry dates:',
+                    lead: 'Expiration dates:',
                     text: 'a warning before a badge or certificate runs out.',
                   },
                   {
@@ -1532,7 +1662,7 @@ export const SERVICES: Service[] = [
                   },
                   {
                     lead: 'Update the site.',
-                    text: 'The new cleaner gets the address, access details, and checklist straight away.',
+                    text: 'The new cleaner gets the address, access details, and checklist right away.',
                   },
                 ],
               },

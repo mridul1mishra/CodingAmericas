@@ -17,6 +17,14 @@
   <p class="col-lg-7 lead">{{ service().intro }}</p>
 </section>
 
+@if (service().demo; as demo) {
+  <section class="block band night">
+    <h2>{{ demo.heading }}</h2>
+    <p>{{ demo.text }}</p>
+    <app-price-list />
+  </section>
+}
+
 <section class="block band haze">
   <h2>Apps we build for {{ service().audience }}</h2>
   <p>{{ service().together }}</p>

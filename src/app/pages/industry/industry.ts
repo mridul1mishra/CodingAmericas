@@ -2,12 +2,13 @@ import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Breadcrumb } from '../../components/breadcrumb/breadcrumb';
 import { Faq } from '../../components/faq/faq';
+import { PriceList } from '../../components/price-list/price-list';
 import { Sections } from '../../components/sections/sections';
 import { Slip } from '../../components/slip/slip';
 import { Service } from '../../data/services';
 
 @Component({
-  imports: [Breadcrumb, Faq, RouterLink, Sections, Slip],
+  imports: [Breadcrumb, Faq, PriceList, RouterLink, Sections, Slip],
   selector: 'app-industry',
   templateUrl: './industry.html',
 })

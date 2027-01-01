@@ -170,6 +170,20 @@ describe('site', () => {
     expect(board.querySelector('.covered')?.textContent).toContain('Rosa');
   });
 
+  it('settles the example supplier price list', async () => {
+    const harness = await RouterTestingHarness.create('/retail');
+    const demo = harness.routeNativeElement!.querySelector('app-price-list')!;
+    const press = (name: string) => {
+      demo.querySelector<HTMLButtonElement>(`button[aria-label="${name}"]`)!.click();
+      harness.detectChanges();
+    };
+    expect(demo.querySelector('.status')?.textContent).toContain('2 of 4 prices need a decision');
+    press('Raise Glass vase to $34');
+    press('Keep Tea towel at $12');
+    expect(demo.querySelector('.status')?.textContent).toContain('1 price changed');
+    expect(demo.textContent).toContain('You sell it for $34 and keep 50%');
+  });
+
   it('books a cleaning on the example form', async () => {
     const harness = await RouterTestingHarness.create('/cleaning/online-booking');
     const demo = harness.routeNativeElement!.querySelector('app-booking-demo')!;
@@ -203,7 +217,7 @@ describe('site', () => {
     await vi.waitFor(() => {
       const message = harness.routeNativeElement!.querySelector('textarea')?.value;
       expect(message).toMatch(
-        /^Janitorial scheduling software\. I ticked:\n- You manage many sites/,
+        /^Janitorial scheduling software\. I checked:\n- You manage many sites/,
       );
     });
   });

@@ -22,7 +22,7 @@ export class FitCheck {
   protected readonly answers = computed(() => {
     const points = (this.section().points ?? []).filter(({ text }) => this.ticked().has(text));
     const list = points.map(({ text }) => `- ${text}`).join('\n');
-    return { message: `${this.topic()}. I ticked:\n${list}\n\n` };
+    return { message: `${this.topic()}. I checked:\n${list}\n\n` };
   });
 
   protected toggle(text: string): void {

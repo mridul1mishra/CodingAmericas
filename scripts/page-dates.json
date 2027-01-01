@@ -9,31 +9,31 @@
   },
   "/cleaning": {
     "modified": "2027-01-01",
-    "content": "c10ad545efaddc23"
+    "content": "4bad15d5914d12b3"
   },
   "/cleaning/crew-scheduling": {
     "modified": "2027-01-01",
-    "content": "30f45cce6f17da0c"
+    "content": "bdb5b994e83b769f"
   },
   "/cleaning/crew-scheduling/planning-cleaning-schedules": {
     "modified": "2027-01-01",
-    "content": "0cac84fa614d8ded"
+    "content": "314500e0f86c73ee"
   },
   "/cleaning/crew-scheduling/shift-coverage-and-time-tracking": {
     "modified": "2027-01-01",
-    "content": "6709eb9ba6a0f104"
+    "content": "3a17aa0116282af3"
   },
   "/cleaning/online-booking": {
     "modified": "2027-01-01",
-    "content": "64147c4651edcfb2"
+    "content": "8d7decb5751f6c30"
   },
   "/cleaning/online-booking/cancellation-policy-and-reminders": {
     "modified": "2027-01-01",
-    "content": "8dd8d1e2b11fd4c5"
+    "content": "77f749ac3bfa5a4b"
   },
   "/cleaning/online-booking/how-to-price-house-cleaning": {
     "modified": "2027-01-01",
-    "content": "c09b0ae0989c59b3"
+    "content": "8a65d90616e9ddd2"
   },
   "/cleaning/quotes-and-invoices": {
     "modified": "2027-01-01",
@@ -97,7 +97,7 @@
   },
   "/retail": {
     "modified": "2027-01-01",
-    "content": "00cb24d8e12ba71b"
+    "content": "62825c065877f514"
   },
   "/retail/inventory-tracking": {
     "modified": "2027-01-01",

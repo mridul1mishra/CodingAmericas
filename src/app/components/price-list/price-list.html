@@ -1,0 +1,53 @@
+<div class="status" #status tabindex="-1" role="status">
+  @if (left()) {
+    <p>
+      <strong>{{ left() }} of 4 prices {{ left() === 1 ? 'needs' : 'need' }} a decision.</strong>
+      This store wants to keep at least 50% of each price.
+    </p>
+  } @else {
+    <p>
+      <strong>Done.</strong>
+      4 products matched, {{ changed() }} {{ changed() === 1 ? 'price' : 'prices' }} changed. The
+      register, the website, and the shelf labels use the same numbers.
+    </p>
+    <button class="button quiet" type="button" (click)="restart()">Start again</button>
+  }
+</div>
+<ul class="lines">
+  @for (row of rows(); track row.product) {
+    <li [class.open]="row.open">
+      <div>
+        <strong>{{ row.product }}</strong>
+        <small>Their name: {{ row.supplier }}</small>
+      </div>
+      <div>{{ row.cost }}</div>
+      <div>You sell it for {{ money(row.price) }} and keep {{ row.kept }}%</div>
+      <div class="actions">
+        @if (row.open) {
+          <button
+            class="button"
+            type="button"
+            [attr.aria-label]="'Raise ' + row.product + ' to ' + money(row.suggested)"
+            (click)="decide(row.product, row.suggested)"
+          >
+            Raise to {{ money(row.suggested) }}
+          </button>
+          <button
+            class="button quiet"
+            type="button"
+            [attr.aria-label]="'Keep ' + row.product + ' at ' + money(row.price)"
+            (click)="decide(row.product, row.price)"
+          >
+            Keep {{ money(row.price) }}
+          </button>
+        } @else {
+          <span>No action needed</span>
+        }
+      </div>
+    </li>
+  }
+</ul>
+<p class="note">
+  A made-up example with made-up products. A real one learns your suppliers’ names and your own
+  pricing rules.
+</p>

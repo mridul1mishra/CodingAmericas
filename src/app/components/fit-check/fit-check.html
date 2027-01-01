@@ -5,7 +5,7 @@
   </div>
   <div class="col-lg-7">
     <fieldset>
-      <legend>Tick what is true for you</legend>
+      <legend>Check what is true for you</legend>
       @for (point of section().points; track point.text) {
         <label>
           <input type="checkbox" (change)="toggle(point.text)" />
