@@ -306,6 +306,101 @@ export const SERVICES: Service[] = [
           'Low-stock alerts at levels you choose',
           'Barcode scanning from a phone',
         ],
+        sections: [
+          {
+            heading: 'Why the count is wrong',
+            text: 'Better software will not help if the reasons stay the same. These are the usual ones:',
+            points: [
+              {
+                lead: 'Deliveries accepted without counting:',
+                text: 'the supplier sent 46, the paper said 48, and nobody checked.',
+              },
+              {
+                lead: 'Sales under the wrong item:',
+                text: 'six blue mugs rung up as six green ones.',
+              },
+              {
+                lead: 'Broken, used, or given away:',
+                text: 'gone from the shelf, but not from the system.',
+              },
+              {
+                lead: 'Stock on the move:',
+                text: 'it left one store on Monday and arrives at the other on Wednesday. Where is it on Tuesday?',
+              },
+            ],
+          },
+          {
+            heading: 'One item, five kinds of “in stock”',
+            text: 'A single number is not enough. The app should know which of these it is:',
+            table: {
+              caption: 'The different states an item in stock can be in',
+              columns: ['State', 'What it means', 'Can you sell it?'],
+              rows: [
+                ['Available', 'On the shelf, and not promised to anyone', 'Yes'],
+                ['Reserved', 'Paid for online, and waiting to ship', 'No'],
+                [
+                  'On the way',
+                  'Between stores, or coming from a supplier',
+                  'Only if you say when it arrives',
+                ],
+                ['To be checked', 'Returned, or just delivered', 'Not yet'],
+                ['Damaged', 'Waiting to be sent back or written off', 'No'],
+              ],
+            },
+          },
+          {
+            heading: 'When to reorder',
+            text: 'You do not need a clever forecast to start. This sum works for most items. The numbers are an example:',
+            table: {
+              caption: 'An example of working out when to reorder an item',
+              columns: ['Step', 'Example'],
+              rows: [
+                ['Sold in a day, on average', '4'],
+                ['Days until a new delivery arrives', '10'],
+                ['Sold while you wait', '40'],
+                ['Extra, in case the delivery is late', '12'],
+                ['Reorder when you have', '52 left'],
+              ],
+            },
+          },
+          {
+            heading: 'Counting without closing the store',
+            numbered: true,
+            text: 'One big count a year finds problems too late. Count a little every week:',
+            points: [
+              {
+                lead: 'Start with what matters.',
+                text: 'The products that bring in most of your sales, once a month.',
+              },
+              {
+                lead: 'Count a small area.',
+                text: 'Twenty minutes, before the store opens, with a phone as the scanner.',
+              },
+              {
+                lead: 'Look for the reason.',
+                text: 'Do not only correct the number. Ask why it was wrong.',
+              },
+              { lead: 'Count the rest slowly.', text: 'Every item at least twice a year.' },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'My store system already counts stock. Why add this?',
+            answer:
+              'If you have one store and one website from the same company, you may not need it. It helps when you sell in several places that do not share a count, or when you buy in cases and sell single items.',
+          },
+          {
+            question: 'Do we need special scanners?',
+            answer:
+              'Not to start. A phone camera is fine for receiving small deliveries and checking shelves. If someone scans all day, a real scanner is faster and worth the money.',
+          },
+          {
+            question: 'How quickly does the count update?',
+            answer:
+              'Usually within a minute or so of a sale, if your sales systems allow it. Some only share changes every few minutes, so we suggest keeping one or two items in reserve for your fastest sellers.',
+          },
+        ],
       },
       {
         slug: 'order-automation',
@@ -343,6 +438,104 @@ export const SERVICES: Service[] = [
           'Orders from every sales channel in one list',
           'Packing slips and shipping labels created for you',
           'Status updates sent to customers automatically',
+        ],
+        sections: [
+          {
+            heading: 'What the app does, and what people do',
+            text: 'The aim is not to remove people. It is to keep them for the orders that need thought:',
+            table: {
+              caption: 'Which order steps can be automatic and which need a person',
+              columns: ['Step', 'The app', 'A person'],
+              rows: [
+                ['Order arrives', 'Adds it to one list, from every channel', 'Nothing'],
+                ['Check', 'Confirms payment, stock, and address', 'Looks at the ones that fail'],
+                ['Choose a place', 'Picks the store or warehouse', 'Changes it when needed'],
+                ['Pack', 'Prints the slip and the label', 'Packs, and scans each item'],
+                ['Ship', 'Sends the tracking number', 'Hands it to the carrier'],
+                ['Problem', 'Puts it in a list, with the reason', 'Calls the customer'],
+              ],
+            },
+          },
+          {
+            heading: 'Orders that should stop and wait',
+            text: 'Write down your own list of exceptions. These are common:',
+            points: [
+              {
+                lead: 'An odd address:',
+                text: 'no apartment number, or a ZIP code that does not match the state.',
+              },
+              {
+                lead: 'A possible fraud:',
+                text: 'a large first order, sent overnight, to a different address from the card.',
+              },
+              {
+                lead: 'Part of it is missing:',
+                text: 'ship what you have, or wait? Decide by value, or ask the customer.',
+              },
+              {
+                lead: 'Special items:',
+                text: 'engraved, fragile, very heavy, or not allowed in some states.',
+              },
+            ],
+          },
+          {
+            heading: 'Shipping dates are a promise',
+            text: 'In the US, a federal rule covers orders placed online, by phone, or by mail. Automatic messages help you follow it:',
+            points: [
+              {
+                lead: 'Say a time you can keep:',
+                text: 'if you say nothing, you need a good reason to believe you can ship within 30 days.',
+              },
+              {
+                lead: 'Speak first if you are late:',
+                text: 'you must offer the customer a choice: wait, or cancel for a refund.',
+              },
+              {
+                lead: 'A status page is not enough:',
+                text: 'send a message, because the customer may not look.',
+              },
+              {
+                lead: 'Keep the record:',
+                text: 'what you promised, what you sent, and when. If there is a complaint, you have to show it.',
+              },
+            ],
+          },
+          {
+            heading: 'Which location should ship?',
+            text: 'With more than one place to ship from, a few rules in the right order do the job:',
+            points: [
+              {
+                lead: 'One box first:',
+                text: 'a place that has everything beats two half orders.',
+              },
+              { lead: 'Then the nearest:', text: 'usually cheaper, and a day or two faster.' },
+              {
+                lead: 'Protect the store:',
+                text: 'do not send the last one from a shelf where someone may walk in to buy it.',
+              },
+              {
+                lead: 'Respect the staff:',
+                text: 'a small store can pack ten orders a day, not a hundred.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'How many orders make this worthwhile?',
+            answer:
+              'It depends on the time each one takes. If you ship ten simple orders a day, your store platform is probably enough. If staff copy details between systems for an hour or more each day, it is worth working out.',
+          },
+          {
+            question: 'Can it compare shipping prices?',
+            answer:
+              'Yes. Shipping services can return prices from several carriers for the size and weight of the box. That only works if your product weights are right, so we check those first.',
+          },
+          {
+            question: 'What happens when the internet or a system goes down?',
+            answer:
+              'Orders wait in line and continue when it is back. Your team should also be able to print a list of today’s orders, so the packing table does not stop.',
+          },
         ],
       },
       {
@@ -382,6 +575,97 @@ export const SERVICES: Service[] = [
           'An online return form that applies your return rules',
           'A clear status for each return, from request to refund',
           'Stock counts updated when items are checked in',
+        ],
+        sections: [
+          {
+            heading: 'Write your rules before the software',
+            text: 'The app can only be as clear as your policy. Answer these first. The examples are only examples:',
+            table: {
+              caption: 'Questions a retail returns policy should answer',
+              columns: ['Question', 'Example answer'],
+              rows: [
+                [
+                  'How long do customers have?',
+                  '30 days from delivery, and until January 31 for holiday gifts',
+                ],
+                ['In what condition?', 'Unused, with the tags on'],
+                ['Who pays for shipping?', 'We do, if it was our mistake'],
+                ['Money, exchange, or credit?', 'The customer chooses'],
+                ['What cannot come back?', 'Opened cosmetics, and items made to order'],
+                ['When does the money arrive?', 'Within five working days of the item reaching us'],
+              ],
+            },
+          },
+          {
+            heading: 'What happens to the item',
+            text: 'A return is not finished when the money goes back. Someone has to decide, quickly, where the item goes:',
+            points: [
+              {
+                lead: 'Back on the shelf:',
+                text: 'checked, tagged again, and counted the same day.',
+              },
+              { lead: 'Sold for less:', text: 'opened or marked, with a price that says so.' },
+              {
+                lead: 'Back to the supplier:',
+                text: 'faulty items, sent in a batch with a claim, before the supplier’s deadline.',
+              },
+              {
+                lead: 'Thrown away or donated:',
+                text: 'recorded, so that your stock and your accounts agree.',
+              },
+            ],
+          },
+          {
+            heading: 'Turning refunds into exchanges',
+            text: 'An exchange keeps the sale. Offer it, but never hide the refund:',
+            points: [
+              {
+                lead: 'Ask the reason first:',
+                text: '“too small” should show the next size, if you have it.',
+              },
+              {
+                lead: 'Hold the new item:',
+                text: 'so it is not sold while the old one is in the mail.',
+              },
+              {
+                lead: 'Settle the difference:',
+                text: 'the app charges or refunds the gap between the two prices.',
+              },
+            ],
+          },
+          {
+            heading: 'What your returns are telling you',
+            text: 'The reasons are free advice. Read them once a month:',
+            points: [
+              {
+                lead: '“Not as described”:',
+                text: 'the photo or the text is wrong. Fix the page, not the customer.',
+              },
+              { lead: '“Too small”, again and again:', text: 'add a note about the size.' },
+              { lead: '“Arrived broken”:', text: 'look at the box, the padding, and the carrier.' },
+              {
+                lead: 'One supplier stands out:',
+                text: 'now you have the numbers for that conversation.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'Can customers return online orders in a store?',
+            answer:
+              'Yes, if the store can find the order. Staff scan the code from the customer’s email, check the item, and start the refund to the original card.',
+          },
+          {
+            question: 'Are we required to accept returns?',
+            answer:
+              'It depends on your state and on the reason. Many states only require you to show your policy clearly, and faulty goods are a separate matter. Ask your attorney, and put the policy where people see it before they pay.',
+          },
+          {
+            question: 'Can it stop people who abuse returns?',
+            answer:
+              'It can show a pattern, such as many returns from one address. Let a person decide what to do, because good customers sometimes return a lot too.',
+          },
         ],
       },
     ],
@@ -580,6 +864,119 @@ export const SERVICES: Service[] = [
           'Progress tracking for clients and for your team',
           'Reminders when a step is waiting on someone',
         ],
+        sections: [
+          {
+            heading: 'What to ask each kind of client',
+            text: 'One long form for everyone means that most questions do not apply. Start from the service. These lists are a starting point:',
+            table: {
+              caption: 'Examples of what to collect from new accounting clients',
+              columns: ['New client', 'Ask for', 'Often forgotten'],
+              rows: [
+                [
+                  'Personal tax return',
+                  'Last year’s return, ID, income forms, bank details for a refund',
+                  'Changes in the family, or a move to another state',
+                ],
+                [
+                  'Business bookkeeping',
+                  'EIN, bank and card access, last year’s books',
+                  'Loans, leases, and apps that take payments',
+                ],
+                [
+                  'Payroll',
+                  'State tax accounts, pay dates, employee forms',
+                  'Workers in other states',
+                ],
+                [
+                  'Financial planning',
+                  'Accounts, insurance, goals, and a view on risk',
+                  'Old retirement plans from past jobs',
+                ],
+              ],
+            },
+          },
+          {
+            heading: 'Before you say yes',
+            text: 'Some checks should happen before the welcome email. The app can hold the next step until they are done:',
+            points: [
+              { lead: 'Who they are:', text: 'an ID for a person, or the owners of a business.' },
+              {
+                lead: 'Conflicts:',
+                text: 'do you already act for a partner, a former partner, or a competitor?',
+              },
+              {
+                lead: 'The engagement letter:',
+                text: 'what you will do, what you will not do, and the fee. No signature, no work.',
+              },
+              {
+                lead: 'The last accountant:',
+                text: 'permission to contact them, and the reason for the change.',
+              },
+            ],
+          },
+          {
+            heading: 'The first two weeks',
+            numbered: true,
+            text: 'New clients are most nervous right after they sign. A clear plan helps:',
+            points: [
+              {
+                lead: 'Day 1: a welcome.',
+                text: 'One link, one name to contact, and what happens next.',
+              },
+              {
+                lead: 'Day 3: a check.',
+                text: 'If nothing has been filled in, a person calls. Not another email.',
+              },
+              {
+                lead: 'Week 1: set up.',
+                text: 'Access is tested, and the first questions are answered.',
+              },
+              {
+                lead: 'Week 2: a small result.',
+                text: 'Something useful, such as a tidy list of accounts. It shows the work has started.',
+              },
+            ],
+          },
+          {
+            heading: 'Where it usually stalls',
+            text: 'Look at your last five new clients. It was probably one of these:',
+            points: [
+              {
+                lead: 'Bank access:',
+                text: 'the client does not know how to add you. Send pictures for their bank.',
+              },
+              {
+                lead: 'One missing signature:',
+                text: 'from a husband, wife, or business partner who was never told.',
+              },
+              {
+                lead: 'Everything at once:',
+                text: 'forty questions on day one. Ask for ten, and then the rest.',
+              },
+              {
+                lead: 'Nobody owns it:',
+                text: 'sales thinks it is done, and the accountant has not heard yet.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'Does our practice software already do this?',
+            answer:
+              'It might. Several have onboarding forms and e-signatures. Try yours with two real clients first. Custom onboarding helps when each service needs its own steps, or when answers have to reach several systems.',
+          },
+          {
+            question: 'Can clients sign the engagement letter online?',
+            answer:
+              'Yes, through an e-signature service, and the signed copy is filed with the client. Some tax forms have their own rules for electronic signatures, so those are handled separately.',
+          },
+          {
+            question: 'How do we ask for Social Security numbers safely?',
+            answer:
+              'Only on a secure page, never by email or text, and only when you need them. Inside your firm, show the full number only to people who have to use it.',
+          },
+        ],
       },
       {
         slug: 'document-collection',
@@ -617,6 +1014,105 @@ export const SERVICES: Service[] = [
           'A checklist of what each client still owes you',
           'Uploads from a phone or computer',
           'Files sorted by client and document type',
+        ],
+        sections: [
+          {
+            heading: 'An example checklist for a personal tax return',
+            text: 'A list made for the client works better than “please send your tax documents.” Start from what they sent last year:',
+            table: {
+              caption:
+                'Documents to request for a personal tax return, and when they usually arrive',
+              columns: ['Document', 'Comes from', 'Usually arrives'],
+              rows: [
+                ['W-2', 'Employer', 'By the end of January'],
+                [
+                  '1099 forms',
+                  'Banks, brokers, and customers',
+                  'January to March, sometimes corrected later',
+                ],
+                ['1098', 'Mortgage company', 'By early February'],
+                ['K-1', 'Partnerships, S corporations, and trusts', 'Often not before March'],
+                ['Receipts and mileage', 'The client', 'When you ask, so ask early'],
+              ],
+            },
+          },
+          {
+            heading: 'Ask in a way that gets an answer',
+            text: 'Most delays come from the question, not the client:',
+            points: [
+              {
+                lead: 'Name the thing:',
+                text: '“December statement for the checking account ending 4471” is hard to get wrong.',
+              },
+              { lead: 'Show a picture:', text: 'many people do not know what a K-1 looks like.' },
+              {
+                lead: 'Allow “I do not have this”:',
+                text: 'it is an answer, and it stops the reminders.',
+              },
+              {
+                lead: 'Check at the door:',
+                text: 'a blurred photo or the wrong year is refused at once, not three weeks later.',
+              },
+            ],
+          },
+          {
+            heading: 'Reminders that do not annoy',
+            text: 'You want the file, and you want to keep the client:',
+            points: [
+              { lead: 'Only what is missing:', text: 'never the whole list again.' },
+              {
+                lead: 'Less often, not more:',
+                text: 'after three days, then a week, then a call from a person.',
+              },
+              {
+                lead: 'Say why the date matters:',
+                text: '“after March 20 we will need to file an extension” works better than “urgent.”',
+              },
+              {
+                lead: 'Stop at once:',
+                text: 'when the file arrives, the client should hear “thank you”, not another reminder.',
+              },
+            ],
+          },
+          {
+            heading: 'Keeping client files safe',
+            text: 'Tax preparers are covered by a federal rule on protecting customer information, the FTC Safeguards Rule. Some parts do not apply to very small firms. Among other things, it asks for:',
+            points: [
+              {
+                lead: 'A written security plan:',
+                text: 'that fits your firm, with someone responsible for it.',
+              },
+              {
+                lead: 'Two steps to sign in:',
+                text: 'for anyone who can reach customer information.',
+              },
+              {
+                lead: 'Encryption:',
+                text: 'when files are stored, and when they are sent. Ordinary email attachments do not do this well.',
+              },
+              {
+                lead: 'Deleting on time:',
+                text: 'within two years of last using the information for the customer, unless you have a legal or business reason to keep it.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'Is a shared folder not enough?',
+            answer:
+              'For a few organized clients, it can be. A folder cannot tell you what is missing, send reminders, or stop a client from deleting a file. Those are the reasons firms move on.',
+          },
+          {
+            question: 'Will older clients be able to use it?',
+            answer:
+              'Most can, if there is no app to install and they can take a photo with their phone. For the rest, staff can scan paper into the same checklist.',
+          },
+          {
+            question: 'Can it read the documents for us?',
+            answer:
+              'Partly. Software can recognize a W-2 and read the numbers, and it makes mistakes. Use it to sort files and fill in a first draft that a person checks.',
+          },
         ],
       },
       {
@@ -657,6 +1153,104 @@ export const SERVICES: Service[] = [
           'Views for partners, managers, and clients',
           'Exports for meetings and records',
         ],
+        sections: [
+          {
+            heading: 'Five numbers to start with',
+            text: 'A dashboard with forty charts is not read. Most firms can start with these:',
+            table: {
+              caption: 'Useful first numbers for an accounting firm dashboard',
+              columns: ['Number', 'The question it answers', 'Usually comes from'],
+              rows: [
+                [
+                  'Jobs due in the next two weeks',
+                  'Who needs help now?',
+                  'Practice or job software',
+                ],
+                ['Jobs waiting on the client', 'Who should we call?', 'Document collection'],
+                [
+                  'Work done but not billed',
+                  'How much money is sitting still?',
+                  'Time records and invoices',
+                ],
+                [
+                  'Billed against time spent',
+                  'Which clients are worth it?',
+                  'Time records and invoices',
+                ],
+                ['Invoices more than 30 days late', 'Who has not paid us?', 'Accounting software'],
+              ],
+            },
+          },
+          {
+            heading: 'Agree on the words first',
+            text: 'Two partners can argue for an hour about one number, and both be right. Write down what each one means:',
+            points: [
+              { lead: '“Done”:', text: 'finished, reviewed, or filed? Pick one.' },
+              {
+                lead: '“This month”:',
+                text: 'when the work was done, when it was billed, or when it was paid?',
+              },
+              { lead: '“A client”:', text: 'is a family with three returns one client, or three?' },
+              {
+                lead: 'Who decides:',
+                text: 'one person owns each number, and answers questions about it.',
+              },
+            ],
+          },
+          {
+            heading: 'Different people, different views',
+            text: 'Show each person what they can act on, and not much more:',
+            points: [
+              {
+                lead: 'Partners:',
+                text: 'money, risk, and the few clients that need a conversation.',
+              },
+              { lead: 'Managers:', text: 'deadlines, and who has too much or too little to do.' },
+              { lead: 'Staff:', text: 'their own list for today. Not a ranking against others.' },
+              { lead: 'Clients:', text: 'their own progress, and what they still owe you.' },
+            ],
+          },
+          {
+            heading: 'From a spreadsheet to a dashboard',
+            numbered: true,
+            text: 'The spreadsheet you have now is a good plan. Use it:',
+            points: [
+              {
+                lead: 'Keep the two reports that people read.',
+                text: 'Ask who would complain if each one stopped.',
+              },
+              {
+                lead: 'Trace every number.',
+                text: 'Which system it comes from, and who corrects it on the way.',
+              },
+              {
+                lead: 'Run both for a month.',
+                text: 'When they differ, find out why. It is often the spreadsheet.',
+              },
+              {
+                lead: 'Then turn the old one off.',
+                text: 'Two versions of the truth are worse than one.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'Should we use Power BI or a similar tool?',
+            answer:
+              'Often, yes. If your numbers are already in one or two systems that it can read, it will cost less than custom work. The hard part is usually collecting and cleaning the numbers, and we can do that part alone.',
+          },
+          {
+            question: 'How fresh are the numbers?',
+            answer:
+              'Once a night is enough for most firms, and simpler to run. Each number should show when it was last updated, so nobody has to guess.',
+          },
+          {
+            question: 'What if the data in our systems is wrong?',
+            answer:
+              'The dashboard will show it, and that is useful. Plan a few weeks of corrections at the start, and fix mistakes in the system they came from, not in the dashboard.',
+          },
+        ],
       },
     ],
   },
@@ -680,6 +1274,94 @@ export const SERVICES: Service[] = [
       'Agencies often do the work in one tool, track it in another, and report on it in a third. We build apps that join those steps, so your team spends its time on client work and not on copying data.',
     together:
       'Content brings in leads, lead tracking shows which ones became customers, and client reports show the result. With all three connected, you can see which piece of work led to which customer.',
+    sections: [
+      {
+        heading: 'Five clients or fifty? The problems change',
+        text: 'What slows an agency down depends on its size. Find the column closest to you:',
+        table: {
+          caption: 'How agency problems change with the number of clients',
+          columns: ['', 'Up to 10 clients', 'More than 10 clients'],
+          rows: [
+            ['Leads', 'In one person’s inbox', 'In several tools, and nobody sees them all'],
+            ['Approvals', 'A quick message', 'Waiting on many people at once'],
+            ['Reports', 'A few hours a month', 'Days, every month'],
+            ['Profit', 'Easy to feel', 'Hard to see which clients make money'],
+            ['First thing to fix', 'One shared list of work', 'Reports, or approvals'],
+          ],
+        },
+      },
+      {
+        heading: 'Where an agency’s time goes missing',
+        text: 'These rarely appear on an invoice, but you pay for them:',
+        points: [
+          {
+            lead: 'Extra work:',
+            text: 'small requests that nobody writes down, and nobody bills.',
+          },
+          {
+            lead: 'Waiting:',
+            text: 'finished work that sits for a week because one person has not looked at it.',
+          },
+          {
+            lead: 'Copying numbers:',
+            text: 'from five tools into a slide, for every client, every month.',
+          },
+          {
+            lead: 'Looking for things:',
+            text: 'the latest logo, the right password, the approved version.',
+          },
+        ],
+      },
+      {
+        heading: 'Ready-made or custom?',
+        text: 'There are many good agency tools, and you should try them first. Then check what is true for you:',
+        checklist: {
+          none: 'Nothing checked? Stay with ready-made tools. They will cost less.',
+          some: 'These are common reasons agencies build something of their own.',
+        },
+        points: [
+          { text: 'We pay for several tools, and people still copy data between them.' },
+          { text: 'The price per user or per client grows faster than our sales.' },
+          { text: 'Clients ask for something our tools cannot show.' },
+          { text: 'We want to offer our own branded portal as part of our service.' },
+        ],
+      },
+      {
+        heading: 'Tools it can connect to',
+        text: 'Most well-known marketing tools let other software read their data. We check limits and fees before we quote:',
+        points: [
+          { lead: 'Ads:', text: 'spend, clicks, and results from your ad accounts.' },
+          { lead: 'Website:', text: 'visits, forms, and sales.' },
+          { lead: 'Email and CRM:', text: 'who opened, who answered, and who became a customer.' },
+          {
+            lead: 'Time and accounting:',
+            text: 'hours and invoices, to show which clients are worth it.',
+          },
+        ],
+      },
+      {
+        heading: 'What affects the cost',
+        text: 'These make the biggest difference for an agency:',
+        points: [
+          {
+            lead: 'Number of connections:',
+            text: 'every tool has its own rules, and changes them from time to time.',
+          },
+          {
+            lead: 'Who signs in:',
+            text: 'an app for your team is simpler than one your clients use too.',
+          },
+          {
+            lead: 'How different your clients are:',
+            text: 'one report layout for everyone costs far less than thirty.',
+          },
+          {
+            lead: 'History:',
+            text: 'bringing in two years of old results takes longer than starting today.',
+          },
+        ],
+      },
+    ],
     questions: [
       {
         question: 'Can it pull data from our ad and email tools?',
@@ -736,6 +1418,112 @@ export const SERVICES: Service[] = [
           'Follow-up reminders for the person responsible',
           'A view of which sources bring in customers',
         ],
+        sections: [
+          {
+            heading: 'Where leads go missing',
+            text: 'Most lost leads were never refused. Somebody forgot them:',
+            points: [
+              {
+                lead: 'The shared inbox:',
+                text: 'everyone saw it, and everyone thought someone else had answered.',
+              },
+              { lead: 'The phone call:', text: 'written on paper, and never added to a list.' },
+              {
+                lead: 'The form that broke:',
+                text: 'it stopped sending three weeks ago, and nobody noticed. The app can warn you when a source goes quiet.',
+              },
+              {
+                lead: 'The “maybe later”:',
+                text: 'they said to call in March. In March, nobody remembers.',
+              },
+            ],
+          },
+          {
+            heading: 'Agree on what each stage means',
+            text: 'If two people use “qualified” differently, no report can be right. Write one line for each stage:',
+            table: {
+              caption: 'Example lead stages for a marketing agency',
+              columns: ['Stage', 'It means', 'Who acts next'],
+              rows: [
+                [
+                  'New',
+                  'We have a name and a way to reach them',
+                  'The owner, within one working day',
+                ],
+                [
+                  'Talking',
+                  'They answered, and we know what they need',
+                  'The owner, with a date for the next step',
+                ],
+                [
+                  'Good fit',
+                  'They have the need, the budget, and the right to decide',
+                  'Whoever writes the proposal',
+                ],
+                [
+                  'Proposal',
+                  'They have a price in writing',
+                  'The client. We check in after a week',
+                ],
+                [
+                  'Won or lost',
+                  'A decision, with the reason',
+                  'Nobody. But read the reasons every quarter',
+                ],
+              ],
+            },
+          },
+          {
+            heading: 'Which source gets the credit?',
+            text: 'Someone reads a post in May, clicks an ad in June, and calls in July. There is no perfect answer, only an honest one:',
+            points: [
+              { lead: 'First contact:', text: 'shows what makes people notice you.' },
+              { lead: 'Last contact:', text: 'shows what makes them act.' },
+              {
+                lead: 'Ask them:',
+                text: '“How did you hear about us?” finds what no tool can see, such as a friend’s advice.',
+              },
+              {
+                lead: 'Pick one for reports:',
+                text: 'and do not change it in the middle of the year.',
+              },
+            ],
+          },
+          {
+            heading: 'Follow-up that really happens',
+            numbered: true,
+            text: 'Reminders only work if they are fair and few:',
+            points: [
+              { lead: 'Every lead gets one owner.', text: 'A team is not an owner.' },
+              {
+                lead: 'Every lead gets a next step and a date.',
+                text: 'No date means it is lost, and should be marked that way.',
+              },
+              { lead: 'Late ones go up.', text: 'After two days, a manager sees them too.' },
+              {
+                lead: 'Lost ones come back.',
+                text: 'Once, after a few months, if they agreed to hear from you.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'Why not just use a CRM?',
+            answer:
+              'Often you should. A standard CRM does this well for one company. Custom tracking helps when you follow leads for many clients, each with their own stages, or when the CRM price per user is too high for occasional users.',
+          },
+          {
+            question: 'Can our clients see their own leads?',
+            answer:
+              'Yes, and only their own. Clients can also mark which leads became customers, which is usually the missing number in your reports.',
+          },
+          {
+            question: 'Can it track phone calls?',
+            answer:
+              'Yes, with a call tracking service that gives each campaign its own number. If you want to record calls, check the consent rules first, because they differ by state.',
+          },
+        ],
       },
       {
         slug: 'client-reporting',
@@ -773,6 +1561,100 @@ export const SERVICES: Service[] = [
           'Results pulled in from the tools you already use',
           'Report templates with your branding or each client’s',
           'Reports sent on a schedule you set',
+        ],
+        sections: [
+          {
+            heading: 'A report that clients read',
+            text: 'Many reports show everything and explain nothing. A good one fits on a page or two:',
+            points: [
+              {
+                lead: 'Start with the answer:',
+                text: '“38 leads, 6 more than last month, for the same money.”',
+              },
+              { lead: 'Say what you did:', text: 'the two or three things behind the change.' },
+              {
+                lead: 'Admit what did not work:',
+                text: 'clients trust the good news more when you share the bad.',
+              },
+              { lead: 'End with what is next:', text: 'and what you need from them.' },
+            ],
+          },
+          {
+            heading: 'Why two tools never agree',
+            text: 'A client will ask why the ad account says 50 and the website says 38. Usually nobody is wrong:',
+            table: {
+              caption: 'Why marketing tools show different numbers',
+              columns: ['Reason', 'What happens', 'What to do'],
+              rows: [
+                [
+                  'Each tool claims the sale',
+                  'Two ad platforms both count the same customer',
+                  'Count customers in one place, such as your lead list',
+                ],
+                [
+                  'Different time zones',
+                  'A late sale falls on another day',
+                  'Set every account to the client’s time zone',
+                ],
+                [
+                  'Blocked tracking',
+                  'Some visitors are never counted',
+                  'Compare trends, not exact totals',
+                ],
+                [
+                  'Late results',
+                  'A sale is added to the day of the click',
+                  'Close the month a few days after it ends',
+                ],
+              ],
+            },
+          },
+          {
+            heading: 'From a day of work to an hour',
+            numbered: true,
+            text: 'The numbers can arrive by themselves. The thinking should still be yours:',
+            points: [
+              { lead: 'Numbers arrive overnight.', text: 'From each tool, for every client.' },
+              {
+                lead: 'The app checks them.',
+                text: 'A total of zero, or double the usual, is flagged before the client sees it.',
+              },
+              { lead: 'You write three sentences.', text: 'What happened, why, and what is next.' },
+              { lead: 'It goes out with your logo.', text: 'And you can see who opened it.' },
+            ],
+          },
+          {
+            heading: 'Report, live dashboard, or both?',
+            text: 'They answer different questions:',
+            points: [
+              {
+                lead: 'A monthly report:',
+                text: 'for the person who pays. It explains, and it does not change afterward.',
+              },
+              { lead: 'A live dashboard:', text: 'for the person who works with you every week.' },
+              {
+                lead: 'An alert:',
+                text: 'for your own team, when a campaign stops or spends too fast.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'Are ready-made reporting tools enough?',
+            answer:
+              'For many agencies, yes. Look at one when you use common ad platforms and a standard layout. Custom reporting pays off when you need numbers those tools cannot reach, such as a client’s own sales system.',
+          },
+          {
+            question: 'What if a tool changes how it shares data?',
+            answer:
+              'It happens every year or so. The app should tell you that a connection has failed, and someone has to fix it. Include this in your yearly budget.',
+          },
+          {
+            question: 'Can it write the comments for us?',
+            answer:
+              'It can draft them from the numbers. A person who knows the client should still check and change them, because the reason for a result is often not in the data.',
+          },
         ],
       },
       {
@@ -813,6 +1695,104 @@ export const SERVICES: Service[] = [
           'A shared calendar of what is due and when',
           'Review and approval steps for your team and clients',
           'Every draft and comment kept with the piece',
+        ],
+        sections: [
+          {
+            heading: 'Who should approve what',
+            text: 'Not every post needs three people. Decide once, by type of content, and write it down:',
+            table: {
+              caption: 'An example of who approves each type of content',
+              columns: ['Content', 'Inside the agency', 'At the client'],
+              rows: [
+                ['Everyday social posts', 'One editor', 'Once a month, as a batch'],
+                [
+                  'Blog posts and guides',
+                  'Editor, then the account manager',
+                  'One person, within five working days',
+                ],
+                ['Ads', 'Editor, and whoever runs the budget', 'One person, before money is spent'],
+                ['Health, money, or legal claims', 'Editor', 'The client’s expert or attorney'],
+                ['Anything in a crisis', 'Account manager', 'The decision maker, by phone'],
+              ],
+            },
+          },
+          {
+            heading: 'Where approvals get stuck',
+            text: 'The writing is rarely the slow part:',
+            points: [
+              {
+                lead: 'Too many people:',
+                text: 'five reviewers give five opinions. Name one who decides.',
+              },
+              {
+                lead: 'Vague comments:',
+                text: '“make it pop” cannot be done. Ask for the sentence and the problem.',
+              },
+              {
+                lead: 'Feedback in four places:',
+                text: 'email, chat, a document, and a call. One of them will be missed.',
+              },
+              {
+                lead: 'No deadline:',
+                text: 'without a date, a review is always less urgent than everything else.',
+              },
+            ],
+          },
+          {
+            heading: 'Making it easy for the client',
+            text: 'Your client has another job. If approving takes effort, it waits:',
+            points: [
+              {
+                lead: 'One link, no password:',
+                text: 'it opens the draft on a phone, and expires later.',
+              },
+              {
+                lead: 'Show it as it will look:',
+                text: 'the post or the page, not a document full of notes.',
+              },
+              { lead: 'Two buttons:', text: 'approve, or ask for a change.' },
+              {
+                lead: 'A rule for silence:',
+                text: 'agree in the contract what happens when nobody answers by the date.',
+              },
+            ],
+          },
+          {
+            heading: 'After the yes',
+            text: 'Approval is not the end. Mistakes at this point are public:',
+            points: [
+              {
+                lead: 'Lock it:',
+                text: 'if someone edits an approved piece, it goes back for approval.',
+              },
+              { lead: 'Keep the proof:', text: 'who approved which version, and when.' },
+              {
+                lead: 'Check the rights:',
+                text: 'photos and music can expire. A reminder is cheaper than a claim.',
+              },
+              {
+                lead: 'Look again in a year:',
+                text: 'old prices and staff names stay online until someone asks.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'Could we do this in a project tool we already have?',
+            answer:
+              'For a few clients, yes. Add a column called “waiting for client” and try it for a month. Custom software helps when clients will not sign in to your tool, or when you need a clear record of approvals.',
+          },
+          {
+            question: 'Can it publish to our website and social accounts?',
+            answer:
+              'Often. Most website systems and social networks allow it, with their own limits. Some agencies prefer a person to press the last button, and that works too.',
+          },
+          {
+            question: 'How do we handle drafts made with AI?',
+            answer:
+              'In the same way as any other draft, with a person responsible for the facts. The app can record how a draft was made, if your clients want to know.',
+          },
         ],
       },
     ],
@@ -1895,6 +2875,122 @@ export const SERVICES: Service[] = [
           'Invoices created when a job is marked done',
           'Online payment and overdue reminders',
         ],
+        sections: [
+          {
+            heading: 'Pricing an office from its size',
+            text: 'Commercial quotes usually start from time, not from a feeling. This example uses made-up rates, so put in your own:',
+            table: {
+              caption: 'An example of pricing a nightly office cleaning contract',
+              columns: ['Step', 'Example'],
+              rows: [
+                ['Area to clean', '10,000 sq ft'],
+                ['One person cleans in an hour', '2,500 sq ft'],
+                ['Time for each visit', '4 hours'],
+                ['Visits in a month, at 5 nights a week', 'About 21.7'],
+                ['Hours in a month', 'About 86.7'],
+                ['Your rate for an hour, with supplies and profit', '$35'],
+                ['Monthly price', 'About $3,030'],
+              ],
+            },
+          },
+          {
+            heading: 'A quote that prevents arguments',
+            text: 'Most disputes are about something that nobody wrote down:',
+            points: [
+              { lead: 'What is included:', text: 'room by room, and how often.' },
+              {
+                lead: 'What is not:',
+                text: 'windows, carpets, and the inside of the refrigerator, with a price for each.',
+              },
+              {
+                lead: 'What you need from them:',
+                text: 'keys, alarm codes, and a place to store supplies.',
+              },
+              {
+                lead: 'When it ends:',
+                text: 'how long the price is good for, and how much notice to cancel.',
+              },
+            ],
+          },
+          {
+            heading: 'From a yes to a paid invoice',
+            numbered: true,
+            text: 'Each step starts the next one, so nothing waits for a free evening:',
+            points: [
+              { lead: 'You walk the building.', text: 'Add rooms and photos on your phone.' },
+              {
+                lead: 'The quote goes out the same day.',
+                text: 'Before the other company sends theirs.',
+              },
+              {
+                lead: 'The customer accepts.',
+                text: 'With one click. The visits appear in the schedule.',
+              },
+              { lead: 'The crew finishes.', text: 'Extras are added on site, with a photo.' },
+              {
+                lead: 'The invoice sends itself.',
+                text: 'After each job, or once a month for a contract.',
+              },
+            ],
+          },
+          {
+            heading: 'Extra work that never gets billed',
+            text: 'A client asks the crew to clean up after a party. It takes two hours. Will it reach the invoice?',
+            points: [
+              {
+                lead: 'Crews need an “extra” button:',
+                text: 'what was done, how long it took, and who asked.',
+              },
+              {
+                lead: 'The client approves it:',
+                text: 'by text, before the work starts if possible.',
+              },
+              {
+                lead: 'It shows as its own line:',
+                text: 'so nobody is surprised by a higher total.',
+              },
+            ],
+          },
+          {
+            heading: 'Getting paid on time',
+            text: 'A polite system does this better than an annoyed owner:',
+            points: [
+              {
+                lead: 'Save a card or bank account:',
+                text: 'with permission, and charge it after each visit to a home.',
+              },
+              {
+                lead: 'Send it to the right person:',
+                text: 'offices often have an accounts department that needs an order number.',
+              },
+              {
+                lead: 'Remind before it is late:',
+                text: 'three days before, on the day, and a week after.',
+              },
+              {
+                lead: 'Know when to stop:',
+                text: 'decide how late is too late before you send another crew.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'Can it work with QuickBooks?',
+            answer:
+              'Yes, in most cases. Invoices and payments can be sent to your accounting software, so your bookkeeper does not type them again. Tell us which version you use, because the online and desktop versions connect differently.',
+          },
+          {
+            question: 'Do we have to charge sales tax on cleaning?',
+            answer:
+              'It depends on your state, and sometimes on whether it is a home or a business. Ask your accountant once, and the app can then apply the right rule to each job.',
+          },
+          {
+            question: 'Is a ready-made invoicing app enough?',
+            answer:
+              'For a small company with simple prices, usually yes. Your own system starts to help when quotes, schedules, and invoices live in three places, or when your contracts have rules that the app cannot follow.',
+          },
+        ],
       },
     ],
   },
@@ -1919,6 +3015,115 @@ export const SERVICES: Service[] = [
       'Front-desk staff spend much of the day on the phone: booking, rescheduling, and asking for the same details again. We build apps that let patients do those steps online, so staff can focus on the people in the room.',
     together:
       'A booking sends the right intake form, and reminders go out until the patient confirms. Staff see one list of who is coming, who has finished their forms, and who still needs a call.',
+    sections: [
+      {
+        heading: 'Medical or dental? The day is different',
+        text: 'A booking tool made for one often fits the other badly. These differences decide how the app should work:',
+        table: {
+          caption: 'How scheduling differs between medical and dental clinics',
+          columns: ['', 'Medical', 'Dental'],
+          rows: [
+            [
+              'Length of a visit',
+              'Often 15 to 30 minutes',
+              'Often 30 to 90 minutes, and it depends on the treatment',
+            ],
+            [
+              'What has to be free',
+              'The provider and a room',
+              'The chair, the hygienist, and the dentist for part of the time',
+            ],
+            [
+              'Repeat visits',
+              'Follow-ups, when they are needed',
+              'Cleanings, usually every six months',
+            ],
+            [
+              'A missed visit',
+              'Hurts, and someone may walk in',
+              'Hurts more, because the slot is longer',
+            ],
+            [
+              'Before the visit',
+              'History, medication, insurance',
+              'History, insurance, and approval of a treatment plan',
+            ],
+          ],
+        },
+      },
+      {
+        heading: 'Patient privacy: settle this first',
+        text: 'HIPAA is the US law on patient information. These questions come before any design:',
+        points: [
+          {
+            lead: 'Who can see patient information?',
+            text: 'If a software company can, even only to host it or fix a problem, HIPAA requires a signed agreement first. It is called a business associate agreement, or BAA.',
+          },
+          {
+            lead: 'Who signs it?',
+            text: 'Every company in the chain that can see the data, including hosting and text messages. Ask each one in writing, and ask us too.',
+          },
+          {
+            lead: 'How little can we collect?',
+            text: 'What you do not store cannot leak. A booking needs a name and a reason, not a medical history.',
+          },
+          {
+            lead: 'Who can look at what?',
+            text: 'The front desk, nurses, and billing need different screens, and a record of who opened what.',
+          },
+        ],
+      },
+      {
+        heading: 'Ready-made or custom?',
+        text: 'Many clinics should use the booking tools that come with their records system. Turn those on first. Then check what is true for you:',
+        checklist: {
+          none: 'Nothing checked? Use what your records system offers. It will cost less.',
+          some: 'These are common reasons to look at something of your own.',
+        },
+        points: [
+          { text: 'We have several locations, and patients call to ask which one has an opening.' },
+          { text: 'Our visits need a room or machine as well as a person.' },
+          { text: 'Staff type the same patient details into two systems.' },
+          { text: 'Our records system charges more for booking than we can justify.' },
+        ],
+      },
+      {
+        heading: 'Start with one change at the front desk',
+        numbered: true,
+        text: 'A clinic cannot close for a software project. Small steps are safer:',
+        points: [
+          {
+            lead: 'Count the calls for a week.',
+            text: 'Note the reason for each: book, move, cancel, or ask.',
+          },
+          {
+            lead: 'Pick the most common reason.',
+            text: 'If it is “when is my appointment?”, start with reminders.',
+          },
+          {
+            lead: 'Try it with one provider.',
+            text: 'Keep the phone open, and listen to what patients say.',
+          },
+          { lead: 'Add the next piece.', text: 'Once staff trust the first one.' },
+        ],
+      },
+      {
+        heading: 'What affects the cost',
+        text: 'These make the biggest difference for a clinic:',
+        points: [
+          {
+            lead: 'Your records system:',
+            text: 'some are open to other software, some charge for it, and some do not allow it.',
+          },
+          { lead: 'Locations and providers:', text: 'each one adds its own hours and rules.' },
+          {
+            lead: 'Privacy work:',
+            text: 'access control, records of use, and agreements take time, and are not optional.',
+          },
+          { lead: 'Languages:', text: 'every form and message has to be translated and checked.' },
+        ],
+      },
+    ],
     questions: [
       {
         question: 'What about patient privacy?',
@@ -1933,6 +3138,11 @@ export const SERVICES: Service[] = [
         question: 'What about patients who prefer to call?',
         answer:
           'Staff can enter bookings and forms for them, so everyone ends up on the same list.',
+      },
+      {
+        question: 'Is this worth it for a single clinic?',
+        answer:
+          'Often not at first. A single clinic usually does well with a ready-made tool. Custom work starts to pay when you have several locations, unusual visits, or staff copying data between systems.',
       },
     ],
     projects: [
@@ -1972,6 +3182,113 @@ export const SERVICES: Service[] = [
           'Rescheduling and canceling without a phone call',
           'A waitlist to help fill canceled slots',
         ],
+        sections: [
+          {
+            heading: 'What patients should book themselves',
+            text: 'Online booking does not have to cover everything. Start with visits that are simple and frequent:',
+            table: {
+              caption: 'Which clinic visits suit online booking',
+              columns: ['Visit', 'Online?', 'Why'],
+              rows: [
+                ['Checkup or cleaning', 'Yes', 'Known length, few surprises'],
+                [
+                  'Follow-up',
+                  'Yes, from a link',
+                  'The link already knows the provider and the length',
+                ],
+                ['New patient', 'Yes', 'Offer longer slots, and send the forms at once'],
+                [
+                  'Procedure',
+                  'As a request',
+                  'Staff check the room, the preparation, and the insurance first',
+                ],
+                [
+                  'Something urgent',
+                  'No',
+                  'Show the phone number, and tell people to call 911 in an emergency',
+                ],
+              ],
+            },
+          },
+          {
+            heading: 'Rules the calendar has to know',
+            text: 'Staff carry these in their heads. The app needs them written down:',
+            points: [
+              {
+                lead: 'Length:',
+                text: 'the same visit may take longer with a new patient, or with a child.',
+              },
+              {
+                lead: 'People and things:',
+                text: 'an ultrasound needs the technician, the room, and the machine, all free together.',
+              },
+              {
+                lead: 'Notice:',
+                text: 'how late someone can book or cancel. Two hours before is too late for most clinics.',
+              },
+              {
+                lead: 'Held slots:',
+                text: 'keep a few open each morning for people who are sick today.',
+              },
+            ],
+          },
+          {
+            heading: 'Filling a canceled slot',
+            numbered: true,
+            text: 'A cancellation at 8 AM can still be filled by 10, if nobody has to make the calls:',
+            points: [
+              { lead: 'The slot opens.', text: 'A patient cancels from the reminder.' },
+              {
+                lead: 'The waitlist is checked.',
+                text: 'Who wants an earlier visit, of this length, with this provider?',
+              },
+              {
+                lead: 'A few people are asked.',
+                text: 'The first to accept gets it, and the others are told it is gone.',
+              },
+              {
+                lead: 'Staff see the change.',
+                text: 'Nobody has to remember to update the calendar.',
+              },
+            ],
+          },
+          {
+            heading: 'Mistakes that send people back to the phone',
+            text: 'Most patients will try it once. Avoid these:',
+            points: [
+              {
+                lead: 'Making them create an account first:',
+                text: 'let them see the open times before you ask for anything.',
+              },
+              { lead: 'Medical words:', text: '“new problem” is clearer than “acute visit.”' },
+              {
+                lead: 'Times that are not real:',
+                text: 'one call to say “sorry, that was taken” and trust is gone.',
+              },
+              {
+                lead: 'No way to change it:',
+                text: 'if they can book online, they expect to cancel online.',
+              },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'Will patients book the wrong kind of visit?',
+            answer:
+              'Some will. Two or three plain questions at the start catch most of it, and staff can change a booking before the day. Keep unusual visits as requests until you trust the questions.',
+          },
+          {
+            question: 'Can it write to our records system?',
+            answer:
+              'If the system allows it. Some can be updated directly, and others only share open times. We find this out first, because it changes the cost the most.',
+          },
+          {
+            question: 'What about patients without a smartphone?',
+            answer:
+              'The phone line stays. Staff use the same calendar, so a call and an online booking can never take the same slot.',
+          },
+        ],
       },
       {
         slug: 'intake-forms',
@@ -2009,6 +3326,107 @@ export const SERVICES: Service[] = [
           'Forms patients can finish on their phone',
           'Different questions for each visit type',
           'Missing answers flagged before the appointment',
+        ],
+        sections: [
+          {
+            heading: 'What to ask, and when',
+            text: 'A long form is a form that nobody finishes. Spread the questions out:',
+            table: {
+              caption: 'When to ask patients each kind of question',
+              columns: ['When', 'Ask for', 'Leave for later'],
+              rows: [
+                [
+                  'At booking',
+                  'Name, date of birth, phone, reason for the visit',
+                  'Everything else',
+                ],
+                [
+                  'A few days before',
+                  'History, medication, allergies, insurance, consent',
+                  'Questions that only apply to some patients',
+                ],
+                [
+                  'At the front desk',
+                  'Only what is missing, and a check of ID and insurance',
+                  'Anything already answered',
+                ],
+                ['At the next visit', '“Has anything changed?”', 'The whole form again'],
+              ],
+            },
+          },
+          {
+            heading: 'Forms that people finish',
+            text: 'Many will fill it in on a phone, on a sofa, with a child nearby:',
+            points: [
+              {
+                lead: 'Save as they go:',
+                text: 'they can stop, and carry on later from the same link.',
+              },
+              {
+                lead: 'Skip what does not apply:',
+                text: 'if they take no medication, do not show ten boxes for it.',
+              },
+              {
+                lead: 'Take photos:',
+                text: 'of the front and back of the insurance card. Nobody types those numbers correctly.',
+              },
+              {
+                lead: 'Use plain words:',
+                text: '“high blood pressure”, with “hypertension” after it, not instead of it.',
+              },
+            ],
+          },
+          {
+            heading: 'Getting the answers into the patient record',
+            text: 'This decides how much time you really save. From most to least work saved:',
+            points: [
+              {
+                lead: 'Straight into the record:',
+                text: 'the best result, if your records system allows it.',
+              },
+              {
+                lead: 'As a document:',
+                text: 'a tidy PDF is added to the patient’s file. Staff read it, but do not retype it.',
+              },
+              {
+                lead: 'Side by side:',
+                text: 'staff see the answers next to the record and copy them. Still faster than handwriting.',
+              },
+            ],
+          },
+          {
+            heading: 'Answers that cannot wait',
+            text: 'A form can tell you something serious three days before the visit. Decide in advance what happens then:',
+            points: [
+              { lead: 'Who reads the forms:', text: 'a named person, every working day.' },
+              {
+                lead: 'What is flagged:',
+                text: 'your clinicians choose which answers need a call, not the software company.',
+              },
+              {
+                lead: 'What the patient sees:',
+                text: 'say clearly that the form is not watched all day, and what to do in an emergency.',
+              },
+              { lead: 'Where it is kept:', text: 'never in an ordinary email inbox.' },
+            ],
+          },
+        ],
+        questions: [
+          {
+            question: 'Is an online signature enough for consent?',
+            answer:
+              'Electronic signatures are widely accepted in the US, but some consent forms have their own rules, and states differ. Ask your attorney to approve each form once. The app then keeps the signed version and the time.',
+          },
+          {
+            question: 'Can a parent fill in forms for a child?',
+            answer:
+              'Yes. The form should ask who is filling it in and how they are related to the patient, and keep that with the answers.',
+          },
+          {
+            question: 'Can we use our existing paper forms?',
+            answer:
+              'As a starting point. Most paper forms ask for the same thing two or three times. We remove the repeats with you before building anything.',
+          },
         ],
       },
       {
@@ -2048,6 +3466,111 @@ export const SERVICES: Service[] = [
           'Text and email reminders on a schedule you choose',
           'Confirm, reschedule, or cancel from the message',
           'A daily list of patients who have not confirmed',
+        ],
+        sections: [
+          {
+            heading: 'When to send reminders',
+            text: 'Too early and people forget again. Too late and you cannot fill the slot. This is a common starting point:',
+            table: {
+              caption: 'An example schedule for patient appointment reminders',
+              columns: ['When', 'Message', 'What it is for'],
+              rows: [
+                [
+                  'At booking',
+                  'Date, time, place, and a link to add it to a calendar',
+                  'Catching mistakes at once',
+                ],
+                [
+                  'A week before',
+                  'A link to the forms, if they are not finished',
+                  'Fewer delays at the desk',
+                ],
+                [
+                  'Two or three days before',
+                  'Please confirm or change',
+                  'Enough time to offer the slot to someone else',
+                ],
+                [
+                  'The day before',
+                  'Only to people who have not answered',
+                  'A short list for staff to call',
+                ],
+                ['The same morning', 'Address, parking, and what to bring', 'Fewer late arrivals'],
+              ],
+            },
+          },
+          {
+            heading: 'What a message should say',
+            text: 'HIPAA allows appointment reminders, but government advice is to keep them short. Someone else may see the phone:',
+            points: [
+              {
+                lead: 'Good:',
+                text: '“Riverside Clinic: you have a visit on Tue, Mar 9 at 10:30 AM. Reply C to confirm, or use this link to change it. Reply STOP to end texts.”',
+              },
+              {
+                lead: 'Too much:',
+                text: '“Reminder of your diabetes follow-up with Dr. Patel.” It tells anyone who sees it why the person is coming.',
+              },
+              {
+                lead: 'If a patient asks for another way:',
+                text: 'a different number, or mail only, you have to respect reasonable requests. The app should remember them.',
+              },
+            ],
+          },
+          {
+            heading: 'US rules for text messages',
+            text: 'Texting has its own rules, separate from HIPAA. Check the details with your attorney, and plan for these:',
+            points: [
+              {
+                lead: 'Permission:',
+                text: 'ask for it when you collect the number, and keep a record of when it was given.',
+              },
+              {
+                lead: 'Stopping:',
+                text: 'a reply such as “stop”, “quit”, or “end” has to work, and within ten business days at the latest.',
+              },
+              {
+                lead: 'The word “cancel”:',
+                text: 'the rules treat it as a request to stop all texts. So do not ask patients to reply CANCEL to cancel a visit. Use a link or another letter.',
+              },
+              {
+                lead: 'Reminders, not advertising:',
+                text: 'an offer for teeth whitening in the same message follows stricter rules.',
+              },
+            ],
+          },
+          {
+            heading: 'Will it pay for itself?',
+            text: 'Work it out with your own numbers. These are made up:',
+            table: {
+              caption: 'An example of what missed appointments cost a clinic',
+              columns: ['Step', 'Example'],
+              rows: [
+                ['Appointments in a week', '200'],
+                ['Missed without notice', '8%, or 16'],
+                ['If reminders save a quarter of them', '4 visits'],
+                ['Average value of a visit', '$150'],
+                ['Worth, in a week', '$600'],
+              ],
+            },
+          },
+        ],
+        questions: [
+          {
+            question: 'Do we need custom software for reminders?',
+            answer:
+              'Maybe not. Many records systems and low-cost services send them already. Custom reminders make sense when they have to work with your own booking, forms, and waitlist.',
+          },
+          {
+            question: 'Text, email, or phone call?',
+            answer:
+              'Text is usually seen first, email has room for directions, and a call still works best for some patients. Ask each person which they prefer, and keep the answer.',
+          },
+          {
+            question: 'Should we charge for missed visits?',
+            answer:
+              'That is your decision, and some insurance plans limit it. If you do, say so at booking and in the first message, not for the first time on a bill.',
+          },
         ],
       },
     ],

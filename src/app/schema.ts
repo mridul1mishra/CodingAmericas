@@ -43,6 +43,17 @@ export function buildSchema({
     },
   ];
 
+  // Tells Google which name to show for the site in its results.
+  if (path === '/') {
+    graph.push({
+      '@type': 'WebSite',
+      '@id': `${url}#website`,
+      url,
+      name: SITE.name,
+      publisher: BUSINESS_ID,
+    });
+  }
+
   if (trail.length > 1) {
     graph.push({
       '@type': 'BreadcrumbList',

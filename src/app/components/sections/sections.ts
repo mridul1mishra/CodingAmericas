@@ -19,5 +19,6 @@ export class Sections {
 
   /** "Payroll:" in the data becomes the heading "Payroll". */
   protected readonly title = (lead: string) => lead.replace(/[:.]$/, '');
-  protected readonly sentence = (text: string) => text[0].toUpperCase() + text.slice(1);
+  protected readonly sentence = (text: string) =>
+    text.replace(/^“?./u, (start) => start.toUpperCase());
 }

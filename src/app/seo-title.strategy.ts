@@ -35,6 +35,16 @@ export class SeoTitleStrategy extends TitleStrategy {
       link.setAttribute('href', new URL(path, SITE.url).href);
     });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
+    this.meta.updateTag({ property: 'og:site_name', content: SITE.name });
+    // The picture shown when someone shares a link.
+    this.meta.updateTag({
+      property: 'og:image',
+      content: new URL('/images/share.png', SITE.url).href,
+    });
+    this.meta.updateTag({ property: 'og:image:width', content: '1200' });
+    this.meta.updateTag({ property: 'og:image:height', content: '630' });
+    this.meta.updateTag({ property: 'og:image:alt', content: `${SITE.name}: ${SITE.tagline}` });
+    this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.meta.updateTag({ property: 'og:url', content: new URL(path, SITE.url).href });
 
     this.setHeadElement('script', 'schema', known, (script) => {
